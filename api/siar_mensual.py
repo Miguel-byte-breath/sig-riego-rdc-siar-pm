@@ -7,6 +7,70 @@ import time
 from datetime import date
 from calendar import monthrange
 
+# ==========================================================
+# Certificados para SIAR (servicio.mapa.gob.es)
+# ----------------------------------------------------------
+# Desde el 04/10/2026 el MAPA usa un certificado de la nueva jerarquía FNMT
+# "G2R" y su servidor envía en la cadena la raíz G2R autofirmada, que aún no
+# está en certifi → requests falla con "self-signed certificate in
+# certificate chain". Se añade esa raíz OFICIAL a la lista estándar de
+# certifi, solo para las llamadas a SIAR. La verificación sigue activa.
+# Fuente: sede.fnmt.gob.es → "Descarga AC RAIZ FNMT-RCM Servidores Seguros G2R"
+# SHA-1 (publicada por la FNMT): 19:87:94:8D:AB:7D:62:00:9E:2D:6B:BE:D8:83:DC:3A:F5:67:99:E8
+# Válida 16/12/2025 – 12/12/2040. Cambio 2026-10-14.
+# ==========================================================
+FNMT_G2R_ROOT_PEM = """-----BEGIN CERTIFICATE-----
+MIIFlTCCA32gAwIBAgIUKg4cpNS2hPioWgPAf0hBdOZpz0AwDQYJKoZIhvcNAQEM
+BQAwUjELMAkGA1UEBhMCRVMxETAPBgNVBAoMCEZOTVQtUkNNMTAwLgYDVQQDDCdB
+QyBSQUlaIEZOTVQtUkNNIFNFUlZJRE9SRVMgU0VHVVJPUyBHMlIwHhcNMjUxMjE2
+MTAzNDIwWhcNNDAxMjEyMTAzNDE5WjBSMQswCQYDVQQGEwJFUzERMA8GA1UECgwI
+Rk5NVC1SQ00xMDAuBgNVBAMMJ0FDIFJBSVogRk5NVC1SQ00gU0VSVklET1JFUyBT
+RUdVUk9TIEcyUjCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBALQ5a+qw
+hJLRhbQIUIwPLu/7VIlvnpwiQdmDtH+x6dYHfGFJq53a8p5U6upv8qCFPjKdeIf5
+FdCGlZb6ZQGn+OG2lG1t2hNUipNIAqfYWdqJzDGIkSDnCgubEsR85/CSB10E9bZB
+3FkQJpYgqEsfIz84C0DQNYToJz7qdObLPUrp/BUZvFa/L0wnsx2/RirDmau83zlS
+6MYdQTZQDbmsy/0pi+sV8Cu+GYfYcr2DALC111t9RIZoQ59evDzcJsa4S/y5t3qE
+gMZs9UzNoGiix2fR/N0QP02cuUiW8DVLcNueqG/ow949OxGwSkJc7dkaZDTeezRB
+yG/02e/MBhrfgUodp9aoGxO/sbtpr6Ptvp+FC5SwnTJtqAtxZl2LUPhNyN9eCebl
+rJ12rrLI7mzpwPTM9UiJa9pYOfegeXieDwoHufFHR2Hg3RQm/lo75BSvaman89NT
+va5tS1bx2Rwed2CEKoT8WrWETGBGKupbAp+c9eE7z39Kx7MkooNqX2TbC5k3OIkc
+bbeBu7WByP7OSpM1bz4fuj2JgDsmyMtw4J4pD8+w0k65j+Pmpz82+tbxuoEWw5MP
+FRQquMjQ+5b63zlguLtdy+2U4uEhGap0v0UOm9ZIS1tTKGc2vJU4NHBM5nF91AUA
+wifsxQu2JUBkO9R6FFmL261K+jpLZETs2dpRAgMBAAGjYzBhMA8GA1UdEwEB/wQF
+MAMBAf8wHwYDVR0jBBgwFoAUI4JUVDBhTKBOgbmDiPLKBfYZuJswHQYDVR0OBBYE
+FCOCVFQwYUygToG5g4jyygX2GbibMA4GA1UdDwEB/wQEAwIBBjANBgkqhkiG9w0B
+AQwFAAOCAgEABImYw67waq5tDwafixQWg2GqO4C1n+M1iEn+UTzmt3BmLojZAgFW
+J/0mvcTJcCJEo2+d1NtsTRj2DL1eOfRx0JjiM0a2xEPex+iHNJnmY3KrFo0p5Ilq
+AAONNvDbjrZblz7jiO6DaQl1RpX6bjxobPzGM3og0r0TQPkM2KcOnjkfaxsF54sz
+Rdm+aqs4mPlVSj09tt1Lv/LwuCboY47Sgza/w6qc/Pm0V5w6cLmG6INiBZv462Yq
+/zV2ghkF/w4jg4Eny/euSGnyjLxzMjbYT6tF9/4hVW+Y72US04J8/F4rqa1bMw64
+usT+i9M1cFU3suPAX/8lDG2xUplzIoNuFrJqx+LgIXA+CkpMTHLanp+7YelZBnB2
+1pEi86THFrJdvttbi7DQdHgJLBjAVGadYdSWc17M3YOXQNWb802aLVBPLEts5Ypl
+b+s1bzdN7KPutkzByXMQPbgdZvv26ZbPYEIz1Zq11dXElF+k1tR50f3d/SAfQU2c
+hgM/F8Io4fsYQ+mz2hPIgwVt5c5mjq4mrPsyQ9bMBzZd7JlnOlR1DOSCrVBvdDd7
+so3XBVp/blKClLGY7PlFsn6FjFUOyWBHkCRGn3zj8adZdAHhgTQJeFUTFojXKGXq
+b9LCPP72TbTYzAGD9iSfRE4hFklQsFu9GDmLWpsu6OOK5w0NIS3odxc=
+-----END CERTIFICATE-----
+"""
+
+
+def _build_siar_ca_bundle():
+    """certifi + raíz FNMT G2R en /tmp (único sitio escribible en Vercel)."""
+    try:
+        import certifi
+        path = "/tmp/siar_ca_bundle.pem"
+        with open(certifi.where(), "r", encoding="utf-8") as f:
+            base = f.read()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(base.rstrip() + "\n" + FNMT_G2R_ROOT_PEM)
+        return path
+    except Exception as e:
+        print(f"[siar] No se pudo construir el bundle CA, se usa el de serie: {e}")
+        return True  # verificación estándar de requests
+
+
+SIAR_CA_BUNDLE = _build_siar_ca_bundle()
+
 
 # ==========================================================
 # Util: enviar respuesta JSON
@@ -148,7 +212,7 @@ def _get_with_retry(url, params, timeout=(5, 25), attempts=2,backoff=(0.4, 0.8))
     last_exc = None
     for i in range(attempts):
         try:
-            r = requests.get(url, params=params, timeout=timeout)
+            r = requests.get(url, params=params, timeout=timeout, verify=SIAR_CA_BUNDLE)
             if r.status_code in (429, 500, 502, 503, 504):
                 raise requests.HTTPError(f"HTTP {r.status_code}", response=r)
             r.raise_for_status()
@@ -292,6 +356,7 @@ def fetch_pack_for_station(base_url_data, token, station_code, FechaInicial, Fec
             "DatosCalculados": "true",
         },
         timeout=60,
+        verify=SIAR_CA_BUNDLE,
     )
 
     if r.status_code != 200:
@@ -517,6 +582,15 @@ class handler(BaseHTTPRequestHandler):
             )
 
         except requests.exceptions.Timeout as e:
-            _send_json(self, 503, {"ok": False, "error": f"SIAR timeout: {str(e)}"})
+            # Detalle (puede incluir URL con credenciales) solo en logs de Vercel
+            print(f"[siar] Timeout: {e}")
+            _send_json(self, 503, {"ok": False, "error": "SIAR no respondió a tiempo. Inténtalo de nuevo en unos minutos."})
+        except requests.exceptions.SSLError as e:
+            print(f"[siar] SSLError: {e}")
+            _send_json(self, 502, {"ok": False, "error": "No se pudo establecer una conexión segura con SIAR (certificado no válido)."})
+        except requests.exceptions.RequestException as e:
+            print(f"[siar] RequestException: {e}")
+            _send_json(self, 502, {"ok": False, "error": "No se pudo conectar con el servicio SIAR."})
         except Exception as e:
+            print(f"[siar] Error: {e}")
             _send_json(self, 400, {"ok": False, "error": str(e)})
