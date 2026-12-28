@@ -343,9 +343,9 @@ La lógica agronómica de balance y programación semanal se mantiene intacta en
 
 ---
 
-## Integración con FertiPRO Add-on Sativum
+## Integración con Calculadora de nutrientes (API Sativum)
 
-[FertiPRO Add-on Sativum](https://fertipro-motor-sativum.app) es un módulo web de planificación de abonado NPK para agricultores españoles (Sativum/ITACyL). Integra SIG Riego Pro como motor de planificación hídrica: el asesor obtiene el plan de riego semanal directamente desde la sesión de FertiPRO Add-on Sativum, sin navegar a esta aplicación.
+[Calculadora de nutrientes (API Sativum)](https://fertipro-motor-sativum.app) es un módulo web de planificación de abonado NPK para agricultores españoles (Sativum/ITACyL). Integra SIG Riego Pro como motor de planificación hídrica: el asesor obtiene el plan de riego semanal directamente desde la sesión de Calculadora de nutrientes (API Sativum), sin navegar a esta aplicación.
 
 La comunicación se realiza mediante el endpoint público `/api/calcular-riego`, que acepta los parámetros de la parcela y el cultivo y devuelve el balance mensual y la programación semanal en JSON.
 
