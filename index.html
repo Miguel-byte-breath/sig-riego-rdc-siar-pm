@@ -109,8 +109,8 @@
     <div class="card">
         <div class="header-step">📍 1. Localización de Parcela</div>
         <div class="search-bar">
-            <div class="search-item"><label>Lat:</label><input type="number" id="lat" value="39.443557" step="0.000001"></div>
-            <div class="search-item"><label>Lon:</label><input type="number" id="lon" value="-0.740434" step="0.000001"></div>
+            <div class="search-item"><label>Lat:</label><input type="text" inputmode="decimal" autocomplete="off" id="lat" value="39,443557"></div>
+            <div class="search-item"><label>Lon:</label><input type="text" autocomplete="off" id="lon" value="-0,740434"></div>
         </div>
         <div id="resBusqueda" class="result-box" style="display:none"></div>
     </div>
@@ -121,7 +121,7 @@
             <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option>Cargando...</option></select></div>
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
-            <div><label class="input-label">Recursos (m³/ha)</label><input type="number" id="volDisponible" value="4000" class="main-input"></div>
+            <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
         </div>
         <button class="btn btn-blue" onclick="encontrarMasCercana()" style="width:100%; margin-bottom:10px;">
     🔍 Buscar Estación
@@ -603,13 +603,64 @@ cont.innerHTML = `
 `;
 }
 
+// ── Lectura de números escritos a mano (coma o punto decimal) ──────────────
+// Los campos son de texto para que el resultado no dependa del navegador.
+function numeroATexto(n) {
+    return String(n).replace('.', ',');
+}
+
+// Latitud/longitud: un único separador, coma o punto, y siempre es decimal.
+// Devuelve NaN si no es un número o si cae fuera de [min, max].
+function leerCoordenada(texto, min, max) {
+    const t = String(texto ?? '').trim().replace(/^[−–]/, '-');
+    if (!/^[+-]?\d+([.,]\d*)?$/.test(t)) return NaN;
+    const n = Number(t.replace(',', '.'));
+    return n >= min && n <= max ? n : NaN;
+}
+
+// Lee Lat y Lon del formulario. Si alguna no vale, avisa y devuelve null.
+// Los límites cubren España (Península, Baleares, Canarias, Ceuta y Melilla).
+// En Lon no se fija inputmode: el teclado decimal del iPhone no tiene signo menos.
+function leerUbicacion() {
+    const lat = leerCoordenada(document.getElementById('lat').value, 27, 44.5);
+    const lon = leerCoordenada(document.getElementById('lon').value, -18.5, 4.5);
+    if (Number.isNaN(lat)) {
+        alert("⚠️ Revisa la latitud: debe ser un número entre 27 y 44,5 (por ejemplo, 39,443557).");
+        return null;
+    }
+    if (Number.isNaN(lon)) {
+        alert("⚠️ Revisa la longitud: debe ser un número entre -18,5 y 4,5, con el signo menos si está al oeste (por ejemplo, -0,740434).");
+        return null;
+    }
+    return { lat, lon };
+}
+
+// Recursos (m³/ha). Devuelve NaN si no se entiende; vacío equivale a 0.
+//  - Un separador con exactamente tres cifras detrás es de miles: 4.000 y 4,000 → 4000
+//  - En otro caso es decimal: 3500,5 y 3500.5 → 3500.5 (también 0,500 → 0.5)
+//  - Si aparecen los dos, el último es el decimal: 4.000,5 y 4,000.5 → 4000.5
+function leerRecursos(texto) {
+    const t = String(texto ?? '').replace(/\s/g, '');
+    if (t === '') return 0;
+    if (/^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/.test(t)) return Number(t.replace(/\./g, '').replace(',', '.'));
+    if (/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t)) return Number(t.replace(/,/g, ''));
+    if (/^\d+([.,]\d*)?$/.test(t)) return Number(t.replace(',', '.'));
+    return NaN;
+}
+
+// Al salir del campo se muestra la cantidad entendida (4.000 → 4000).
+document.getElementById('volDisponible').addEventListener('change', (ev) => {
+    const n = leerRecursos(ev.target.value);
+    if (ev.target.value.trim() !== '' && !Number.isNaN(n)) ev.target.value = numeroATexto(n);
+});
+
 // Restaurar la última ubicación usada en este navegador (si existe).
 // Si no hay nada guardado, se quedan las coordenadas por defecto del formulario.
 try {
     const ult = JSON.parse(localStorage.getItem('sigRiego.ultimaUbicacion') || 'null');
     if (ult && Number.isFinite(ult.lat) && Number.isFinite(ult.lon)) {
-        document.getElementById('lat').value = ult.lat;
-        document.getElementById('lon').value = ult.lon;
+        document.getElementById('lat').value = numeroATexto(ult.lat);
+        document.getElementById('lon').value = numeroATexto(ult.lon);
     }
 } catch (e) {}
 
@@ -622,7 +673,7 @@ try {
     if (ultimoCalculo) {
         if (esFecha(ultimoCalculo.cicloIni)) document.getElementById('cicloIni').value = ultimoCalculo.cicloIni;
         if (esFecha(ultimoCalculo.cicloFin)) document.getElementById('cicloFin').value = ultimoCalculo.cicloFin;
-        if (Number.isFinite(ultimoCalculo.vol)) document.getElementById('volDisponible').value = ultimoCalculo.vol;
+        if (Number.isFinite(ultimoCalculo.vol)) document.getElementById('volDisponible').value = numeroATexto(ultimoCalculo.vol);
     }
 } catch (e) {}
 
@@ -1141,10 +1192,9 @@ function etoPM_Fao56_MeanDaily({ Tmean, Tmax, Tmin, RHmean, u2, Rs, z, latDeg, J
 
 // SECCIÓN 1: Búsqueda de Estación (Ranking de proximidad)
 async function encontrarMasCercana() {
-    const latU = parseFloat(document.getElementById('lat').value), 
-          lonU = parseFloat(document.getElementById('lon').value);
-    
-    if(isNaN(latU) || isNaN(lonU)) return alert("⚠️ Introduce coordenadas válidas.");
+    const ubicacion = leerUbicacion();
+    if (!ubicacion) return;
+    const latU = ubicacion.lat, lonU = ubicacion.lon;
 
     // Recordar la última ubicación usada (solo en este navegador)
     try { localStorage.setItem('sigRiego.ultimaUbicacion', JSON.stringify({ lat: latU, lon: lonU })); } catch (e) {}
@@ -1224,8 +1274,8 @@ const cicloIni = document.getElementById("cicloIni").value;
 const cicloFin = document.getElementById("cicloFin").value;
 
 const payload = {
-  lat: parseFloat(document.getElementById("lat").value),
-  lon: parseFloat(document.getElementById("lon").value),
+  lat: latU,
+  lon: lonU,
   cicloIni,
   cicloFin
 };
@@ -1270,9 +1320,16 @@ async function calcularPlanRiego(opts = {}) {
     return alert("⚠️ La estación aún no ha sido validada en el Paso 1.");
   }
 
+  const ubicacion = isApiMode ? null : leerUbicacion();
+  if (!isApiMode && !ubicacion) return;
+
   const volV = isApiMode
     ? (apiParams.vol_disponible ?? 4000)
-    : (parseFloat(document.getElementById('volDisponible').value) || 0);
+    : leerRecursos(document.getElementById('volDisponible').value);
+
+  if (!isApiMode && Number.isNaN(volV)) {
+    return alert("⚠️ Revisa los recursos: escribe los m³/ha como 4000, 4.000 o 3500,5.");
+  }
 
   // Recordar cultivo, fechas y recursos del último cálculo (solo en este navegador)
   if (!isApiMode) {
@@ -1359,8 +1416,8 @@ for (const st of supportStations) {
 // ===============================
 // NUEVO: Obtener climatología SIAR
 // ===============================
-const lat = isApiMode ? apiParams.lat : parseFloat(document.getElementById("lat").value);
-const lon = isApiMode ? apiParams.lon : parseFloat(document.getElementById("lon").value);
+const lat = isApiMode ? apiParams.lat : ubicacion.lat;
+const lon = isApiMode ? apiParams.lon : ubicacion.lon;
 
 const payload = {
   lat,
