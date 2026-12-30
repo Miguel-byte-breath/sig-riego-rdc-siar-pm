@@ -95,10 +95,9 @@ def siar_to_dec(coord, is_lon):
     hemi = coord[-1].upper()
     digits = coord[:-1]
 
-    if is_lon:
-        deg_len = 2 if digits.startswith("00") else 3
-    else:
-        deg_len = 2
+    # SiAR usa GGMMSSmmm: 2 dígitos de grados tanto en latitud como en
+    # longitud (ej. "015512000W" = 1°55'12"). Contrastado con XUTM/YUTM/Huso.
+    deg_len = 2
 
     deg = int(digits[0:deg_len])
     mins = int(digits[deg_len : deg_len + 2])
