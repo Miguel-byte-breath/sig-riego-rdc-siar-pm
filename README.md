@@ -302,7 +302,7 @@ Garantiza reproducibilidad determinista del cálculo y permite auditoría técni
 - Resolución mensual coherente con planificación estacional
 - Conservación estricta del volumen mensual
 - Asignación limitada a la necesidad del cultivo cuando los recursos la superan
-- La interfaz recuerda en el navegador la última ubicación, cultivo, fechas de ciclo y recursos usados (solo en ese navegador; sin datos guardados se usan los valores por defecto)
+- La interfaz recuerda en el navegador las coordenadas del último cálculo terminado, con el aviso «Última parcela usada» y un botón para borrarlas; sin datos guardados, Lat y Lon salen vacías. También recuerda cultivo, fechas de ciclo y recursos, que sin datos guardados usan los valores por defecto. Todo queda solo en ese navegador
 
 ---
 
