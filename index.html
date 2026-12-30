@@ -27,6 +27,11 @@
         .search-item input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; width: 140px; font-size: 1rem; color: #1e293b; transition: all 0.2s; }
         .search-item input:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
         
+        .search-item input::placeholder { color: #94a3b8; opacity: 1; }
+        .aviso-parcela { display: flex; align-items: center; gap: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 7px 8px 7px 12px; font-size: 0.95rem; font-weight: 600; }
+        .btn-borrar { background: #fff; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 5px 12px; font: inherit; cursor: pointer; }
+        .btn-borrar:hover { background: #fef3c7; }
+        
         .result-box { margin-top: 20px; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 15px 20px; font-size: 1.05rem; color: #1e40af; display: flex; align-items: center; gap: 12px; }
 
         .input-group { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 25px; align-items: flex-end; }
@@ -109,8 +114,12 @@
     <div class="card">
         <div class="header-step">📍 1. Localización de Parcela</div>
         <div class="search-bar">
-            <div class="search-item"><label>Lat:</label><input type="text" inputmode="decimal" autocomplete="off" id="lat" value="39,443557"></div>
-            <div class="search-item"><label>Lon:</label><input type="text" autocomplete="off" id="lon" value="-0,740434"></div>
+            <div class="search-item"><label>Lat:</label><input type="text" inputmode="decimal" autocomplete="off" id="lat" placeholder="Ej. 39,443557"></div>
+            <div class="search-item"><label>Lon:</label><input type="text" autocomplete="off" id="lon" placeholder="Ej. -0,740434"></div>
+            <div id="avisoUltimaParcela" class="aviso-parcela" style="display:none">
+                <span>🕘 Última parcela usada</span>
+                <button type="button" class="btn-borrar" onclick="borrarUltimaParcela()">Borrar</button>
+            </div>
         </div>
         <div id="resBusqueda" class="result-box" style="display:none"></div>
     </div>
@@ -622,6 +631,13 @@ function leerCoordenada(texto, min, max) {
 // Los límites cubren España (Península, Baleares, Canarias, Ceuta y Melilla).
 // En Lon no se fija inputmode: el teclado decimal del iPhone no tiene signo menos.
 function leerUbicacion() {
+    const sinLat = document.getElementById('lat').value.trim() === '';
+    const sinLon = document.getElementById('lon').value.trim() === '';
+    if (sinLat || sinLon) {
+        const falta = sinLat && sinLon ? "Faltan la latitud y la longitud" : (sinLat ? "Falta la latitud" : "Falta la longitud");
+        alert(`⚠️ ${falta} de la parcela en el paso 1 (por ejemplo, 39,443557 y -0,740434).`);
+        return null;
+    }
     const lat = leerCoordenada(document.getElementById('lat').value, 27, 44.5);
     const lon = leerCoordenada(document.getElementById('lon').value, -18.5, 4.5);
     if (Number.isNaN(lat)) {
@@ -654,15 +670,42 @@ document.getElementById('volDisponible').addEventListener('change', (ev) => {
     if (ev.target.value.trim() !== '' && !Number.isNaN(n)) ev.target.value = numeroATexto(n);
 });
 
-// Restaurar la última ubicación usada en este navegador (si existe).
-// Si no hay nada guardado, se quedan las coordenadas por defecto del formulario.
+// ── Última parcela usada (solo en este navegador) ──────────────────────────
+// Se guarda al terminar un cálculo hecho desde el formulario. Si no hay nada
+// guardado, o el navegador no deja guardar, Lat y Lon se quedan vacías.
+const CLAVE_ULTIMA_PARCELA = 'sigRiego.ultimaUbicacion';
+
+function mostrarAvisoUltimaParcela(visible) {
+    document.getElementById('avisoUltimaParcela').style.display = visible ? 'flex' : 'none';
+}
+
+function guardarUltimaParcela({ lat, lon }) {
+    try { localStorage.setItem(CLAVE_ULTIMA_PARCELA, JSON.stringify({ lat, lon })); } catch (e) {}
+}
+
+// Olvida la parcela, vacía los campos y obliga a buscar estación de nuevo.
+function borrarUltimaParcela() {
+    try { localStorage.removeItem(CLAVE_ULTIMA_PARCELA); } catch (e) {}
+    document.getElementById('lat').value = '';
+    document.getElementById('lon').value = '';
+    mostrarAvisoUltimaParcela(false);
+    estacionSeleccionadaId = null;
+    document.getElementById('resBusqueda').style.display = 'none';
+    document.getElementById('lat').focus();
+}
+
 try {
-    const ult = JSON.parse(localStorage.getItem('sigRiego.ultimaUbicacion') || 'null');
+    const ult = JSON.parse(localStorage.getItem(CLAVE_ULTIMA_PARCELA) || 'null');
     if (ult && Number.isFinite(ult.lat) && Number.isFinite(ult.lon)) {
         document.getElementById('lat').value = numeroATexto(ult.lat);
         document.getElementById('lon').value = numeroATexto(ult.lon);
+        mostrarAvisoUltimaParcela(true);
     }
 } catch (e) {}
+
+// Si se escriben otras coordenadas, ya no son las de la última parcela.
+['lat', 'lon'].forEach(id =>
+    document.getElementById(id).addEventListener('input', () => mostrarAvisoUltimaParcela(false)));
 
 // Restaurar fechas de ciclo y recursos del último cálculo (si existen).
 // El cultivo se restaura más abajo, cuando el selector ya está poblado.
@@ -1196,9 +1239,6 @@ async function encontrarMasCercana() {
     if (!ubicacion) return;
     const latU = ubicacion.lat, lonU = ubicacion.lon;
 
-    // Recordar la última ubicación usada (solo en este navegador)
-    try { localStorage.setItem('sigRiego.ultimaUbicacion', JSON.stringify({ lat: latU, lon: lonU })); } catch (e) {}
-
     const res = document.getElementById('resBusqueda');
     res.style.display = "flex";
     res.innerHTML = "⏳ Localizando y validando estación con datos...";
@@ -1316,12 +1356,12 @@ async function calcularPlanRiego(opts = {}) {
   // ── Modo API: los parámetros llegan directamente, sin formulario ──────────
   const isApiMode = apiParams != null;
 
+  const ubicacion = isApiMode ? null : leerUbicacion();
+  if (!isApiMode && !ubicacion) return;
+
   if (!isApiMode && !estacionSeleccionadaId) {
     return alert("⚠️ La estación aún no ha sido validada en el Paso 1.");
   }
-
-  const ubicacion = isApiMode ? null : leerUbicacion();
-  if (!isApiMode && !ubicacion) return;
 
   const volV = isApiMode
     ? (apiParams.vol_disponible ?? 4000)
@@ -1886,6 +1926,8 @@ renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin);
 renderizarControlesRDC(mesesCiclo);
 const elRDC = document.getElementById('panelRDC');
 if (elRDC) elRDC.style.display = "block";
+
+guardarUltimaParcela(ubicacion);
 
     } catch (err) {
         if (isApiMode) throw err;
