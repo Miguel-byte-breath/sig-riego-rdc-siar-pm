@@ -151,13 +151,16 @@
                 <button type="button" class="btn-borrar" onclick="borrarUltimaParcela()">Borrar</button>
             </div>
         </div>
+        <button class="btn btn-blue" onclick="encontrarMasCercana()" style="width:100%; margin:16px 0 10px;">
+    🔍 Buscar Estación
+</button>
         <div id="resBusqueda" class="result-box" style="display:none"></div>
     </div>
 <div id="resTrazabilidad" style="display:none; margin-top:12px;"></div>
     <div class="card">
         <div class="header-step">💧⚖️💧 2. Balance Hídrico Mensual (Agronómico)</div>
         <div class="input-group">
-            <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option>Cargando...</option></select></div>
+            <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option value="">Cargando...</option></select></div>
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
             <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
@@ -203,15 +206,15 @@
                 </div>
             </div>
         </div>
-        <button class="btn btn-blue" onclick="encontrarMasCercana()" style="width:100%; margin-bottom:10px;">
-    🔍 Buscar Estación
-</button>
         <button class="btn btn-gold" onclick="calcularPlanRiego({ skipAemet: true })">✨ Calcular Balance Completo (Vía SiAR)</button>
 
         <div id="panelResultados" style="display:none">
             <div class="chart-container"><canvas id="graficaDoble"></canvas></div>
             <button class="btn btn-blue" style="width:100%" onclick="descargarExcel()">📥 Exportar Tabla Detallada (.xlsx)</button>
-             <div id="notaPlantacion" style="display:none; color:#475569; font-size:0.95rem; margin-top:20px;"></div>
+             <div style="color:#475569; font-size:0.95rem; margin-top:20px;">
+                <strong id="nombreCultivoTabla" style="display:block; color:#1e3a8a; font-size:1.15rem;"></strong>
+                <span id="notaPlantacion"></span>
+             </div>
              <table>
                 <thead>
                     <tr>
@@ -230,7 +233,9 @@
                 <tbody id="cuerpoTabla"></tbody>
                 <tfoot class="total-row">
                     <tr>
-                        <td colspan="4" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td colspan="2" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td id="totalEto" class="col-climate"></td>
+                        <td class="col-climate"></td>
                         <td id="totalEtc"></td>
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
@@ -550,7 +555,7 @@ function renderDiagnosticoSeccion1({ principal, supports, candidatesDiag, bestBy
 if (legacy) legacy.style.display = "none";
 }
     
-function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar, cicloIni, cicloFin }) {
+function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar }) {
   const res = document.getElementById("resBusqueda");
   if (!res) return;
 
@@ -609,7 +614,7 @@ function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar, cicloIni, c
         <div>• ETo: <b>EtPMon</b> (mensual climatológico)</div>
         <div>• Pe: <b>PePMon</b> (mensual climatológico)</div>
 
-        <div style="margin-top:10px; font-weight:700;">Resumen mensual (mm/mes) — ciclo ${cicloIni} → ${cicloFin}</div>
+        <div style="margin-top:10px; font-weight:700;">Resumen mensual (mm/mes), media de los últimos 36 meses</div>
         <div style="overflow:auto; border:1px solid #e5e7eb; border-radius:10px; background:#fff; margin-top:6px;">
           <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
             <thead>
@@ -822,12 +827,12 @@ cultivosData.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
 // Poblar selector
 document.getElementById('selectCultivo').innerHTML =
-    cultivosData.map((c, i) =>
+    '<option value="">Elige un cultivo</option>' + cultivosData.map((c, i) =>
         `<option value="${i}">${c.etiqueta || c.nombre}</option>`
     ).join('');
 
 // Seleccionar el cultivo del último cálculo (se busca por nombre: el índice
-// puede cambiar si el catálogo cambia). Si ya no existe, queda el primero.
+// puede cambiar si el catálogo cambia). Si ya no existe, queda sin elegir.
 if (ultimoCalculo && typeof ultimoCalculo.cultivo === 'string') {
     const idx = cultivosData.findIndex(c => c.nombre === ultimoCalculo.cultivo);
     if (idx >= 0) document.getElementById('selectCultivo').value = String(idx);
@@ -1592,14 +1597,10 @@ estacionSeleccionadaMeta = principal.meta || principal;
 // ⬇️ AQUÍ MISMO PEGAS EL PASO 2.2 ⬇️
 
 // 2) Diagnóstico (SiAR): traer climatología mensual (EtPMon / PePMon) y pintarla
-const cicloIni = document.getElementById("cicloIni").value;
-const cicloFin = document.getElementById("cicloFin").value;
-
+// La estación se elige antes que las fechas: sin ciclo, SiAR devuelve los 12 meses
 const payload = {
   lat: latU,
-  lon: lonU,
-  cicloIni,
-  cicloFin
+  lon: lonU
 };
 
 let resp = await fetch("/api/siar_mensual.py", {
@@ -1621,9 +1622,7 @@ if (!resp.ok || !siar.ok) {
 renderDiagnosticoSeccion1_SIAR({
   principal,
   supports,
-  siar,
-  cicloIni,
-  cicloFin
+  siar
 });
 
 return principal;
@@ -1642,7 +1641,11 @@ async function calcularPlanRiego(opts = {}) {
   if (!isApiMode && !ubicacion) return;
 
   if (!isApiMode && !estacionSeleccionadaId) {
-    return alert("⚠️ La estación aún no ha sido validada en el Paso 1.");
+    return alert("⚠️ Busca primero la estación en el paso 1.");
+  }
+
+  if (!isApiMode && !cultivoDelFormulario()) {
+    return alert("⚠️ Elige un cultivo en el paso 2.");
   }
 
   const volV = isApiMode
@@ -2205,7 +2208,7 @@ if (isApiMode) {
 window._plantacionTexto = cultivo.plantacionTexto || '';
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
-notaPl.style.display = window._plantacionTexto ? 'block' : 'none';
+document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
 
 // Render (tabla + gráfica + semanal) usando el estado actual
 renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin);
@@ -2231,7 +2234,7 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   exportDataMensual = [];
 
   let labels = [], dataPe = [], dataIdeal = [], dataAjustada = [];
-  let sumaAsignada = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
+  let sumaAsignada = 0, sumaEto = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
 
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   // (Asignado sigue mandando cuando los recursos son escasos)
@@ -2258,6 +2261,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
 
 
     sumaAsignada += m3Asignado;
+    sumaEto += m.etoDiaria * m.diasActivos; // la columna va en mm/d; el total, en mm
     sumaEtc += m.etcMm;
     sumaP += m.pMm;
     sumaPe += m.peMm;
@@ -2298,6 +2302,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
 });
   });
 
+  document.getElementById('totalEto').innerText = `${fmtNum(sumaEto, 1)} mm`;
   document.getElementById('totalEtc').innerText = fmtNum(sumaEtc, 1);
   document.getElementById('totalP').innerText = fmtNum(sumaP, 1);
   document.getElementById('totalPe').innerText = fmtNum(sumaPe, 1);
