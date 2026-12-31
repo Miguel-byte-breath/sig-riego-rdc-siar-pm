@@ -145,6 +145,39 @@ def load_estaciones():
 
 
 # ==========================================================
+# Lluvia media de 10 años (archivo del repo)
+# ----------------------------------------------------------
+# La lluvia varía mucho más entre años que la ETo y 3 años se quedan cortos.
+# SIAR limita los registros por minuto, así que la serie larga no se pide en
+# cada cálculo: se guarda ya promediada en lluvia_10anios.json, que se
+# actualiza una vez al año. La ETo sigue con la ventana de 36 meses.
+# Una estación (o un mes) que no esté en el archivo usa los 36 meses.
+# ==========================================================
+def load_lluvia_larga():
+    here = os.path.dirname(__file__)
+    fp = os.path.abspath(os.path.join(here, "..", "lluvia_10anios.json"))
+    try:
+        with open(fp, "r", encoding="utf-8") as f:
+            return json.load(f).get("estaciones", {})
+    except Exception as e:
+        print(f"[siar] lluvia_10anios.json no disponible, se usan 36 meses: {e}")
+        return {}
+
+
+def lluvia_larga_mes(lluvia, code, mes, anios_ventana):
+    """
+    (p, pe, años) del archivo para esa estación y mes, o None si no está o si
+    no aporta más años que la ventana de 36 meses.
+    """
+    try:
+        fila = lluvia[code]["meses"][str(mes)]
+        p, pe, anios = float(fila["p"]), float(fila["pe"]), int(fila["anios"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return (p, pe, anios) if anios > anios_ventana else None
+
+
+# ==========================================================
 # Encontrar estación más cercana
 # ==========================================================
 def nearest_station(lat, lon):
@@ -481,6 +514,8 @@ class handler(BaseHTTPRequestHandler):
             # devolvía un conjunto vacío para esos ciclos (fix 2026-07-30).
             # ==========================================================
             meses_ciclo = meses_del_ciclo(mes_inicio, mes_fin)
+            # Solo en BALANCE: el DIAGNÓSTICO devuelve la ventana pedida tal cual
+            lluvia_larga = load_lluvia_larga() if has_ciclo else {}
             meses_cubiertos = set()
             estacion_por_mes = {}   # {mes: {code, nombre, dist_km, anios}}
             estaciones_probadas = []
@@ -522,11 +557,16 @@ class handler(BaseHTTPRequestHandler):
                         eto_climatologica[mes] = eto_tmp[mes]
                         pe_climatologica[mes] = pe_tmp[mes]
                         p_climatologica[mes] = p_tmp[mes]
+                        anios_lluvia = conteo_tmp.get(mes, 0)
+                        larga = lluvia_larga_mes(lluvia_larga, code, mes, anios_lluvia)
+                        if larga:
+                            p_climatologica[mes], pe_climatologica[mes], anios_lluvia = larga
                         estacion_por_mes[mes] = {
                             "code": code,
                             "nombre": st.get("Estacion"),
                             "dist_km": round(st.get("dist_km", 0.0), 3),
                             "anios": conteo_tmp.get(mes, 0),
+                            "aniosLluvia": anios_lluvia,
                         }
                         nuevos.append(mes)
 
