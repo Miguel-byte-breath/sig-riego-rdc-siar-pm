@@ -922,6 +922,8 @@ function sugerirCategoria(plantacion, datos) {
     const nDens = dens ? Math.round(dens) : null;
     if (cat && cat === seto && nDens < seto.arboles_ha[0]) texto += ` No llega a los ${fmtNum(seto.arboles_ha[0])} árb./ha que recoge la tabla.`;
     if (cat && cat !== seto && !porFc && maxVaso && nDens > maxVaso) texto += ` Pasa de los ${fmtNum(maxVaso)} árb./ha que recoge la tabla.`;
+    const minVaso = vasos[0].arboles_ha[0];
+    if (cat === vasos[0] && !porFc && minVaso && nDens < minVaso) texto += ` No llega a los ${fmtNum(minVaso)} árb./ha que recoge la tabla.`;
     const maxFc = ultimo.suelo_cubierto[1];
     if (cat === ultimo && pct !== null && maxFc && pct > maxFc) texto += ` Pasa del ${maxFc} % que recoge la tabla.`;
     return { cat, texto, pct };
@@ -998,7 +1000,7 @@ function mostrarPlantacion(guardado) {
                 <span class="categoria-kc"><small>Kc</small> ${kc(c)}</span>
             </span>
         </label>`).join('');
-    elPl('plFuente').textContent = `Kc inicial / medio / final, tal cual en la ${p.fuente}, sin interpolar. Catálogo SIEX: ${p.siex}.`;
+    elPl('plFuente').textContent = `Kc inicial / medio / final, tal cual en la ${p.fuente}, sin interpolar. Catálogo SIEX: ${p.siex}.${p.ciclo ? ` ${p.ciclo}` : ''}`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;

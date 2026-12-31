@@ -152,7 +152,23 @@
   },
   {
     "nombre": "Caqui",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": { "ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174 },
+    "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "213, caqui",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [{"nombre": "caqui", "filas": 5, "arboles": 3}],
+      "marcos_fuente": "Malagón, 2015, pág. 84",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.4, "fin": 0.25}, "suelo_cubierto": [null, 15], "joven": true},
+        {"id": "media", "nombre": "300-500 árb./ha", "kc": {"ini": 0.3, "mid": 0.65, "fin": 0.35}, "suelo_cubierto": [15, 40], "arboles_ha": [300, 500]},
+        {"id": "alta", "nombre": "500-800 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.8 'Persimmon', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para el caqui; la tabla 6.3 no da duración de fases."
   },
   {
     "nombre": "Ciruelo",
