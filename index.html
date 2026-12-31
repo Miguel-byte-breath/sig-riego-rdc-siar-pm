@@ -40,6 +40,36 @@
         .main-input { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: #fff; width: 100%; box-sizing: border-box; transition: all 0.2s; }
         .main-input:focus { border-color: #ca8a04; outline: none; box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.1); }
         
+        /* TIPO DE PLANTACIÓN (categorías FAO-56 revisada) */
+        .plantacion { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-bottom: 25px; }
+        .plantacion[hidden], .plantacion [hidden] { display: none; }
+        .plantacion fieldset { flex: 1.1 1 300px; min-width: 0; border: 0; margin: 0; padding: 0; }
+        .plantacion legend { padding: 0; margin-bottom: 4px; color: #64748b; }
+        .plantacion p { margin: 0; font-size: 0.85rem; color: #475569; line-height: 1.45; }
+        .categorias { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+        .categoria { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; }
+        .categoria:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
+        .categoria:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
+        .categoria input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #2563eb; }
+        .categoria-datos { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; }
+        .categoria-datos strong { display: block; color: #0f172a; }
+        .categoria-datos small { font-size: 0.85rem; color: #475569; }
+        .categoria-kc { white-space: nowrap; color: #1e40af; font-weight: 700; }
+        .ayuda-plantacion { flex: 1 1 300px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: #eff6ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 18px; }
+        .ayuda-plantacion label, .ayuda-rotulo { font-size: 0.9rem; color: #334155; }
+        .fila-marco { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; color: #475569; }
+        .fila-marco input { width: 52px; padding: 12px 4px; text-align: center; }
+        .fila-marco #plDens { width: 72px; }
+        .fila-copas { display: flex; flex-wrap: wrap; gap: 12px; }
+        .fila-copas label { flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px; }
+        .fila-cubierto { display: flex; gap: 14px; align-items: center; }
+        .dibujo-copas { position: relative; overflow: hidden; flex: none; width: 132px; height: 120px; border-radius: 8px; background: #e7d3b1; border: 1px solid #cdb48a; }
+        .dibujo-copas i { position: absolute; background: #4d7c3a; }
+        .btn-suave { min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #1d4ed8; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .btn-suave:hover { background: #dbeafe; }
+        .resultado-plantacion { background: #fff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; line-height: 1.45; }
+        .resultado-plantacion .btn-suave { margin-top: 8px; }
+
         /* BOTONES */
         .btn { padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: all 0.2s; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-blue { background: #3b82f6; color: white; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3); }
@@ -121,25 +151,70 @@
                 <button type="button" class="btn-borrar" onclick="borrarUltimaParcela()">Borrar</button>
             </div>
         </div>
+        <button class="btn btn-blue" onclick="encontrarMasCercana()" style="width:100%; margin:16px 0 10px;">
+    🔍 Buscar Estación
+</button>
         <div id="resBusqueda" class="result-box" style="display:none"></div>
     </div>
 <div id="resTrazabilidad" style="display:none; margin-top:12px;"></div>
     <div class="card">
         <div class="header-step">💧⚖️💧 2. Balance Hídrico Mensual (Agronómico)</div>
         <div class="input-group">
-            <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option>Cargando...</option></select></div>
+            <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option value="">Cargando...</option></select></div>
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
             <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
         </div>
-        <button class="btn btn-blue" onclick="encontrarMasCercana()" style="width:100%; margin-bottom:10px;">
-    🔍 Buscar Estación
-</button>
+        <div id="plantacion" class="plantacion" hidden>
+            <fieldset>
+                <legend class="input-label">Tu plantación</legend>
+                <p>Elige la categoría de la FAO-56 revisada que más se parece a la tuya.</p>
+                <div id="plCategorias" class="categorias"></div>
+                <p id="plFuente"></p>
+            </fieldset>
+            <div class="ayuda-plantacion">
+                <strong style="color:#1e3a8a">¿No sabes cuál es la tuya? Calcúlalo</strong>
+                <div>
+                    <span class="ayuda-rotulo">Marco, en metros</span>
+                    <div class="fila-marco">
+                        <input type="text" inputmode="decimal" autocomplete="off" id="plFilas" class="main-input" aria-label="Metros entre filas"> ×
+                        <input type="text" inputmode="decimal" autocomplete="off" id="plArboles" class="main-input" aria-label="Metros entre árboles"> =
+                        <input type="text" inputmode="numeric" autocomplete="off" id="plDens" class="main-input" aria-label="Árboles por hectárea"> árb./ha
+                    </div>
+                    <p>¿Otro tipo de marco? Escribe los árboles por hectárea.</p>
+                    <div id="plMarcos" class="fila-marco"></div>
+                    <p id="plMarcosFuente"></p>
+                </div>
+                <div class="fila-copas">
+                    <label>Forma de las copas
+                        <select id="plForma" class="main-input"><option value="sep">Separadas</option><option value="fila">Fila continua</option></select>
+                    </label>
+                    <label><span id="plCopaRotulo">Ancho de copa (m)</span>
+                        <input type="text" inputmode="decimal" autocomplete="off" id="plCopa" class="main-input" placeholder="Ej. 4">
+                    </label>
+                </div>
+                <div class="fila-cubierto">
+                    <div id="plDibujo" class="dibujo-copas" aria-hidden="true"></div>
+                    <div>
+                        <div id="plCubierto" style="color:#1e3a8a; font-weight:700"></div>
+                        <p>Es lo que tapan las copas vistas desde arriba, en vertical. No es la sombra, que se mueve con el sol.</p>
+                    </div>
+                </div>
+                <div class="resultado-plantacion" aria-live="polite">
+                    <div id="plResultado"></div>
+                    <button type="button" id="plElegir" class="btn-suave" hidden></button>
+                </div>
+            </div>
+        </div>
         <button class="btn btn-gold" onclick="calcularPlanRiego({ skipAemet: true })">✨ Calcular Balance Completo (Vía SiAR)</button>
 
         <div id="panelResultados" style="display:none">
             <div class="chart-container"><canvas id="graficaDoble"></canvas></div>
             <button class="btn btn-blue" style="width:100%" onclick="descargarExcel()">📥 Exportar Tabla Detallada (.xlsx)</button>
+             <div style="color:#475569; font-size:0.95rem; margin-top:20px;">
+                <strong id="nombreCultivoTabla" style="display:block; color:#1e3a8a; font-size:1.15rem;"></strong>
+                <span id="notaPlantacion"></span>
+             </div>
              <table>
                 <thead>
                     <tr>
@@ -158,7 +233,10 @@
                 <tbody id="cuerpoTabla"></tbody>
                 <tfoot class="total-row">
                     <tr>
-                        <td colspan="5" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td colspan="2" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td id="totalEto" class="col-climate"></td>
+                        <td class="col-climate"></td>
+                        <td id="totalEtc"></td>
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
@@ -477,7 +555,7 @@ function renderDiagnosticoSeccion1({ principal, supports, candidatesDiag, bestBy
 if (legacy) legacy.style.display = "none";
 }
     
-function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar, cicloIni, cicloFin }) {
+function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar }) {
   const res = document.getElementById("resBusqueda");
   if (!res) return;
 
@@ -536,7 +614,7 @@ function renderDiagnosticoSeccion1_SIAR({ principal, supports, siar, cicloIni, c
         <div>• ETo: <b>EtPMon</b> (mensual climatológico)</div>
         <div>• Pe: <b>PePMon</b> (mensual climatológico)</div>
 
-        <div style="margin-top:10px; font-weight:700;">Resumen mensual (mm/mes) — ciclo ${cicloIni} → ${cicloFin}</div>
+        <div style="margin-top:10px; font-weight:700;">Resumen mensual (mm/mes), media de los últimos 36 meses</div>
         <div style="overflow:auto; border:1px solid #e5e7eb; border-radius:10px; background:#fff; margin-top:6px;">
           <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
             <thead>
@@ -749,17 +827,226 @@ cultivosData.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
 // Poblar selector
 document.getElementById('selectCultivo').innerHTML =
-    cultivosData.map((c, i) =>
+    '<option value="">Elige un cultivo</option>' + cultivosData.map((c, i) =>
         `<option value="${i}">${c.etiqueta || c.nombre}</option>`
     ).join('');
 
 // Seleccionar el cultivo del último cálculo (se busca por nombre: el índice
-// puede cambiar si el catálogo cambia). Si ya no existe, queda el primero.
+// puede cambiar si el catálogo cambia). Si ya no existe, queda sin elegir.
 if (ultimoCalculo && typeof ultimoCalculo.cultivo === 'string') {
     const idx = cultivosData.findIndex(c => c.nombre === ultimoCalculo.cultivo);
     if (idx >= 0) document.getElementById('selectCultivo').value = String(idx);
 }
+
+document.getElementById('selectCultivo').addEventListener('change', () => mostrarPlantacion());
+mostrarPlantacion(ultimoCalculo && cultivoDelFormulario()?.nombre === ultimoCalculo.cultivo ? ultimoCalculo.plantacion : null);
 });
+
+// =======================
+// TIPO DE PLANTACIÓN (categorías de la FAO-56 revisada)
+// El usuario elige una categoría y el Kc es el de la tabla, sin interpolar.
+// El marco y el suelo cubierto solo ayudan a saber en cuál se cae.
+// =======================
+const elPl = id => document.getElementById(id);
+
+function cultivoDelFormulario() {
+    return cultivosData[elPl('selectCultivo').value];
+}
+
+function categoriaElegida(cultivo) {
+    const id = document.querySelector('input[name="plCategoria"]:checked')?.value;
+    return cultivo?.plantacion?.categorias.find(c => c.id === id) || null;
+}
+
+// El cultivo con el Kc de la categoría elegida; si no tiene categorías, tal cual.
+function cultivoConPlantacion(cultivo) {
+    const cat = categoriaElegida(cultivo);
+    return cat ? { ...cultivo, kc: cat.kc, plantacionTexto: `${cat.nombre} (${cultivo.plantacion.fuente})` } : cultivo;
+}
+
+// Medida en metros con coma o punto; null si está vacía o no se entiende.
+function leerMedida(texto) {
+    const t = String(texto ?? '').trim();
+    const n = /^\d+([.,]\d*)?$/.test(t) ? Number(t.replace(',', '.')) : NaN;
+    return n >= 0.2 && n <= 50 ? n : null;
+}
+
+function arbolesPorHa(filas, arboles) {
+    return filas && arboles ? 10000 / (filas * arboles) : null;
+}
+
+// Fracción de suelo cubierto vista desde arriba (fc de la FAO-56 revisada).
+// Copas separadas: círculos, como en su ejemplo 9.5 (pág. 307), sin contar dos veces lo que se solapa.
+// Fila continua: ancho de la fila entre ancho de la calle (aproximación propia).
+function sueloCubierto({ filas, arboles, dens, forma, copa }) {
+    if (!copa) return null;
+    if (forma === 'fila') return filas ? Math.min(1, copa / filas) : null;
+    const lado = dens ? Math.sqrt(10000 / dens) : null;
+    const a = filas && arboles ? filas : lado, b = filas && arboles ? arboles : lado;
+    if (!a || !b) return null;
+    const r2 = copa * copa / 4;
+    if (copa <= Math.min(a, b)) return Math.PI * r2 / (a * b);
+    if (copa * copa >= a * a + b * b) return 1;
+    const N = 80, nu = Math.ceil(copa / 2 / a) + 1, nv = Math.ceil(copa / 2 / b) + 1;
+    let dentro = 0;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        const x = (i + 0.5) / N * a, y = (j + 0.5) / N * b;
+        let ok = false;
+        for (let u = 0; u <= nu && !ok; u++) for (let v = 0; v <= nv && !ok; v++) ok = (x - u * a) ** 2 + (y - v * b) ** 2 <= r2;
+        if (ok) dentro++;
+    }
+    return dentro / (N * N);
+}
+
+// Qué categoría se parece más. Si árboles/ha y suelo cubierto no coinciden, se
+// recomienda la del suelo cubierto. Un límite compartido entre dos categorías
+// cae en la menor, salvo que esa diga «menos de».
+function sugerirCategoria(plantacion, datos) {
+    const cats = plantacion.categorias, seto = cats.find(c => c.seto), vasos = cats.filter(c => c.arboles_ha && !c.seto);
+    const joven = cats.find(c => c.joven), dens = datos.dens, fc = sueloCubierto(datos);
+    const pct = fc === null ? null : Math.round(fc * 100);
+    const enRango = (v, [min, max]) => max === null || (min === null ? v < max : v <= max);
+    const ultimo = vasos[vasos.length - 1], maxVaso = ultimo.arboles_ha[1];
+
+    let porDens = null, porFc = null;
+    if (seto && datos.forma === 'fila' && dens && dens > (maxVaso ?? seto.arboles_ha[0])) porDens = porFc = seto;
+    else {
+        if (dens) porDens = vasos.find(c => enRango(dens, c.arboles_ha)) || ultimo;
+        if (pct !== null) porFc = joven && pct < joven.suelo_cubierto[1] ? joven : vasos.find(c => enRango(pct, c.suelo_cubierto)) || ultimo;
+    }
+    const cat = porFc || porDens;
+    const corto = c => c.joven ? 'la joven' : `«${c.nombre}»`;
+    let texto = 'Escribe tu marco para ver en qué categoría caes.';
+    if (porFc && porDens && porFc !== porDens) texto = `Por árboles sería ${corto(porDens)}; por suelo cubierto, ${corto(porFc)}. Recomendamos guiarse por el suelo cubierto: es lo que más pesa en el consumo.`;
+    else if (cat) texto = `Lo más parecido a tu parcela es ${corto(cat)}.`;
+    const nDens = dens ? Math.round(dens) : null;
+    if (cat && cat === seto && nDens < seto.arboles_ha[0]) texto += ` No llega a los ${fmtNum(seto.arboles_ha[0])} árb./ha que recoge la tabla.`;
+    if (cat && cat !== seto && !porFc && maxVaso && nDens > maxVaso) texto += ` Pasa de los ${fmtNum(maxVaso)} árb./ha que recoge la tabla.`;
+    const maxFc = ultimo.suelo_cubierto[1];
+    if (cat === ultimo && pct !== null && maxFc && pct > maxFc) texto += ` Pasa del ${maxFc} % que recoge la tabla.`;
+    return { cat, texto, pct };
+}
+
+function leerPlantacion() {
+    const filas = leerMedida(elPl('plFilas').value), arboles = leerMedida(elPl('plArboles').value);
+    const escrita = leerRecursos(elPl('plDens').value);
+    return {
+        filas, arboles, forma: elPl('plForma').value, copa: leerMedida(elPl('plCopa').value),
+        dens: arbolesPorHa(filas, arboles) || (escrita > 0 ? escrita : null)
+    };
+}
+
+function dibujarCopas({ filas, arboles, dens, forma, copa }) {
+    const ancho = 132, alto = 120, e = 11, lado = dens ? Math.sqrt(10000 / dens) : null;
+    const a = filas && arboles ? filas : (forma === 'fila' && filas) || lado, b = filas && arboles ? arboles : lado;
+    const caja = elPl('plDibujo');
+    caja.replaceChildren();
+    if (!copa || !a || a < 1 || (forma !== 'fila' && (!b || b < 1))) return;
+    const pinta = (x, y, w, h, radio) => {
+        const i = document.createElement('i');
+        i.style.cssText = `left:${x * e}px;top:${y * e}px;width:${w * e}px;height:${h * e}px;border-radius:${radio}`;
+        caja.appendChild(i);
+    };
+    for (let x = a / 2; (x - copa / 2) * e < ancho; x += a) {
+        if (forma === 'fila') { pinta(x - copa / 2, 0, copa, alto / e, 0); continue; }
+        for (let y = b / 2; (y - copa / 2) * e < alto; y += b) pinta(x - copa / 2, y - copa / 2, copa, copa, '50%');
+    }
+}
+
+function actualizarAyudaPlantacion() {
+    const cultivo = cultivoDelFormulario();
+    if (!cultivo?.plantacion) return;
+    const datos = leerPlantacion(), { cat, texto, pct } = sugerirCategoria(cultivo.plantacion, datos);
+    elPl('plCopaRotulo').textContent = datos.forma === 'fila' ? 'Ancho de la fila (m)' : 'Ancho de copa (m)';
+    elPl('plCubierto').textContent = pct !== null ? `${pct} % de suelo cubierto`
+        : datos.copa ? 'Falta el marco para calcular el suelo cubierto' : 'Suelo cubierto: escribe el ancho';
+    elPl('plResultado').textContent = texto;
+    const boton = elPl('plElegir');
+    boton.hidden = !cat || cat === categoriaElegida(cultivo);
+    if (cat) { boton.textContent = `Elegir «${cat.nombre}»`; boton.dataset.categoria = cat.id; }
+    dibujarCopas(datos);
+}
+
+function ponerMarco(filas, arboles) {
+    elPl('plFilas').value = numeroATexto(filas);
+    elPl('plArboles').value = numeroATexto(arboles);
+    elPl('plDens').value = Math.round(arbolesPorHa(filas, arboles));
+}
+
+function elegirCategoria(id) {
+    const radio = [...document.querySelectorAll('input[name="plCategoria"]')].find(r => r.value === id);
+    if (radio) radio.checked = true;
+    actualizarAyudaPlantacion();
+}
+
+function rangoSuelo([min, max]) {
+    return min === null ? `Menos del ${max} %` : max === null ? `Más del ${min} %` : `Del ${min} al ${max} %`;
+}
+
+// Muestra la elección si el cultivo tiene categorías. `guardado` recupera la del último cálculo.
+function mostrarPlantacion(guardado) {
+    const p = cultivoDelFormulario()?.plantacion;
+    elPl('plantacion').hidden = !p;
+    if (!p) return elPl('plCategorias').replaceChildren();
+
+    const kc = c => [c.kc.ini, c.kc.mid, c.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
+    elPl('plCategorias').innerHTML = p.categorias.map(c => `
+        <label class="categoria">
+            <input type="radio" name="plCategoria" value="${c.id}">
+            <span class="categoria-datos">
+                <span><strong>${c.nombre}</strong><small>${rangoSuelo(c.suelo_cubierto)} de suelo cubierto</small></span>
+                <span class="categoria-kc"><small>Kc</small> ${kc(c)}</span>
+            </span>
+        </label>`).join('');
+    elPl('plFuente').textContent = `Kc inicial / medio / final, tal cual en la ${p.fuente}, sin interpolar. Catálogo SIEX: ${p.siex}.`;
+
+    const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
+    const varios = p.marcos.length > 1;
+    elPl('plMarcos').hidden = !varios;
+    elPl('plMarcos').replaceChildren(...(varios ? p.marcos : []).map(m => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn-suave';
+        b.textContent = `${m.nombre[0].toUpperCase()}${m.nombre.slice(1)}, ${marco(m)}`;
+        b.addEventListener('click', () => { ponerMarco(m.filas, m.arboles); actualizarAyudaPlantacion(); });
+        return b;
+    }));
+    elPl('plMarcosFuente').textContent = varios
+        ? `Marcos típicos: ${p.marcos_fuente}.`
+        : `Marco típico del ${p.marcos[0].nombre}: ${marco(p.marcos[0])} (${p.marcos_fuente}).`;
+
+    ponerMarco(p.marcos[0].filas, p.marcos[0].arboles);
+    elPl('plForma').value = 'sep';
+    elPl('plCopa').value = '';
+    let id = p.defecto;
+    if (guardado && p.categorias.some(c => c.id === guardado.categoria)) {
+        id = guardado.categoria;
+        for (const [campo, el] of [['filas', 'plFilas'], ['arboles', 'plArboles'], ['dens', 'plDens'], ['copa', 'plCopa']])
+            if (typeof guardado[campo] === 'string') elPl(el).value = guardado[campo];
+        if (guardado.forma === 'fila') elPl('plForma').value = 'fila';
+    }
+    elegirCategoria(id);
+}
+
+function plantacionParaGuardar(cultivo) {
+    const cat = categoriaElegida(cultivo);
+    return cat ? {
+        categoria: cat.id, forma: elPl('plForma').value, filas: elPl('plFilas').value,
+        arboles: elPl('plArboles').value, dens: elPl('plDens').value, copa: elPl('plCopa').value
+    } : null;
+}
+
+elPl('plCategorias').addEventListener('change', actualizarAyudaPlantacion);
+elPl('plElegir').addEventListener('click', ev => elegirCategoria(ev.currentTarget.dataset.categoria));
+['plFilas', 'plArboles'].forEach(id => elPl(id).addEventListener('input', () => {
+    const n = arbolesPorHa(leerMedida(elPl('plFilas').value), leerMedida(elPl('plArboles').value));
+    elPl('plDens').value = n ? Math.round(n) : '';
+    actualizarAyudaPlantacion();
+}));
+elPl('plDens').addEventListener('input', () => {
+    elPl('plFilas').value = elPl('plArboles').value = '';
+    actualizarAyudaPlantacion();
+});
+['plForma', 'plCopa'].forEach(id => elPl(id).addEventListener('input', actualizarAyudaPlantacion));
 
 // Funciones Auxiliares
 function daysBetweenInclusive(dateA, dateB) {
@@ -1310,14 +1597,10 @@ estacionSeleccionadaMeta = principal.meta || principal;
 // ⬇️ AQUÍ MISMO PEGAS EL PASO 2.2 ⬇️
 
 // 2) Diagnóstico (SiAR): traer climatología mensual (EtPMon / PePMon) y pintarla
-const cicloIni = document.getElementById("cicloIni").value;
-const cicloFin = document.getElementById("cicloFin").value;
-
+// La estación se elige antes que las fechas: sin ciclo, SiAR devuelve los 12 meses
 const payload = {
   lat: latU,
-  lon: lonU,
-  cicloIni,
-  cicloFin
+  lon: lonU
 };
 
 let resp = await fetch("/api/siar_mensual.py", {
@@ -1339,9 +1622,7 @@ if (!resp.ok || !siar.ok) {
 renderDiagnosticoSeccion1_SIAR({
   principal,
   supports,
-  siar,
-  cicloIni,
-  cicloFin
+  siar
 });
 
 return principal;
@@ -1360,7 +1641,11 @@ async function calcularPlanRiego(opts = {}) {
   if (!isApiMode && !ubicacion) return;
 
   if (!isApiMode && !estacionSeleccionadaId) {
-    return alert("⚠️ La estación aún no ha sido validada en el Paso 1.");
+    return alert("⚠️ Busca primero la estación en el paso 1.");
+  }
+
+  if (!isApiMode && !cultivoDelFormulario()) {
+    return alert("⚠️ Elige un cultivo en el paso 2.");
   }
 
   const volV = isApiMode
@@ -1377,6 +1662,7 @@ async function calcularPlanRiego(opts = {}) {
       const c = cultivosData[document.getElementById('selectCultivo').value];
       localStorage.setItem('sigRiego.ultimoCalculo', JSON.stringify({
         cultivo:  c ? c.nombre : null,
+        plantacion: plantacionParaGuardar(c),
         cicloIni: document.getElementById('cicloIni').value,
         cicloFin: document.getElementById('cicloFin').value,
         vol:      volV
@@ -1446,7 +1732,7 @@ for (const st of supportStations) {
         // --- LÓGICA AGRONÓMICA ORIGINAL ---
         const cultivo = isApiMode
           ? cultivosData.find(c => normalizar(c.nombre) === normalizar(apiParams.cultivo))
-          : cultivosData[document.getElementById('selectCultivo').value];
+          : cultivoConPlantacion(cultivosData[document.getElementById('selectCultivo').value]);
         const fIni = isApiMode
           ? new Date(apiParams.fecha_ini)
           : new Date(document.getElementById('cicloIni').value);
@@ -1919,6 +2205,11 @@ if (isApiMode) {
   };
 }
 
+window._plantacionTexto = cultivo.plantacionTexto || '';
+const notaPl = document.getElementById('notaPlantacion');
+notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
+document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
+
 // Render (tabla + gráfica + semanal) usando el estado actual
 renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin);
 
@@ -1943,7 +2234,7 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   exportDataMensual = [];
 
   let labels = [], dataPe = [], dataIdeal = [], dataAjustada = [];
-  let sumaAsignada = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
+  let sumaAsignada = 0, sumaEto = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
 
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   // (Asignado sigue mandando cuando los recursos son escasos)
@@ -1970,6 +2261,8 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
 
 
     sumaAsignada += m3Asignado;
+    sumaEto += m.etoDiaria * m.diasActivos; // la columna va en mm/d; el total, en mm
+    sumaEtc += m.etcMm;
     sumaP += m.pMm;
     sumaPe += m.peMm;
     sumaRDC += Number(m3RdcAgro || 0);
@@ -2004,10 +2297,13 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   "Pe (mm)": fmtNum(m.peMm, 1),
   "NHn (m3/ha)": Math.round(m.nhn_m3),
   "Asignado (m3/ha)": Math.round(m3Asignado),
-  "Ajuste RDC (m3/ha)": Math.round(m3RdcAgro)
+  "Ajuste RDC (m3/ha)": Math.round(m3RdcAgro),
+  ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {})
 });
   });
 
+  document.getElementById('totalEto').innerText = `${fmtNum(sumaEto, 1)} mm`;
+  document.getElementById('totalEtc').innerText = fmtNum(sumaEtc, 1);
   document.getElementById('totalP').innerText = fmtNum(sumaP, 1);
   document.getElementById('totalPe').innerText = fmtNum(sumaPe, 1);
   document.getElementById('totalIdeal').innerText = fmtNum(sumaNHn);
