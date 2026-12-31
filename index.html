@@ -230,7 +230,8 @@
                 <tbody id="cuerpoTabla"></tbody>
                 <tfoot class="total-row">
                     <tr>
-                        <td colspan="5" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td colspan="4" style="text-align:right">TOTAL CAMPAÑA:</td>
+                        <td id="totalEtc"></td>
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
@@ -2230,7 +2231,7 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   exportDataMensual = [];
 
   let labels = [], dataPe = [], dataIdeal = [], dataAjustada = [];
-  let sumaAsignada = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
+  let sumaAsignada = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
 
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   // (Asignado sigue mandando cuando los recursos son escasos)
@@ -2257,6 +2258,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
 
 
     sumaAsignada += m3Asignado;
+    sumaEtc += m.etcMm;
     sumaP += m.pMm;
     sumaPe += m.peMm;
     sumaRDC += Number(m3RdcAgro || 0);
@@ -2296,6 +2298,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
 });
   });
 
+  document.getElementById('totalEtc').innerText = fmtNum(sumaEtc, 1);
   document.getElementById('totalP').innerText = fmtNum(sumaP, 1);
   document.getElementById('totalPe').innerText = fmtNum(sumaPe, 1);
   document.getElementById('totalIdeal').innerText = fmtNum(sumaNHn);
