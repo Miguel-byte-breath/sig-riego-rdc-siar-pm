@@ -145,11 +145,13 @@ def load_estaciones():
 
 
 # ==========================================================
-# Lluvia media de 10 años (archivo del repo)
+# Lluvia de 10 años: mediana mensual (archivo del repo)
 # ----------------------------------------------------------
 # La lluvia varía mucho más entre años que la ETo y 3 años se quedan cortos.
+# Se usa la mediana (año normal): un episodio extremo, como octubre de 2024
+# en Godelleta (665 mm), aún arrastra la media de 10 años.
 # SIAR limita los registros por minuto, así que la serie larga no se pide en
-# cada cálculo: se guarda ya promediada en lluvia_10anios.json, que se
+# cada cálculo: se guarda ya resumida en lluvia_10anios.json, que se
 # actualiza una vez al año. La ETo sigue con la ventana de 36 meses.
 # Una estación (o un mes) que no esté en el archivo usa los 36 meses.
 # ==========================================================
