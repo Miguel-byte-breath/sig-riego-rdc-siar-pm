@@ -1,0 +1,51 @@
+name: Descargar lluvia de SiAR
+
+# Una tanda cada noche hasta completar las estaciones. Los datos quedan en la
+# rama datos-lluvia: la app publicada no cambia.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: descargar-lluvia
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperar lo ya descargado
+        run: |
+          if git fetch --depth 1 origin datos-lluvia; then
+            git worktree add -B datos-lluvia ../datos FETCH_HEAD
+          else
+            git worktree add --detach ../datos
+            cd ../datos
+            git checkout --orphan datos-lluvia
+            git rm -rfq .
+            echo '{"git":{"deploymentEnabled":false}}' > vercel.json
+          fi
+
+      - name: Descargar la tanda de hoy
+        env:
+          SIAR_BASE_URL: https://servicio.mapa.gob.es/siarapi
+          SIAR_NIF: ${{ secrets.SIAR_NIF }}
+          SIAR_PASSWORD: ${{ secrets.SIAR_PASSWORD }}
+        run: |
+          pip install -q -r requirements.txt
+          python3 -u scripts/descargar_lluvia.py ../datos
+
+      - name: Guardar
+        if: always()
+        run: |
+          cd ../datos
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "datos: lluvia SiAR"
+          git push origin HEAD:datos-lluvia
