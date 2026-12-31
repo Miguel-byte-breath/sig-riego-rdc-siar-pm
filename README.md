@@ -21,7 +21,7 @@ Proporcionar una estimación robusta, reproducible y auditable de las necesidade
 
 El modelo se basa en:
 
-- Climatología mensual media, independiente del año del ciclo: ET<sub>o</sub> de los últimos 36 meses cerrados (3 valores por mes del calendario) y mediana de la lluvia de 10 años en las estaciones incluidas en `lluvia_10anios.json` (en el resto, también 36 meses)
+- Climatología mensual media de los últimos 36 meses cerrados disponibles (3 valores por mes del calendario), independiente del año del ciclo
 - Datos agroclimáticos oficiales validados institucionalmente
 - Separación explícita entre:
   - Demanda evaporativa (capa física)
@@ -120,16 +120,6 @@ marzo–septiembre de 2024–2026 y octubre de 2023–2025.
 Esto permite planificar campañas futuras y ciclos que cruzan el año natural con 3 campañas completas.
 
 Se calcula climatología mensual media para los meses activos del ciclo.
-
-### Lluvia: mediana de 10 años
-
-La lluvia cambia mucho más de un año a otro que la ET<sub>o</sub>, y con 3 años un solo episodio
-extremo pesa un tercio de la media. Por eso la precipitación (P) y la precipitación efectiva (Pe)
-se leen de `lluvia_10anios.json`, con la mediana mensual de 10 años por estación calculada a partir
-de los datos mensuales del SIAR. La mediana representa un año normal y apenas se ve afectada por
-episodios extremos, que sí arrastran la media. El archivo se actualiza una vez al año.
-
-Si una estación no está en el archivo, su lluvia sigue saliendo de la ventana de 36 meses.
 
 ---
 
