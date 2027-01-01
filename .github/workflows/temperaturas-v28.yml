@@ -1,0 +1,37 @@
+name: Temperaturas de Godelleta (prueba de grados-día)
+
+# Consulta única, solo en esta rama de prueba. No toca la app ni datos-lluvia.
+on:
+  push:
+    branches: [claude/project-thread-ngco68]
+    paths: [.github/workflows/temperaturas-v28.yml]
+
+permissions:
+  contents: write
+
+# El mismo grupo que la descarga de lluvia: nunca corren a la vez.
+concurrency:
+  group: descargar-lluvia
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        env:
+          SIAR_BASE_URL: https://servicio.mapa.gob.es/siarapi
+          SIAR_NIF: ${{ secrets.SIAR_NIF }}
+          SIAR_PASSWORD: ${{ secrets.SIAR_PASSWORD }}
+        run: |
+          pip install -q -r requirements.txt
+          mkdir -p docs/gdd
+          python3 -u scripts/descargar_temperaturas_v28.py docs/gdd/temperaturas_V28_2024-2026.csv
+      - name: Guardar en esta rama
+        if: always()
+        run: |
+          git add docs/gdd
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "datos: temperaturas diarias de Godelleta 2024-2026 (SiAR)"
+          git push origin HEAD:claude/project-thread-ngco68
