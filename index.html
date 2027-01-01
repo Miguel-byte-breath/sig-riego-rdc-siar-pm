@@ -179,9 +179,9 @@
                     <div class="fila-marco">
                         <input type="text" inputmode="decimal" autocomplete="off" id="plFilas" class="main-input" aria-label="Metros entre filas"> ×
                         <input type="text" inputmode="decimal" autocomplete="off" id="plArboles" class="main-input" aria-label="Metros entre árboles"> =
-                        <input type="text" inputmode="numeric" autocomplete="off" id="plDens" class="main-input" aria-label="Árboles por hectárea"> árb./ha
+                        <input type="text" inputmode="numeric" autocomplete="off" id="plDens" class="main-input" aria-label="Plantas por hectárea"> <span id="plUnidad">árb./ha</span>
                     </div>
-                    <p>¿Otro tipo de marco? Escribe los árboles por hectárea.</p>
+                    <p id="plOtroMarco"></p>
                     <div id="plMarcos" class="fila-marco"></div>
                     <p id="plMarcosFuente"></p>
                 </div>
@@ -862,14 +862,16 @@ function categoriaElegida(cultivo) {
 // Kc mensual de una categoría = Kc de SiAR del mes × (Kc medio FAO de la categoría / kc_fao),
 // con kc_fao = Kc medio FAO de la categoría a la que corresponde el Kc de SiAR.
 function kcDeCategoria(plantacion, cat) {
-    const t = plantacion.temporada, f = cat.kc.mid / t.kc_fao;
+    const t = plantacion.temporada;
+    if (!t) return cat.kc; // por etapas FAO: inicial, desarrollo, media y final
+    const f = cat.kc.mid / t.kc_fao;
     return Object.fromEntries(Object.entries(t.kc).map(([mes, kc]) => [mes, Math.round(kc * f * 100 + 1e-9) / 100]));
 }
 
 // El cultivo con el Kc de la categoría elegida; si no tiene categorías, tal cual.
 function cultivoConPlantacion(cultivo) {
     const cat = categoriaElegida(cultivo);
-    return cat ? { ...cultivo, kc: kcDeCategoria(cultivo.plantacion, cat), plantacionTexto: `${cat.nombre} (temporada de SiAR, nivel de la ${cultivo.plantacion.fuente})` } : cultivo;
+    return cat ? { ...cultivo, kc: kcDeCategoria(cultivo.plantacion, cat), plantacionTexto: `${cat.nombre} (${cultivo.plantacion.temporada ? 'temporada de SiAR, nivel de la ' : ''}${cultivo.plantacion.fuente})` } : cultivo;
 }
 
 // Medida en metros con coma o punto; null si está vacía o no se entiende.
@@ -906,32 +908,55 @@ function sueloCubierto({ filas, arboles, dens, forma, copa }) {
     return dentro / (N * N);
 }
 
-// Qué categoría se parece más. Si árboles/ha y suelo cubierto no coinciden, se
-// recomienda la del suelo cubierto. Un límite compartido entre dos categorías
-// cae en la menor, salvo que esa diga «menos de».
-function sugerirCategoria(plantacion, datos) {
-    const cats = plantacion.categorias, seto = cats.find(c => c.seto), vasos = cats.filter(c => c.arboles_ha && !c.seto);
-    const joven = cats.find(c => c.joven), dens = datos.dens, fc = sueloCubierto(datos);
-    const pct = fc === null ? null : Math.round(fc * 100);
-    const enRango = (v, [min, max]) => max === null || (min === null ? v < max : v <= max);
-    const ultimo = vasos[vasos.length - 1], maxVaso = ultimo.arboles_ha[1];
+// Categorías en las que cae un valor. Un límite compartido por dos categorías
+// cae en la menor; si el valor no está en ninguna, devuelve las más cercanas.
+function categoriasPara(cats, campo, v) {
+    const dentro = cats.filter(c => {
+        const [min, max] = c[campo];
+        return (min === null || v > min) && (max === null || (min === null ? v < max : v <= max));
+    });
+    if (dentro.length) return dentro;
+    const distancia = ([min, max]) => min !== null && v <= min ? min - v : v - max;
+    const d = Math.min(...cats.map(c => distancia(c[campo])));
+    const cerca = cats.filter(c => distancia(c[campo]) === d);
+    return cerca.some(c => c[campo][0] === v) ? cerca.filter(c => c[campo][0] === v) : cerca;
+}
 
-    let porDens = null, porFc = null;
-    if (seto && datos.forma === 'fila' && dens && dens > (maxVaso ?? seto.arboles_ha[0])) porDens = porFc = seto;
-    else {
-        if (dens) porDens = vasos.find(c => enRango(dens, c.arboles_ha)) || ultimo;
-        if (pct !== null) porFc = joven && pct < joven.suelo_cubierto[1] ? joven : vasos.find(c => enRango(pct, c.suelo_cubierto)) || ultimo;
+// Qué categoría se parece más. Si la densidad y el suelo cubierto no coinciden,
+// se recomienda la del suelo cubierto. Cuando varias comparten densidad, solo el
+// suelo cubierto las distingue.
+function sugerirCategoria(plantacion, datos) {
+    const unidad = plantacion.unidad || 'árb./ha', plantas = unidad === 'cepas/ha' ? 'cepas' : 'árboles';
+    const setos = plantacion.categorias.filter(c => c.seto), vasos = plantacion.categorias.filter(c => c.arboles_ha && !c.seto);
+    const joven = plantacion.categorias.find(c => c.joven), fc = sueloCubierto(datos);
+    const pct = fc === null ? null : Math.round(fc * 100), n = datos.dens ? Math.round(datos.dens) : null;
+
+    const maximos = vasos.map(c => c.arboles_ha[1]);
+    const maxVaso = maximos.includes(null) ? null : Math.max(...maximos);
+    const esSeto = setos.length && datos.forma === 'fila' && n > (maxVaso ?? setos[0].arboles_ha[0]);
+    const cats = esSeto ? setos : vasos;
+
+    const porDens = n ? categoriasPara(cats, 'arboles_ha', n) : [];
+    let cat = porDens.length === 1 ? porDens[0] : null;
+    if (pct !== null && !(esSeto && setos.length === 1)) {
+        const porFc = categoriasPara(cats, 'suelo_cubierto', pct);
+        const [min, max] = porFc[0].suelo_cubierto, enTabla = (min === null || pct >= min) && (max === null || pct <= max);
+        if (joven && pct < joven.suelo_cubierto[1] && !enTabla) cat = joven;
+        else cat = porFc.find(c => porDens.includes(c)) || (n ? categoriasPara(porFc, 'arboles_ha', n)[0] : porFc[0]);
     }
-    const cat = porFc || porDens;
+
     const corto = c => c.joven ? 'la joven' : `«${c.nombre}»`;
     let texto = 'Escribe tu marco para ver en qué categoría caes.';
-    if (porFc && porDens && porFc !== porDens) texto = `Por árboles sería ${corto(porDens)}; por suelo cubierto, ${corto(porFc)}. Recomendamos guiarse por el suelo cubierto: es lo que más pesa en el consumo.`;
+    if (cat && porDens.length && !porDens.includes(cat)) texto = `Por ${plantas} sería ${porDens.length > 1 ? 'otra' : corto(porDens[0])}; por suelo cubierto, ${corto(cat)}. Recomendamos guiarse por el suelo cubierto: es lo que más pesa en el consumo.`;
     else if (cat) texto = `Lo más parecido a tu parcela es ${corto(cat)}.`;
-    const nDens = dens ? Math.round(dens) : null;
-    if (cat && cat === seto && nDens < seto.arboles_ha[0]) texto += ` No llega a los ${fmtNum(seto.arboles_ha[0])} árb./ha que recoge la tabla.`;
-    if (cat && cat !== seto && !porFc && maxVaso && nDens > maxVaso) texto += ` Pasa de los ${fmtNum(maxVaso)} árb./ha que recoge la tabla.`;
-    const maxFc = ultimo.suelo_cubierto[1];
-    if (cat === ultimo && pct !== null && maxFc && pct > maxFc) texto += ` Pasa del ${maxFc} % que recoge la tabla.`;
+    else if (porDens.length) texto = 'Con esa densidad caben varias categorías. Escribe el ancho para saber cuál es la tuya.';
+
+    if (n && porDens.length && (esSeto || pct === null)) {
+        const min = Math.min(...porDens.map(c => c.arboles_ha[0] ?? 0)), max = Math.max(...porDens.map(c => c.arboles_ha[1] ?? Infinity));
+        if (n < min) texto += ` No llega a ${unidad === 'cepas/ha' ? 'las' : 'los'} ${fmtNum(min)} ${unidad} que recoge la tabla.`;
+        if (n > max) texto += ` Pasa de ${unidad === 'cepas/ha' ? 'las' : 'los'} ${fmtNum(max)} ${unidad} que recoge la tabla.`;
+    }
+    if (cat && !cat.joven && pct !== null && cat.suelo_cubierto[1] && pct > cat.suelo_cubierto[1]) texto += ` Pasa del ${cat.suelo_cubierto[1]} % que recoge la tabla.`;
     return { cat, texto, pct };
 }
 
@@ -998,6 +1023,7 @@ function mostrarPlantacion(guardado) {
     if (!p) return elPl('plCategorias').replaceChildren();
 
     const kc = c => {
+        if (!p.temporada) return [c.kc.ini, c.kc.mid, c.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
         const v = Object.values(kcDeCategoria(p, c));
         return `${fmtNum(Math.min(...v), 2)} a ${fmtNum(Math.max(...v), 2)}`;
     };
@@ -1009,7 +1035,10 @@ function mostrarPlantacion(guardado) {
                 <span class="categoria-kc"><small>Kc</small> ${kc(c)}</span>
             </span>
         </label>`).join('');
-    elPl('plFuente').textContent = `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}. Catálogo SIEX: ${p.siex}.`;
+    elPl('plFuente').textContent = (p.temporada
+        ? `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}.`
+        : `Kc inicial / medio / final de la ${p.fuente}. El Kc de cada mes cambia según la etapa del cultivo.`)
+        + ` Catálogo SIEX: ${p.siex}.${p.ciclo ? ` ${p.ciclo}` : ''}`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;
@@ -1021,19 +1050,23 @@ function mostrarPlantacion(guardado) {
         b.addEventListener('click', () => { ponerMarco(m.filas, m.arboles); actualizarAyudaPlantacion(); });
         return b;
     }));
-    elPl('plMarcosFuente').textContent = varios
-        ? `Marcos típicos: ${p.marcos_fuente}.`
-        : `Marco típico del ${p.marcos[0].nombre}: ${marco(p.marcos[0])} (${p.marcos_fuente}).`;
+    const primero = p.marcos[0];
+    elPl('plMarcosFuente').textContent = !primero ? p.marcos_nota
+        : varios ? `Marcos típicos: ${p.marcos_fuente}.`
+        : `${p.marcos_tipo || `Marco típico ${primero.de || `del ${primero.nombre}`}`}: ${marco(primero)} (${p.marcos_fuente}).`;
+    elPl('plUnidad').textContent = p.unidad || 'árb./ha';
+    elPl('plOtroMarco').textContent = `¿Otro tipo de marco? Escribe ${p.unidad === 'cepas/ha' ? 'las cepas' : 'los árboles'} por hectárea.`;
 
-    ponerMarco(p.marcos[0].filas, p.marcos[0].arboles);
-    elPl('plForma').value = 'sep';
+    if (primero) ponerMarco(primero.filas, primero.arboles);
+    else ['plFilas', 'plArboles', 'plDens'].forEach(c => { elPl(c).value = ''; });
+    elPl('plForma').value = p.forma || 'sep';
     elPl('plCopa').value = '';
     let id = p.defecto;
     if (guardado && p.categorias.some(c => c.id === guardado.categoria)) {
         id = guardado.categoria;
         for (const [campo, el] of [['filas', 'plFilas'], ['arboles', 'plArboles'], ['dens', 'plDens'], ['copa', 'plCopa']])
             if (typeof guardado[campo] === 'string') elPl(el).value = guardado[campo];
-        if (guardado.forma === 'fila') elPl('plForma').value = 'fila';
+        if (['sep', 'fila'].includes(guardado.forma)) elPl('plForma').value = guardado.forma;
     }
     elegirCategoria(id);
 }
