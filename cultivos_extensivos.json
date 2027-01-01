@@ -197,7 +197,7 @@
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.35 },
-    "_nota": "El FAO-56 rev.2025 (Tabla 6.2) solo lista 'Pearl Millet (Pennisetum glaucum)' — 0.30/1.10/0.35 — sin entrada específica para mijo africano ni mijo común. Por decisión de Miguel (2026-07-11: 'usamos el mismo Kc... es una web para estimaciones estacionales, seguro que nadie nos reclama'), se reutiliza el Kc de Pearl Millet para las 3 variedades de mijo del catálogo canónico. fases_pct: sin dato GDD propio en Tabla 6.11/6.12 — aproximado reutilizando el reparto de Sorgo (gramínea C4 de verano de dinámica similar)."
+    "_nota": "El FAO-56 rev.2025 (Tabla 6.2) solo lista 'Pearl Millet (Pennisetum glaucum)' — 0.30/1.10/0.35 — sin entrada específica para mijo africano ni mijo común. Por asimilación nuestra, se reutiliza el Kc de Pearl Millet para las 3 variedades de mijo del catálogo canónico. fases_pct: sin dato GDD propio en Tabla 6.11/6.12 — aproximado reutilizando el reparto de Sorgo (gramínea C4 de verano de dinámica similar)."
   },
   {
     "nombre": "Mijo perla",
