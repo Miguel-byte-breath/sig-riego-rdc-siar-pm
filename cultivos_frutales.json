@@ -41,15 +41,15 @@
   },
   {
     "nombre": "Pomelo",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2 },
-    "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6},
+    "tipo": "mensual_fijo",
+    "kc": {"1": 0.43, "2": 0.43, "3": 0.47, "4": 0.47, "5": 0.47, "6": 0.57, "7": 0.57, "8": 0.57, "9": 0.57, "10": 0.47, "11": 0.43, "12": 0.43},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
       "siex": "208, pomelo o toronja",
       "defecto": "vaso-baja",
       "marcos": [{"nombre": "pomelo", "filas": 7, "arboles": 5}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
+      "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
         {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
@@ -58,7 +58,7 @@
         {"id": "seto", "nombre": "Seto para industria, más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
       ]
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al primer marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para cítricos; la tabla 6.3 no da duración de fases."
+    "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo'. 'kc' es el de la categoría por defecto."
   },
   {
     "nombre": "Avellano",
@@ -70,15 +70,15 @@
   },
   {
     "nombre": "Limón",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2 },
-    "kc": {"ini": 0.75, "mid": 0.75, "fin": 0.8},
+    "tipo": "mensual_fijo",
+    "kc": {"1": 0.54, "2": 0.54, "3": 0.59, "4": 0.59, "5": 0.59, "6": 0.72, "7": 0.72, "8": 0.72, "9": 0.72, "10": 0.59, "11": 0.54, "12": 0.54},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
       "siex": "207, limonero",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "limonero", "filas": 7, "arboles": 5}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
+      "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.4, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
         {"id": "vaso-baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.65}, "suelo_cubierto": [20, 50], "arboles_ha": [null, 200]},
@@ -87,7 +87,7 @@
         {"id": "seto", "nombre": "Seto para industria, más de 1.000 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [1000, null], "seto": true}
       ]
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.2 'Lemon', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al primer marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para cítricos; la tabla 6.3 no da duración de fases."
+    "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.2 'Lemon'. 'kc' es el de la categoría por defecto."
   },
   {
     "nombre": "Mango",
@@ -103,15 +103,15 @@
   },
   {
     "nombre": "Naranjo",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2 },
-    "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7},
+    "tipo": "mensual_fijo",
+    "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
       "siex": "206, naranjo",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "naranjo", "filas": 6, "arboles": 4}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
+      "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": false, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
         {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
@@ -120,19 +120,19 @@
         {"id": "seto", "nombre": "Seto para industria, más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
       ]
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al primer marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para cítricos; la tabla 6.3 no da duración de fases."
+    "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo'. 'kc' es el de la categoría por defecto."
   },
   {
     "nombre": "Mandarino",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2 },
-    "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75},
+    "tipo": "mensual_fijo",
+    "kc": {"1": 0.54, "2": 0.54, "3": 0.59, "4": 0.59, "5": 0.59, "6": 0.72, "7": 0.72, "8": 0.72, "9": 0.72, "10": 0.59, "11": 0.54, "12": 0.54},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
       "siex": "209, mandarino",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "clementino", "filas": 5.5, "arboles": 4}, {"nombre": "satsuma", "filas": 4, "arboles": 2}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
+      "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
         {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 35], "arboles_ha": [null, 400]},
@@ -140,7 +140,7 @@
         {"id": "vaso-alta", "nombre": "Vaso, más de 550 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [550, null]}
       ]
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.1 'Clementine, Mandarin, Lime', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al primer marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para cítricos; la tabla 6.3 no da duración de fases. Satsuma asimilada a mandarino: la tabla no la nombra."
+    "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.1 'Clementine, Mandarin, Lime'. 'kc' es el de la categoría por defecto. Satsuma asimilada a mandarino: la tabla no la nombra."
   },
   {
     "nombre": "Melocotonero",
