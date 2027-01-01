@@ -13,11 +13,11 @@
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 18",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.3, "mid": 0.5, "fin": 0.45}, "suelo_cubierto": [null, 30], "joven": true},
-        {"id": "baja", "nombre": "Vaso, vigor alto, menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
-        {"id": "media", "nombre": "Vaso, vigor medio, menos de 400 árb./ha", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [40, 55], "arboles_ha": [null, 400]},
-        {"id": "alta", "nombre": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [55, 65], "arboles_ha": [200, null]},
-        {"id": "muy-alta", "nombre": "Vaso, vigor bajo, más de 200 árb./ha, cobertura muy alta", "kc": {"ini": 0.55, "mid": 1.1, "fin": 0.85}, "suelo_cubierto": [65, null], "arboles_ha": [200, null]},
-        {"id": "seto", "nombre": "Seto superintensivo, más de 2.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [30, 45], "arboles_ha": [2500, null], "seto": true}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, vigor alto, menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, vigor medio, menos de 400 árb./ha", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [40, 55], "arboles_ha": [null, 400]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [55, 65], "arboles_ha": [200, null]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.55, "mid": 1.1, "fin": 0.85}, "suelo_cubierto": [65, null], "arboles_ha": [200, null]},
+        {"id": "seto", "nombre": "Seto superintensivo", "detalle": "Más de 2.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [30, 45], "arboles_ha": [2500, null], "seto": true}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.1 'Almond', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Almendro (sin tocar)."
@@ -35,11 +35,11 @@
       "marcos": [],
       "marcos_nota": "Densidad más habitual en España: de 1.600 a 3.199 árb./ha, el 52 % de la superficie (MAPA, encuesta de frutales de 2017).",
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 4 años, en eje", "kc": {"ini": 0.3, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [null, 25], "joven": true},
-        {"id": "baja", "nombre": "Eje, menos de 1.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.4}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 1500]},
-        {"id": "media", "nombre": "Eje, 1.500-3.000 árb./ha, cobertura media", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.45}, "suelo_cubierto": [40, 50], "arboles_ha": [1500, 3000]},
-        {"id": "alta", "nombre": "Eje, 1.500-3.000 árb./ha, cobertura alta", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 70], "arboles_ha": [1500, 3000]},
-        {"id": "muy-alta", "nombre": "Eje, más de 3.000 árb./ha", "kc": {"ini": 0.55, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [3000, null]}
+        {"id": "joven", "nombre": "Joven, menos de 4 años", "detalle": "En eje", "kc": {"ini": 0.3, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [null, 25], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Eje, menos de 1.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.4}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 1500]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Eje, 1.500-3.000 árb./ha", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.45}, "suelo_cubierto": [40, 50], "arboles_ha": [1500, 3000]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Eje, 1.500-3.000 árb./ha", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 70], "arboles_ha": [1500, 3000]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Eje, más de 3.000 árb./ha", "kc": {"ini": 0.55, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [3000, null]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.1.1 'Apple', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Manzano (sin tocar)."
@@ -57,11 +57,11 @@
       "marcos": [{"nombre": "albaricoquero", "filas": 6, "arboles": 4}],
       "marcos_fuente": "García García, IMIDA, 2018, tabla 4, pág. 46",
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
-        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
-        {"id": "media", "nombre": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
-        {"id": "alta", "nombre": "Vaso, más de 400 árb./ha, cobertura alta", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
-        {"id": "muy-alta", "nombre": "Vaso, más de 400 árb./ha, cobertura muy alta", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
       ]
     },
     "cosecha": {
@@ -98,11 +98,11 @@
       "marcos_fuente": "García García, IMIDA, 2018, pág. 21",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.4, "mid": 0.6, "fin": 0.5}, "suelo_cubierto": [null, 30], "joven": true},
-        {"id": "vaso-baja", "nombre": "Vaso, menos de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.65, "fin": 0.5}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 800]},
-        {"id": "vaso-alta", "nombre": "Vaso, patrón vigoroso, menos de 800 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [null, 800]},
-        {"id": "eje-semi", "nombre": "Eje, patrón semivigoroso, 800-1.250 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.6}, "suelo_cubierto": [40, 50], "arboles_ha": [800, 1250]},
-        {"id": "eje-semienano", "nombre": "Eje, patrón semienanizante, más de 1.200 árb./ha", "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.65}, "suelo_cubierto": [40, 70], "arboles_ha": [1200, null]},
-        {"id": "eje-enano", "nombre": "Eje, patrón enanizante, más de 1.200 árb./ha", "kc": {"ini": 0.6, "mid": 1.0, "fin": 0.85}, "suelo_cubierto": [70, 90], "arboles_ha": [1200, null]}
+        {"id": "vaso-baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.65, "fin": 0.5}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 800]},
+        {"id": "vaso-alta", "nombre": "Cobertura media a alta, patrón vigoroso", "detalle": "Vaso, menos de 800 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [null, 800]},
+        {"id": "eje-semi", "nombre": "Cobertura baja a media, patrón semivigoroso", "detalle": "Eje, 800-1.250 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.6}, "suelo_cubierto": [40, 50], "arboles_ha": [800, 1250]},
+        {"id": "eje-semienano", "nombre": "Cobertura media a alta, patrón semienanizante", "detalle": "Eje, más de 1.200 árb./ha", "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.65}, "suelo_cubierto": [40, 70], "arboles_ha": [1200, null]},
+        {"id": "eje-enano", "nombre": "Cobertura alta, patrón enanizante", "detalle": "Eje, más de 1.200 árb./ha", "kc": {"ini": 0.6, "mid": 1.0, "fin": 0.85}, "suelo_cubierto": [70, 90], "arboles_ha": [1200, null]}
       ]
     },
     "cosecha": {
@@ -138,11 +138,11 @@
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
       "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
-        {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
-        {"id": "vaso-media", "nombre": "Vaso, 400-600 árb./ha", "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [400, 600]},
-        {"id": "vaso-alta", "nombre": "Vaso, 600-950 árb./ha", "kc": {"ini": 0.7, "mid": 0.8, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [600, 950]},
-        {"id": "seto", "nombre": "Seto para industria, más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
+        {"id": "vaso-baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
+        {"id": "vaso-media", "nombre": "Cobertura media", "detalle": "Vaso, 400-600 árb./ha", "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [400, 600]},
+        {"id": "vaso-alta", "nombre": "Cobertura alta", "detalle": "Vaso, 600-950 árb./ha", "kc": {"ini": 0.7, "mid": 0.8, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [600, 950]},
+        {"id": "seto", "nombre": "Seto para industria", "detalle": "Más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
       ]
     },
     "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo'. 'kc' es el de la categoría por defecto."
@@ -161,10 +161,10 @@
       "marcos_fuente": "Tous y Rovira, IRTA, Vida Rural, 2004, pág. 43",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 6 años", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.45}, "suelo_cubierto": [null, 35], "joven": true},
-        {"id": "baja", "nombre": "Varios pies, menos de 500 árb./ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [35, 55], "arboles_ha": [null, 500]},
-        {"id": "media", "nombre": "Varios pies, 500-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [55, 70], "arboles_ha": [500, 700]},
-        {"id": "alta", "nombre": "Varios pies, más de 700 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.6}, "suelo_cubierto": [70, null], "arboles_ha": [700, null]},
-        {"id": "seto", "nombre": "Seto superintensivo, más de 1.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.05, "fin": 0.55}, "suelo_cubierto": [55, null], "arboles_ha": [1000, null], "seto": true}
+        {"id": "baja", "nombre": "Cobertura baja a media", "detalle": "Varios pies, menos de 500 árb./ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [35, 55], "arboles_ha": [null, 500]},
+        {"id": "media", "nombre": "Cobertura media a alta", "detalle": "Varios pies, 500-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [55, 70], "arboles_ha": [500, 700]},
+        {"id": "alta", "nombre": "Cobertura muy alta", "detalle": "Varios pies, más de 700 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.6}, "suelo_cubierto": [70, null], "arboles_ha": [700, null]},
+        {"id": "seto", "nombre": "Seto superintensivo", "detalle": "Más de 1.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.05, "fin": 0.55}, "suelo_cubierto": [55, null], "arboles_ha": [1000, null], "seto": true}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.2 'Hazelnut', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Avellano (sin tocar)."
@@ -185,11 +185,11 @@
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
       "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.4, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
-        {"id": "vaso-baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.65}, "suelo_cubierto": [20, 50], "arboles_ha": [null, 200]},
-        {"id": "vaso-media", "nombre": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.75, "mid": 0.75, "fin": 0.8}, "suelo_cubierto": [50, 70], "arboles_ha": [200, 400]},
-        {"id": "vaso-alta", "nombre": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.75, "mid": 0.8, "fin": 0.8}, "suelo_cubierto": [70, null], "arboles_ha": [400, null]},
-        {"id": "seto", "nombre": "Seto para industria, más de 1.000 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [1000, null], "seto": true}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.4, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
+        {"id": "vaso-baja", "nombre": "Densidad baja", "detalle": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.65}, "suelo_cubierto": [20, 50], "arboles_ha": [null, 200]},
+        {"id": "vaso-media", "nombre": "Densidad media", "detalle": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.75, "mid": 0.75, "fin": 0.8}, "suelo_cubierto": [50, 70], "arboles_ha": [200, 400]},
+        {"id": "vaso-alta", "nombre": "Densidad alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.75, "mid": 0.8, "fin": 0.8}, "suelo_cubierto": [70, null], "arboles_ha": [400, null]},
+        {"id": "seto", "nombre": "Seto para industria", "detalle": "Más de 1.000 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [1000, null], "seto": true}
       ]
     },
     "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.2 'Lemon'. 'kc' es el de la categoría por defecto."
@@ -218,11 +218,11 @@
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
       "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": false, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
-        {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
-        {"id": "vaso-media", "nombre": "Vaso, 400-600 árb./ha", "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [400, 600]},
-        {"id": "vaso-alta", "nombre": "Vaso, 600-950 árb./ha", "kc": {"ini": 0.7, "mid": 0.8, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [600, 950]},
-        {"id": "seto", "nombre": "Seto para industria, más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.45, "fin": 0.5}, "suelo_cubierto": [10, 20], "joven": true},
+        {"id": "vaso-baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
+        {"id": "vaso-media", "nombre": "Cobertura media", "detalle": "Vaso, 400-600 árb./ha", "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [400, 600]},
+        {"id": "vaso-alta", "nombre": "Cobertura alta", "detalle": "Vaso, 600-950 árb./ha", "kc": {"ini": 0.7, "mid": 0.8, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [600, 950]},
+        {"id": "seto", "nombre": "Seto para industria", "detalle": "Más de 1.250 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [60, null], "arboles_ha": [1250, null], "seto": true}
       ]
     },
     "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.3 'Orange, Grapefruit, Tangelo'. 'kc' es el de la categoría por defecto."
@@ -239,10 +239,10 @@
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
       "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
-        {"id": "vaso-baja", "nombre": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 35], "arboles_ha": [null, 400]},
-        {"id": "vaso-media", "nombre": "Vaso, 400-550 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [35, 60], "arboles_ha": [400, 550]},
-        {"id": "vaso-alta", "nombre": "Vaso, más de 550 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [550, null]}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
+        {"id": "vaso-baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 35], "arboles_ha": [null, 400]},
+        {"id": "vaso-media", "nombre": "Cobertura media", "detalle": "Vaso, 400-550 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [35, 60], "arboles_ha": [400, 550]},
+        {"id": "vaso-alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 550 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [550, null]}
       ]
     },
     "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.1 'Clementine, Mandarin, Lime'. 'kc' es el de la categoría por defecto. Satsuma asimilada a mandarino: la tabla no la nombra."
@@ -261,12 +261,12 @@
       "marcos_fuente": "García García, IMIDA, 2018, pág. 25",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 30], "joven": true},
-        {"id": "baja", "nombre": "Vaso, vigor alto, 400-600 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [30, 50], "arboles_ha": [400, 600]},
-        {"id": "media", "nombre": "Vaso, vigor medio, 400-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 65], "arboles_ha": [400, 700]},
-        {"id": "alta", "nombre": "Vaso, vigor bajo, más de 700 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [65, null], "arboles_ha": [700, null]},
-        {"id": "esp-media", "nombre": "Espaldera, vigor medio, más de 1.100 árb./ha", "kc": {"ini": 0.4, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [30, 60], "arboles_ha": [1100, null], "seto": true},
-        {"id": "esp-alta", "nombre": "Espaldera, vigor bajo, más de 1.500 árb./ha", "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.65}, "suelo_cubierto": [60, 75], "arboles_ha": [1500, null], "seto": true},
-        {"id": "esp-muy-alta", "nombre": "Espaldera, vigor bajo, más de 2.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.15, "fin": 0.75}, "suelo_cubierto": [75, null], "arboles_ha": [2000, null], "seto": true}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, vigor alto, 400-600 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [30, 50], "arboles_ha": [400, 600]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, vigor medio, 400-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 65], "arboles_ha": [400, 700]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, vigor bajo, más de 700 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [65, null], "arboles_ha": [700, null]},
+        {"id": "esp-media", "nombre": "Cobertura media, en espaldera", "detalle": "Espaldera, vigor medio, más de 1.100 árb./ha", "kc": {"ini": 0.4, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [30, 60], "arboles_ha": [1100, null], "seto": true},
+        {"id": "esp-alta", "nombre": "Cobertura alta, en espaldera", "detalle": "Espaldera, vigor bajo, más de 1.500 árb./ha", "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.65}, "suelo_cubierto": [60, 75], "arboles_ha": [1500, null], "seto": true},
+        {"id": "esp-muy-alta", "nombre": "Cobertura muy alta, en espaldera", "detalle": "Espaldera, vigor bajo, más de 2.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.15, "fin": 0.75}, "suelo_cubierto": [75, null], "arboles_ha": [2000, null], "seto": true}
       ]
     },
     "cosecha": {
@@ -292,9 +292,9 @@
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 28",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.45}, "suelo_cubierto": [null, 35], "joven": true},
-        {"id": "baja", "nombre": "Vaso, menos de 1.000 árb./ha", "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5}, "suelo_cubierto": [35, 40], "arboles_ha": [null, 1000]},
-        {"id": "media", "nombre": "Eje, 1.000-1.600 árb./ha", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [35, 60], "arboles_ha": [1000, 1600]},
-        {"id": "alta", "nombre": "Eje o espaldera, más de 1.500 árb./ha", "kc": {"ini": 0.65, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [1500, null]}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 1.000 árb./ha", "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5}, "suelo_cubierto": [35, 40], "arboles_ha": [null, 1000]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Eje, 1.000-1.600 árb./ha", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [35, 60], "arboles_ha": [1000, 1600]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Eje o espaldera, más de 1.500 árb./ha", "kc": {"ini": 0.65, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [1500, null]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.1.2 'Pear', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
@@ -313,8 +313,8 @@
       "marcos_fuente": "Malagón, 2015, pág. 84",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.4, "fin": 0.25}, "suelo_cubierto": [null, 15], "joven": true},
-        {"id": "media", "nombre": "300-500 árb./ha", "kc": {"ini": 0.3, "mid": 0.65, "fin": 0.35}, "suelo_cubierto": [15, 40], "arboles_ha": [300, 500]},
-        {"id": "alta", "nombre": "500-800 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]}
+        {"id": "media", "nombre": "Cobertura baja a media", "detalle": "300-500 árb./ha", "kc": {"ini": 0.3, "mid": 0.65, "fin": 0.35}, "suelo_cubierto": [15, 40], "arboles_ha": [300, 500]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "500-800 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.8 'Persimmon', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para el caqui; la tabla 6.3 no da duración de fases."
@@ -332,11 +332,11 @@
       "marcos": [{"nombre": "ciruelo", "filas": 5, "arboles": 4}],
       "marcos_fuente": "García García, IMIDA, 2018, tabla 4, pág. 46",
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
-        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
-        {"id": "media", "nombre": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
-        {"id": "alta", "nombre": "Vaso, más de 400 árb./ha, cobertura alta", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
-        {"id": "muy-alta", "nombre": "Vaso, más de 400 árb./ha, cobertura muy alta", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
       ]
     },
     "cosecha": {
@@ -363,9 +363,9 @@
       "marcos_fuente": "Bonet, Bartual e Intrigliolo, IVIA, Interempresas",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.4, "fin": 0.3}, "suelo_cubierto": [null, 25], "joven": true},
-        {"id": "baja", "nombre": "Vaso, 500-800 árb./ha, cobertura baja", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [25, 40], "arboles_ha": [500, 800]},
-        {"id": "media", "nombre": "Vaso, 500-800 árb./ha, cobertura media", "kc": {"ini": 0.45, "mid": 0.7, "fin": 0.45}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]},
-        {"id": "alta", "nombre": "Vaso, más de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.6}, "suelo_cubierto": [60, null], "arboles_ha": [800, null]}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, 500-800 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [25, 40], "arboles_ha": [500, 800]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, 500-800 árb./ha", "kc": {"ini": 0.45, "mid": 0.7, "fin": 0.45}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.6}, "suelo_cubierto": [60, null], "arboles_ha": [800, null]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.9 'Pomegranate', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Granado (sin tocar)."
@@ -387,9 +387,9 @@
       "marcos": [{"nombre": "nogal", "filas": 7, "arboles": 6}],
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 24",
       "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 7 años, en vaso", "kc": {"ini": 0.45, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [null, 55], "joven": true},
-        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [55, 75], "arboles_ha": [null, 200]},
-        {"id": "alta", "nombre": "Vaso, 200-550 árb./ha", "kc": {"ini": 0.5, "mid": 1.1, "fin": 0.7}, "suelo_cubierto": [75, 95], "arboles_ha": [200, 550]}
+        {"id": "joven", "nombre": "Joven, menos de 7 años", "detalle": "En vaso", "kc": {"ini": 0.45, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [null, 55], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [55, 75], "arboles_ha": [null, 200]},
+        {"id": "alta", "nombre": "Cobertura media a muy alta", "detalle": "Vaso, 200-550 árb./ha", "kc": {"ini": 0.5, "mid": 1.1, "fin": 0.7}, "suelo_cubierto": [75, 95], "arboles_ha": [200, 550]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.5 'Walnut', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Nogal (sin tocar)."
@@ -410,10 +410,10 @@
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 36",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.35, "fin": 0.3}, "suelo_cubierto": [null, 15], "joven": true},
-        {"id": "baja", "nombre": "Cobertura baja, 2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
-        {"id": "media", "nombre": "Cobertura media, 2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
-        {"id": "alta", "nombre": "Cobertura alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
-        {"id": "muy-alta", "nombre": "Cobertura muy alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.3 'Wine grapes', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Viñedo (vino) - Rto. igual o superior a 8.000 kg/ha (sin tocar)."
@@ -434,10 +434,10 @@
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 36",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.35, "fin": 0.3}, "suelo_cubierto": [null, 15], "joven": true},
-        {"id": "baja", "nombre": "Cobertura baja, 2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
-        {"id": "media", "nombre": "Cobertura media, 2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
-        {"id": "alta", "nombre": "Cobertura alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
-        {"id": "muy-alta", "nombre": "Cobertura muy alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.3 'Wine grapes', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Viñedo (vino) - Rto. inferior a 8.000 kg/ha (sin tocar)."
@@ -457,10 +457,10 @@
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 30",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 10 años", "kc": {"ini": 0.3, "mid": 0.5, "fin": 0.35}, "suelo_cubierto": [null, 35], "joven": true},
-        {"id": "baja", "nombre": "Vaso, más de 100 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.45}, "suelo_cubierto": [35, 50], "arboles_ha": [100, null]},
-        {"id": "media", "nombre": "Vaso, 150-350 árb./ha", "kc": {"ini": 0.4, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [50, 70], "arboles_ha": [150, 350]},
-        {"id": "alta", "nombre": "Vaso, más de 300 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.65}, "suelo_cubierto": [70, null], "arboles_ha": [300, null]},
-        {"id": "seto", "nombre": "Seto superintensivo, más de 1.000 árb./ha", "kc": {"ini": 0.35, "mid": 0.95, "fin": 0.5}, "suelo_cubierto": [30, null], "arboles_ha": [1000, null], "seto": true}
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, más de 100 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.45}, "suelo_cubierto": [35, 50], "arboles_ha": [100, null]},
+        {"id": "media", "nombre": "Cobertura media a alta", "detalle": "Vaso, 150-350 árb./ha", "kc": {"ini": 0.4, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [50, 70], "arboles_ha": [150, 350]},
+        {"id": "alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, más de 300 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.65}, "suelo_cubierto": [70, null], "arboles_ha": [300, null]},
+        {"id": "seto", "nombre": "Seto superintensivo", "detalle": "Más de 1.000 árb./ha", "kc": {"ini": 0.35, "mid": 0.95, "fin": 0.5}, "suelo_cubierto": [30, null], "arboles_ha": [1000, null], "seto": true}
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.4 'Pistachio', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Pistacho (sin tocar)."
