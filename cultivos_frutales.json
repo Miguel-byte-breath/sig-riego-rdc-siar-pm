@@ -68,9 +68,9 @@
       "caida_hoja": "11-10",
       "tramos": [[60, 50], [90, 40]],
       "regla": "riego completo dos meses tras la cosecha, 50 % el tercero y 40 % después",
-      "fuente": "Pérez-Sarmiento y otros, 2016, Mula; con un 40 % final, más prudente que su 25 %, por Ruiz-Sánchez y otros, 2010, págs. S9-S10"
+      "fuente": "Pérez-Sarmiento y otros, 2016, ensayo en Mula que acaba en el 25 %; el 40 % sale de Ruiz-Sánchez y otros, 2010, págs. S10-S11; la combinación es nuestra"
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.1 'Apricot, plums', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Albaricoquero (sin tocar). Por defecto, la categoría del 40-65 % de suelo cubierto: con copas de 4 m (supuesto propio) el marco típico cubre un 52-63 %. 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. Solo la usa index.html."
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.1 'Apricot, plums', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Albaricoquero (sin tocar). Por defecto, la categoría del 40-65 % de suelo cubierto: con copas de 4 m (supuesto propio) el marco típico cubre un 52-63 %. 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. El ensayo aplica el % a la ETc; la app, a la necesidad neta. Solo la usa index.html."
   },
   {
     "nombre": "Aguacate",
@@ -109,9 +109,10 @@
       "caida_hoja": "11-15",
       "tramos": [[30, 65]],
       "regla": "riego completo un mes tras la cosecha y 65 % después",
-      "fuente": "Blanco y otros, 2018, págs. 63-66, Jumilla"
+      "fuente": "Blanco y otros, 2018, págs. 63-66, comunicación a un congreso sobre un ensayo de dos años en Jumilla",
+      "aviso": "Sus autores piden confirmarlo antes de recomendarlo de forma general."
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.2 'Cherry', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Cerezo (sin tocar). 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. Solo la usa index.html."
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.2 'Cherry', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Cerezo (sin tocar). 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. El ensayo aplica el % a la ETc; la app, a la necesidad neta. Solo la usa index.html."
   },
   {
     "nombre": "Palmera datilera",
@@ -273,9 +274,9 @@
       "tramos": [[0, 50]],
       "regla": "50 % de la necesidad desde la cosecha",
       "fuente": "Prieto y otros, Vida Rural, 2005, págs. 38-42, nectarina temprana en Badajoz",
-      "aviso": "El ensayo es de variedades tempranas; en las tardías es una extensión nuestra."
+      "aviso": "En variedades tempranas, no recortes más: en un ensayo de Murcia con recortes mayores, también antes de la cosecha en uno de los casos, la producción bajó un 30-45 % (Abrisqueta y otros, 2010). En las tardías es una extensión nuestra."
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.2.3 'Peach', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Melocotón (sin tocar). 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. Solo la usa index.html."
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.2.3 'Peach', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Melocotón (sin tocar). 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. El ensayo aplica el % a la ETc; la app, a la necesidad neta. Solo la usa index.html."
   },
   {
     "nombre": "Peral",
@@ -342,8 +343,8 @@
       "caida_hoja": "11-10",
       "tramos": [[0, 60]],
       "regla": "60 % de la necesidad desde la cosecha",
-      "fuente": "CICYTEX, «Manual práctico de riego del ciruelo japonés», págs. 8 y 14",
-      "aviso": "No conviene repetirlo todos los años sin vigilar el árbol: en un ensayo de Valencia con ‘Black-Gold’, la producción bajó un 10 % el último de cuatro años (Ruiz-Sánchez y otros, 2010, pág. S10)."
+      "fuente": "recomendación técnica del CICYTEX, «Manual práctico de riego. Ciruelo japonés», págs. 7, 8 y 14",
+      "aviso": "No conviene repetirlo todos los años sin vigilar el árbol: en un ensayo de Valencia con árboles jóvenes de ‘Black-Gold’, la producción fue un 10 % menor el último de cuatro años, aunque la diferencia no fue significativa (Ruiz-Sánchez y otros, 2010, pág. S11)."
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.1 'Apricot, plums', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Ciruelo (sin tocar). Por defecto, la categoría del 40-65 % de suelo cubierto: con copas de 4 m (supuesto propio) el marco típico cubre un 52-63 %. 'cosecha': riego tras la cosecha; cada tramo es [días desde la cosecha, % de la necesidad]. La FAO-56 revisada no da esta reducción en frutal de hueso. Solo la usa index.html."
   },
