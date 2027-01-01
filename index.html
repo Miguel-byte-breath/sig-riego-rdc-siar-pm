@@ -844,7 +844,8 @@ mostrarPlantacion(ultimoCalculo && cultivoDelFormulario()?.nombre === ultimoCalc
 
 // =======================
 // TIPO DE PLANTACIÓN (categorías de la FAO-56 revisada)
-// El usuario elige una categoría y el Kc es el de la tabla, sin interpolar.
+// El usuario elige una categoría. El Kc de cada mes sigue la temporada que publica
+// SiAR, y la categoría de la tabla fija el nivel (ver kcDeCategoria).
 // El marco y el suelo cubierto solo ayudan a saber en cuál se cae.
 // =======================
 const elPl = id => document.getElementById(id);
@@ -858,10 +859,17 @@ function categoriaElegida(cultivo) {
     return cultivo?.plantacion?.categorias.find(c => c.id === id) || null;
 }
 
+// Kc mensual de una categoría = Kc de SiAR del mes × (Kc medio FAO de la categoría / kc_fao),
+// con kc_fao = Kc medio FAO de la categoría a la que corresponde el Kc de SiAR.
+function kcDeCategoria(plantacion, cat) {
+    const t = plantacion.temporada, f = cat.kc.mid / t.kc_fao;
+    return Object.fromEntries(Object.entries(t.kc).map(([mes, kc]) => [mes, Math.round(kc * f * 100 + 1e-9) / 100]));
+}
+
 // El cultivo con el Kc de la categoría elegida; si no tiene categorías, tal cual.
 function cultivoConPlantacion(cultivo) {
     const cat = categoriaElegida(cultivo);
-    return cat ? { ...cultivo, kc: cat.kc, plantacionTexto: `${cat.nombre} (${cultivo.plantacion.fuente})` } : cultivo;
+    return cat ? { ...cultivo, kc: kcDeCategoria(cultivo.plantacion, cat), plantacionTexto: `${cat.nombre} (temporada de SiAR, nivel de la ${cultivo.plantacion.fuente})` } : cultivo;
 }
 
 // Medida en metros con coma o punto; null si está vacía o no se entiende.
@@ -989,7 +997,10 @@ function mostrarPlantacion(guardado) {
     elPl('plantacion').hidden = !p;
     if (!p) return elPl('plCategorias').replaceChildren();
 
-    const kc = c => [c.kc.ini, c.kc.mid, c.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
+    const kc = c => {
+        const v = Object.values(kcDeCategoria(p, c));
+        return `${fmtNum(Math.min(...v), 2)} a ${fmtNum(Math.max(...v), 2)}`;
+    };
     elPl('plCategorias').innerHTML = p.categorias.map(c => `
         <label class="categoria">
             <input type="radio" name="plCategoria" value="${c.id}">
@@ -998,7 +1009,7 @@ function mostrarPlantacion(guardado) {
                 <span class="categoria-kc"><small>Kc</small> ${kc(c)}</span>
             </span>
         </label>`).join('');
-    elPl('plFuente').textContent = `Kc inicial / medio / final, tal cual en la ${p.fuente}, sin interpolar. Catálogo SIEX: ${p.siex}.`;
+    elPl('plFuente').textContent = `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}. Catálogo SIEX: ${p.siex}.`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;
