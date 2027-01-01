@@ -194,11 +194,12 @@
         <div id="plantacion" class="plantacion" hidden>
             <fieldset>
                 <legend class="input-label">Tu plantación</legend>
-                <p>Elige la que más se parece a la tuya, con los árboles en pleno desarrollo. Lo que más cuenta es el suelo que cubren; la densidad acompaña.</p>
+                <p id="plIntro"></p>
                 <div id="plCategorias" class="categorias"></div>
+                <p id="plNota" aria-live="polite" style="margin-bottom:8px"></p>
                 <p id="plFuente"></p>
             </fieldset>
-            <div class="ayuda-plantacion">
+            <div id="plAyuda" class="ayuda-plantacion">
                 <strong style="color:#1e3a8a">¿No sabes cuál es la tuya? Calcúlalo</strong>
                 <div>
                     <span class="ayuda-rotulo">Marco, en metros</span>
@@ -902,6 +903,7 @@ cambiarFechasCultivo(ultimoCalculo);
 // El marco y el suelo cubierto solo ayudan a saber en cuál se cae.
 // =======================
 const elPl = id => document.getElementById(id);
+let plantacionElegida = false; // true si la categoría la ha elegido el usuario
 
 function cultivoDelFormulario() {
     return cultivosData[elPl('selectCultivo').value];
@@ -916,15 +918,21 @@ function categoriaElegida(cultivo) {
 // con kc_fao = Kc medio FAO de la categoría a la que corresponde el Kc de SiAR.
 function kcDeCategoria(plantacion, cat) {
     const t = plantacion.temporada;
-    if (!t) return cat.kc; // por etapas FAO: inicial, desarrollo, media y final
+    if (!t || cat.local) return cat.kc; // etapas FAO (inicial, media y final) o dato local mes a mes
     const f = cat.kc.mid / t.kc_fao;
     return Object.fromEntries(Object.entries(t.kc).map(([mes, kc]) => [mes, Math.round(kc * f * 100 + 1e-9) / 100]));
 }
 
 // El cultivo con el Kc de la categoría elegida; si no tiene categorías, tal cual.
+// Una categoría `local` trae el Kc de cada mes; las de la FAO, por etapas (o por la temporada de SiAR).
 function cultivoConPlantacion(cultivo) {
     const cat = categoriaElegida(cultivo);
-    return cat ? { ...cultivo, kc: kcDeCategoria(cultivo.plantacion, cat), plantacionTexto: `${cat.nombre} (${cultivo.plantacion.temporada ? 'temporada de SiAR, nivel de la ' : ''}${cultivo.plantacion.fuente})` } : cultivo;
+    if (!cat) return cultivo;
+    const p = cultivo.plantacion;
+    return {
+        ...cultivo, kc: kcDeCategoria(p, cat), tipo: cat.local || p.temporada ? 'mensual_fijo' : 'fenologico',
+        plantacionTexto: cat.local ? `${cat.nombre} (${cat.fuente}). ${cat.nota}` : `${cat.nombre} (${p.temporada ? 'temporada de SiAR, nivel de la ' : ''}${p.fuente})`
+    };
 }
 
 // Medida en metros con coma o punto; null si está vacía o no se entiende.
@@ -977,9 +985,22 @@ function categoriasPara(cats, campo, v) {
 
 // Kc de una categoría para mostrarlo: las tres etapas, o el más bajo y más alto del año.
 function textoKc(plantacion, cat, soloMedio) {
-    if (!plantacion.temporada) return soloMedio ? `${fmtNum(cat.kc.mid, 2)} en la etapa media` : [cat.kc.ini, cat.kc.mid, cat.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
+    if (!plantacion.temporada && !cat.local) return soloMedio ? `${fmtNum(cat.kc.mid, 2)} en la etapa media` : [cat.kc.ini, cat.kc.mid, cat.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
     const v = Object.values(kcDeCategoria(plantacion, cat));
     return `${fmtNum(Math.min(...v), 2)} a ${fmtNum(Math.max(...v), 2)}`;
+}
+
+// Categoría marcada al elegir el cultivo; en algunos depende de la provincia de la estación.
+function categoriaPorDefecto(p) {
+    return p.defecto_provincia?.[codigoProvincia()] || p.defecto;
+}
+
+const codigoProvincia = () => String(estacionSeleccionadaMeta?.Codigo ?? '').match(/^[A-Z]+/)?.[0];
+
+// Al buscar la estación: cambia la categoría por defecto si el usuario no ha elegido la suya.
+function ajustarPlantacionZona() {
+    const p = cultivoDelFormulario()?.plantacion;
+    if (p?.defecto_provincia && !plantacionElegida) elegirCategoria(categoriaPorDefecto(p));
 }
 
 // Qué categoría corresponde, por suelo cubierto (es lo que ordena la tabla 6.3).
@@ -994,6 +1015,7 @@ function sugerirCategoria(plantacion, datos) {
 
     let texto = `${datos.forma === 'fila' ? 'Tus filas' : 'Tus copas'} cubren el ${pct} % del suelo: ${cat.nombre[0].toLowerCase()}${cat.nombre.slice(1)}, Kc ${textoKc(plantacion, cat, true)}.`;
     if (!enTabla(cat)) texto += ` Es la más cercana: la tabla recoge ${rangoSuelo(cat.suelo_cubierto).replace(/^./, l => l.toLowerCase())}.`;
+    if (plantacion.categorias.some(c => c.local)) texto += ' Es la fila de la FAO que te tocaría; el dato local es el que usamos por defecto.';
     return { cat, texto, pct };
 }
 
@@ -1066,6 +1088,9 @@ function dibujarCopas({ filas, arboles, dens, forma, copa }) {
 function actualizarAyudaPlantacion() {
     const cultivo = cultivoDelFormulario();
     if (!cultivo?.plantacion) return;
+    const elegida = categoriaElegida(cultivo);
+    elPl('plNota').hidden = !elegida?.nota;
+    elPl('plNota').textContent = elegida?.nota ? `${elegida.nombre}. Fuente: ${elegida.fuente}. ${elegida.nota}.` : '';
     const datos = leerPlantacion(), { cat, texto, pct } = sugerirCategoria(cultivo.plantacion, datos);
     elPl('plCopaRotulo').textContent = datos.forma === 'fila' ? 'Ancho de la fila en pleno desarrollo (m)' : 'Ancho de copa en pleno desarrollo (m)';
     elPl('plCubierto').textContent = pct !== null ? `${pct} % de suelo cubierto`
@@ -1104,14 +1129,18 @@ function mostrarPlantacion(guardado) {
         <label class="categoria">
             <input type="radio" name="plCategoria" value="${c.id}">
             <span class="categoria-datos">
-                <span><strong>${c.nombre} · ${rangoSuelo(c.suelo_cubierto).toLowerCase()} de suelo cubierto</strong>${c.detalle ? `<small>${c.detalle}</small>` : ''}</span>
+                <span><strong>${c.nombre}${c.suelo_cubierto ? ` · ${rangoSuelo(c.suelo_cubierto).toLowerCase()} de suelo cubierto` : ''}</strong>${c.detalle ? `<small>${c.detalle}</small>` : ''}</span>
                 <span class="categoria-kc"><small>Kc</small> ${textoKc(p, c)}</span>
             </span>
         </label>`).join('');
+    const hayLocal = p.categorias.some(c => c.local);
+    elPl('plIntro').textContent = p.intro || `Elige la que más se parece a la tuya, con las plantas en pleno desarrollo. Lo que más cuenta es el suelo que cubren; la densidad acompaña.${hayLocal ? ' Por defecto usamos el dato local; las demás son las filas de la FAO.' : ''}`;
+    // Sin suelo cubierto en la tabla no hay nada que calcular
+    elPl('plAyuda').hidden = !p.categorias.some(c => c.arboles_ha);
     elPl('plFuente').textContent = (p.temporada
         ? `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}.`
-        : `Kc inicial / medio / final de la ${p.fuente}. El Kc de cada mes cambia según la etapa del cultivo.`)
-        + ` Catálogo SIEX: ${p.siex}.${p.ciclo ? ` ${p.ciclo}` : ''}`;
+        : `${hayLocal ? 'En el dato local, Kc más bajo y más alto del año. En las demás, ' : ''}Kc inicial / medio / final de la ${p.fuente}. El Kc de cada mes cambia según la etapa del cultivo.`)
+        + `${p.siex ? ` Catálogo SIEX: ${p.siex}.` : ''}${p.ciclo ? ` ${p.ciclo}` : ''}${p.defecto_nota ? ` ${p.defecto_nota}` : ''}`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;
@@ -1128,22 +1157,25 @@ function mostrarPlantacion(guardado) {
         : varios ? `Marcos típicos: ${p.marcos_fuente}.`
         : `${p.marcos_tipo || `Marco típico ${primero.de || `del ${primero.nombre}`}`}: ${marco(primero)} (${p.marcos_fuente}).`;
     elPl('plUnidad').textContent = p.unidad || 'árb./ha';
-    elPl('plOtroMarco').textContent = `¿Otro tipo de marco? Escribe ${p.unidad === 'cepas/ha' ? 'las cepas' : 'los árboles'} por hectárea.`;
+    elPl('plOtroMarco').textContent = `¿Otro tipo de marco? Escribe ${p.unidad ? `las ${p.unidad.replace('/ha', '')}` : 'los árboles'} por hectárea.`;
 
     if (primero) ponerMarco(primero.filas, primero.arboles);
     else ['plFilas', 'plArboles', 'plDens'].forEach(c => { elPl(c).value = ''; });
     // Solo se pregunta por el seto si la tabla da filas de seto y de árbol aislado
     elPl('plSeto').checked = p.forma === 'fila';
-    elPl('plSetoCampo').hidden = !p.categorias.some(c => c.seto);
-    elPl('plSetoRotulo').textContent = p.categorias.some(c => c.id.startsWith('esp-')) ? 'En espaldera' : 'En seto';
+    const preguntaSeto = p.espaldera || p.categorias.some(c => c.seto);
+    elPl('plSetoCampo').hidden = !preguntaSeto;
+    elPl('plSetoRotulo').textContent = p.espaldera || p.categorias.some(c => c.id.startsWith('esp-')) ? 'En espaldera' : 'En seto';
     elPl('plCopa').value = '';
     elPl('plCubierta').value = 'no';
-    let id = p.defecto;
+    let id = categoriaPorDefecto(p);
+    plantacionElegida = false;
     if (guardado && p.categorias.some(c => c.id === guardado.categoria)) {
-        id = guardado.categoria;
+        plantacionElegida = guardado.elegida !== false;
+        if (plantacionElegida) id = guardado.categoria;
         for (const [campo, el] of [['filas', 'plFilas'], ['arboles', 'plArboles'], ['dens', 'plDens'], ['copa', 'plCopa']])
             if (typeof guardado[campo] === 'string') elPl(el).value = guardado[campo];
-        if (p.categorias.some(c => c.seto)) elPl('plSeto').checked = guardado.forma === 'fila';
+        if (preguntaSeto) elPl('plSeto').checked = guardado.forma === 'fila';
         if (guardado.cubierta === 'verde') elPl('plCubierta').value = 'verde';
     }
     avisarCubierta();
@@ -1153,13 +1185,13 @@ function mostrarPlantacion(guardado) {
 function plantacionParaGuardar(cultivo) {
     const cat = categoriaElegida(cultivo);
     return cat ? {
-        categoria: cat.id, forma: elPl('plSeto').checked ? 'fila' : 'sep', filas: elPl('plFilas').value,
+        categoria: cat.id, elegida: plantacionElegida, forma: elPl('plSeto').checked ? 'fila' : 'sep', filas: elPl('plFilas').value,
         arboles: elPl('plArboles').value, dens: elPl('plDens').value, copa: elPl('plCopa').value, cubierta: elPl('plCubierta').value
     } : null;
 }
 
-elPl('plCategorias').addEventListener('change', actualizarAyudaPlantacion);
-elPl('plElegir').addEventListener('click', ev => elegirCategoria(ev.currentTarget.dataset.categoria));
+elPl('plCategorias').addEventListener('change', () => { plantacionElegida = true; actualizarAyudaPlantacion(); });
+elPl('plElegir').addEventListener('click', ev => { plantacionElegida = true; elegirCategoria(ev.currentTarget.dataset.categoria); });
 ['plFilas', 'plArboles'].forEach(id => elPl(id).addEventListener('input', () => {
     const n = arbolesPorHa(leerMedida(elPl('plFilas').value), leerMedida(elPl('plArboles').value));
     elPl('plDens').value = n ? Math.round(n) : '';
@@ -1187,7 +1219,7 @@ const diaYMes = iso => `${Number(iso.slice(8, 10))} ${nombresMesesCortos[Number(
 // { provincia, fechas } de la estación elegida; null si aún no hay estación.
 function zonaDeCosecha(cultivo) {
     if (!estacionSeleccionadaId) return null;
-    const zona = fechasCosecha?.provincias[String(estacionSeleccionadaMeta?.Codigo ?? '').match(/^[A-Z]+/)?.[0]];
+    const zona = fechasCosecha?.provincias[codigoProvincia()];
     const mapa = zona?.cultivos[cultivo.nombre] || {};
     const hoy = toISODate(new Date()), anio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > cultivo.cosecha.caida_hoja ? 1 : 0);
     const fecha = md => md ? `${anio}-${md}` : null;
@@ -1855,6 +1887,7 @@ renderDiagnosticoSeccion1_SIAR({
 });
 
 rellenarFechasZona();
+ajustarPlantacionZona();
 
 return principal;
 } catch (e) {

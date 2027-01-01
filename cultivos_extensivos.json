@@ -3,29 +3,29 @@
     "nombre": "Alfalfa (heno, floración)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.4, "mid": 0.95, "fin": 0.9 },
-    "_nota": "Copiado de cultivos_sativum.json ('Alfalfa (heno/ floración) - Rto. inferior/igual o superior a 10.000 kg/ha' — mismo Kc en ambas variantes de rendimiento, el Rto. no afecta el Kc). fases_pct: mismo patrón que el resto de esta partida — una única 'mid' larga (52.4% del ciclo) que absorbe internamente los cortes/rebrotes sucesivos de la alfalfa, en vez de modelar cada corte por separado (así lo hace también el propio catálogo Sativum, que tampoco tiene un mecanismo de corte explícito)."
+    "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio."
   },
   {
     "nombre": "Alfalfa (heno, vegetativo)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.4, "mid": 0.95, "fin": 0.9 },
-    "_nota": "Mismo Kc que 'Alfalfa (heno, floración)' — cultivos_sativum.json no distingue estado vegetativo/floración para alfalfa (solo tiene variantes 'floración'). Aproximación: el Kc representa el comportamiento de evapotranspiración del cultivo (cobertura, altura), que no cambia sustancialmente entre cortar en vegetativo o en floración — la diferencia entre ambos estados es de calidad/rendimiento nutricional del forraje, no de dinámica de ET. Pendiente de un valor propio si aparece dato específico."
+    "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio."
   },
   {
     "nombre": "Alfalfa (verde, floración)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.4, "mid": 1.2, "fin": 1.05 },
-    "_nota": "Copiado de cultivos_sativum.json ('Alfalfa (verde/ floración) - Rto. igual o superior/inferior a 34.000 kg/ha' — mismo Kc en ambas variantes de rendimiento). Kc mid/fin más altos que la variante heno (1.2/1.05 vs 0.95/0.9) porque en Sativum 'verde' representa forraje verde de alta producción, con mayor cobertura/altura media entre cortes."
+    "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio. La tabla no separa la siega en verde: se usa la misma fila (asimilación propia)."
   },
   {
     "nombre": "Alfalfa (verde, vegetativo)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.4, "mid": 1.2, "fin": 1.05 },
-    "_nota": "Mismo Kc que 'Alfalfa (verde, floración)' — mismo criterio de aproximación que 'Alfalfa (heno, vegetativo)' (ver esa nota): cultivos_sativum.json no distingue vegetativo/floración, y la diferencia entre ambos estados es de calidad/rendimiento, no de dinámica de ET."
+    "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio. La tabla no separa la siega en verde: se usa la misma fila (asimilación propia)."
   },
   {
     "nombre": "Poa pratensis (heno)",
@@ -423,15 +423,15 @@
     "nombre": "Avena (heno)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2432, "dev": 0.3216, "mid": 0.2973, "fin": 0.1379 },
-    "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.25 },
-    "_nota": "Mismo cultivo que 'Avena' (grano) del bloque de cereales — se siega para heno en vez de esperar a grano, pero el FAO-56 no distingue destino para Oats; se reutiliza el mismo Kc/fases_pct."
+    "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
+    "_nota": "Kc ini y mid de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.2, p. 169, 'Oats' (0,30/1,05/0,25). El 0,25 final es de grano seco; para heno se siega en verde y el final es alto (p. 145). Kc fin 0,9: supuesto propio, con la bajada de 0,15 del sorgo para ensilar (1,05 a 0,90, p. 169). El ciclo debe acabar en la siega."
   },
   {
     "nombre": "Centeno (heno)",
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
-    "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.25 },
-    "_nota": "Mismo cultivo que 'Centeno' (grano) del bloque de cereales — se siega para heno en vez de esperar a grano; se reutiliza el mismo Kc/fases_pct (FAO-56 no distingue destino para Rye)."
+    "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.85 },
+    "_nota": "Kc ini y mid de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.2, p. 169, 'Rye' (0,30/1,00/0,25). El 0,25 final es de grano seco; para heno se siega en verde y el final es alto (p. 145). Kc fin 0,85: supuesto propio, con la bajada de 0,15 del sorgo para ensilar (1,05 a 0,90, p. 169). El ciclo debe acabar en la siega."
   },
   {
     "nombre": "Mijo perla (ensilado)",
