@@ -247,6 +247,7 @@
                         <th class="col-rain">P<br><small>(mm)</small></th>
                         <th class="col-rain">P<sub>e</sub><br><small>(mm)</small></th>
                         <th class="col-ideal">NH<sub>n</sub><br><small>(m³/ha)</small></th>
+                        <th class="col-ideal col-cosecha">Aplicado<br><small>(%)</small></th>
                         <th class="col-ideal col-cosecha">NH<sub>n</sub> reducida<br><small>(m³/ha)</small></th>
                         <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                         <th class="col-ideal">Ajuste RDC<br><small>(m³/ha)</small></th>
@@ -262,6 +263,7 @@
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
+                        <td class="col-ideal col-cosecha"></td>
                         <td id="totalReducida" class="col-ideal col-cosecha"></td>
                         <td id="totalAjustado" class="col-ajustada"></td>
                         <td id="totalRDC" class="col-ideal"></td>
@@ -2383,7 +2385,7 @@ window._plantacionTexto = cultivo.plantacionTexto || '';
 window._cosecha = posCosecha ? { ...posCosecha, fecha: fechaCosecha } : null;
 if (fechaCosecha) {
   const fraccion = fraccionTrasCosecha(posCosecha.tramos, fechaCosecha, payload.cicloIni, payload.cicloFin);
-  mesesCiclo.forEach(m => { m.nhnCosecha_m3 = m.nhn_m3 * (fraccion[m.monthKey] ?? 1); });
+  mesesCiclo.forEach(m => { m.fraccionCosecha = fraccion[m.monthKey] ?? 1; m.nhnCosecha_m3 = m.nhn_m3 * m.fraccionCosecha; });
 }
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
@@ -2481,6 +2483,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
       <td class="col-rain">${fmtNum(m.pMm, 1)}</td>
       <td class="col-rain" style="font-weight:bold">${fmtNum(m.peMm, 1)}</td>
       <td class="col-ideal">${fmtNum(m.nhn_m3)}</td>
+      <td class="col-ideal col-cosecha">${m.nhnCosecha_m3 != null ? `${fmtNum(m.fraccionCosecha * 100)} %` : ''}</td>
       <td class="col-ideal col-cosecha">${m.nhnCosecha_m3 != null ? fmtNum(m.nhnCosecha_m3) : ''}</td>
       <td class="col-ajustada">${fmtNum(m3Asignado)}</td>
       <td class="col-ideal">${fmtNum(m3RdcAgro)}</td>
@@ -2495,7 +2498,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   "P (mm)": fmtNum(m.pMm, 1),
   "Pe (mm)": fmtNum(m.peMm, 1),
   "NHn (m3/ha)": Math.round(m.nhn_m3),
-  ...(m.nhnCosecha_m3 != null ? { "NHn reducida tras la cosecha (m3/ha)": Math.round(m.nhnCosecha_m3) } : {}),
+  ...(m.nhnCosecha_m3 != null ? { "Aplicado (%)": Math.round(m.fraccionCosecha * 100), "NHn reducida tras la cosecha (m3/ha)": Math.round(m.nhnCosecha_m3) } : {}),
   "Asignado (m3/ha)": Math.round(m3Asignado),
   "Ajuste RDC (m3/ha)": Math.round(m3RdcAgro),
   ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {}),
