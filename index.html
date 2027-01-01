@@ -72,6 +72,11 @@
         .fila-copas label { flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px; }
         .fila-cubierto { display: flex; gap: 14px; align-items: center; }
         .dibujo-copas { position: relative; overflow: hidden; flex: none; width: 132px; height: 120px; border-radius: 8px; background: #e7d3b1; border: 1px solid #cdb48a; }
+        .cubierta-pac { border-top: 1px solid #bfdbfe; padding-top: 14px; }
+        .cubierta-pac svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 8px auto; }
+        .cubierta-pac text { font-size: 13px; font-weight: 700; fill: #334155; text-anchor: middle; paint-order: stroke; stroke: #eff6ff; stroke-width: 4px; }
+        .ayuda-plantacion .solo-seto:not([hidden]) { display: flex; align-items: center; gap: 8px; }
+        .ayuda-plantacion .solo-seto input { width: 18px; height: 18px; margin: 0; }
         .dibujo-copas i { position: absolute; background: #4d7c3a; }
         .btn-suave { min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #1d4ed8; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
         .btn-suave:hover { background: #dbeafe; }
@@ -181,7 +186,7 @@
         <div id="plantacion" class="plantacion" hidden>
             <fieldset>
                 <legend class="input-label">Tu plantación</legend>
-                <p>Elige la categoría de la FAO-56 revisada que más se parece a la tuya.</p>
+                <p>Elige la que más se parece a la tuya, con los árboles en pleno desarrollo. Lo que más cuenta es el suelo que cubren; la densidad acompaña.</p>
                 <div id="plCategorias" class="categorias"></div>
                 <p id="plFuente"></p>
             </fieldset>
@@ -199,10 +204,8 @@
                     <p id="plMarcosFuente"></p>
                 </div>
                 <div class="fila-copas">
-                    <label>Forma de las copas
-                        <select id="plForma" class="main-input"><option value="sep">Separadas</option><option value="fila">Fila continua</option></select>
-                    </label>
-                    <label><span id="plCopaRotulo">Ancho de copa (m)</span>
+                    <label id="plSetoCampo" class="solo-seto"><input type="checkbox" id="plSeto"> <span id="plSetoRotulo">En seto o espaldera</span></label>
+                    <label><span id="plCopaRotulo">Ancho de copa en pleno desarrollo (m)</span>
                         <input type="text" inputmode="decimal" autocomplete="off" id="plCopa" class="main-input" placeholder="Ej. 4">
                     </label>
                 </div>
@@ -216,6 +219,12 @@
                 <div class="resultado-plantacion" aria-live="polite">
                     <div id="plResultado"></div>
                     <button type="button" id="plElegir" class="btn-suave" hidden></button>
+                </div>
+                <div id="plPac" class="cubierta-pac" hidden>
+                    <strong style="color:#1e3a8a">¿Cubierta entre calles? Estas son tus medidas para la PAC</strong>
+                    <svg id="plPerfil" viewBox="0 0 320 178" role="img" aria-labelledby="plPacTexto"></svg>
+                    <p id="plPacTexto"></p>
+                    <p style="margin-top:6px">Ecorrégimen de cubiertas en cultivos leñosos: P6, cubierta vegetal, y P7, cubierta inerte de restos de poda. Con pendiente del 10 % o más se suma 1 m de anchura, salvo en terrazas o bancales. Consulta los demás requisitos en tu comunidad autónoma. Medidas: RD 1048/2022, arts. 3.33, 42 y 43.</p>
                 </div>
             </div>
         </div>
@@ -950,49 +959,65 @@ function categoriasPara(cats, campo, v) {
     return cerca.some(c => c[campo][0] === v) ? cerca.filter(c => c[campo][0] === v) : cerca;
 }
 
-// Qué categoría se parece más. Si la densidad y el suelo cubierto no coinciden,
-// se recomienda la del suelo cubierto. Cuando varias comparten densidad, solo el
-// suelo cubierto las distingue.
+// Kc de una categoría para mostrarlo: las tres etapas, o el más bajo y más alto del año.
+function textoKc(plantacion, cat, soloMedio) {
+    if (!plantacion.temporada) return soloMedio ? `${fmtNum(cat.kc.mid, 2)} en la etapa media` : [cat.kc.ini, cat.kc.mid, cat.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
+    const v = Object.values(kcDeCategoria(plantacion, cat));
+    return `${fmtNum(Math.min(...v), 2)} a ${fmtNum(Math.max(...v), 2)}`;
+}
+
+// Qué categoría corresponde, por suelo cubierto (es lo que ordena la tabla 6.3).
+// La densidad solo desempata cuando varias filas comparten cobertura.
 function sugerirCategoria(plantacion, datos) {
-    const unidad = plantacion.unidad || 'árb./ha', plantas = unidad === 'cepas/ha' ? 'cepas' : 'árboles';
-    const setos = plantacion.categorias.filter(c => c.seto), vasos = plantacion.categorias.filter(c => c.arboles_ha && !c.seto);
+    const setos = plantacion.categorias.filter(c => c.seto), arboles = plantacion.categorias.filter(c => c.arboles_ha && !c.seto);
     const joven = plantacion.categorias.find(c => c.joven), fc = sueloCubierto(datos);
-    const pct = fc === null ? null : Math.round(fc * 100), n = datos.dens ? Math.round(datos.dens) : null;
+    if (fc === null) return { cat: null, pct: null, texto: datos.copa ? 'Escribe el marco para saber cuál es la tuya.' : 'Escribe el ancho para saber cuál es la tuya.' };
+    const pct = Math.round(fc * 100), porFc = categoriasPara(datos.forma === 'fila' && setos.length ? setos : arboles, 'suelo_cubierto', pct);
+    const enTabla = c => (c.suelo_cubierto[0] === null || pct >= c.suelo_cubierto[0]) && (c.suelo_cubierto[1] === null || pct <= c.suelo_cubierto[1]);
+    const cat = joven && pct < joven.suelo_cubierto[1] && !enTabla(porFc[0]) ? joven : datos.dens ? categoriasPara(porFc, 'arboles_ha', datos.dens)[0] : porFc[0];
 
-    const maximos = vasos.map(c => c.arboles_ha[1]);
-    const maxVaso = maximos.includes(null) ? null : Math.max(...maximos);
-    const esSeto = setos.length && datos.forma === 'fila' && n > (maxVaso ?? setos[0].arboles_ha[0]);
-    const cats = esSeto ? setos : vasos;
-
-    const porDens = n ? categoriasPara(cats, 'arboles_ha', n) : [];
-    let cat = porDens.length === 1 ? porDens[0] : null;
-    if (pct !== null && !(esSeto && setos.length === 1)) {
-        const porFc = categoriasPara(cats, 'suelo_cubierto', pct);
-        const [min, max] = porFc[0].suelo_cubierto, enTabla = (min === null || pct >= min) && (max === null || pct <= max);
-        if (joven && pct < joven.suelo_cubierto[1] && !enTabla) cat = joven;
-        else cat = porFc.find(c => porDens.includes(c)) || (n ? categoriasPara(porFc, 'arboles_ha', n)[0] : porFc[0]);
-    }
-
-    const corto = c => c.joven ? 'la joven' : `«${c.nombre}»`;
-    let texto = 'Escribe tu marco para ver en qué categoría caes.';
-    if (cat && porDens.length && !porDens.includes(cat)) texto = `Por ${plantas} sería ${porDens.length > 1 ? 'otra' : corto(porDens[0])}; por suelo cubierto, ${corto(cat)}. Recomendamos guiarse por el suelo cubierto: es lo que más pesa en el consumo.`;
-    else if (cat) texto = `Lo más parecido a tu parcela es ${corto(cat)}.`;
-    else if (porDens.length) texto = 'Con esa densidad caben varias categorías. Escribe el ancho para saber cuál es la tuya.';
-
-    if (n && porDens.length && (esSeto || pct === null)) {
-        const min = Math.min(...porDens.map(c => c.arboles_ha[0] ?? 0)), max = Math.max(...porDens.map(c => c.arboles_ha[1] ?? Infinity));
-        if (n < min) texto += ` No llega a ${unidad === 'cepas/ha' ? 'las' : 'los'} ${fmtNum(min)} ${unidad} que recoge la tabla.`;
-        if (n > max) texto += ` Pasa de ${unidad === 'cepas/ha' ? 'las' : 'los'} ${fmtNum(max)} ${unidad} que recoge la tabla.`;
-    }
-    if (cat && !cat.joven && pct !== null && cat.suelo_cubierto[1] && pct > cat.suelo_cubierto[1]) texto += ` Pasa del ${cat.suelo_cubierto[1]} % que recoge la tabla.`;
+    let texto = `${datos.forma === 'fila' ? 'Tus filas' : 'Tus copas'} cubren el ${pct} % del suelo: ${cat.nombre[0].toLowerCase()}${cat.nombre.slice(1)}, Kc ${textoKc(plantacion, cat, true)}.`;
+    if (!enTabla(cat)) texto += ` Es la más cercana: la tabla recoge ${rangoSuelo(cat.suelo_cubierto).replace(/^./, l => l.toLowerCase())}.`;
     return { cat, texto, pct };
+}
+
+// Anchuras del ecorrégimen de cubiertas (RD 1048/2022, arts. 3.33, 42.1.e y 43.1.b), en metros.
+function cubiertaPac(calle, copa) {
+    const libre = calle - copa;
+    return { libre, cubierta: calle < 1.5 ? calle : libre > 0 ? Math.max(0.5, 0.4 * libre) : null };
+}
+
+function mostrarCubiertaPac({ filas, copa }) {
+    const hay = filas && copa;
+    elPl('plPac').hidden = !hay;
+    if (!hay) return;
+    const { libre, cubierta } = cubiertaPac(filas, copa), m = v => `${numeroATexto(Math.round(v * 100) / 100)} m`;
+    elPl('plPacTexto').textContent = filas < 1.5 ? `Calle de ${m(filas)}: al medir menos de 1,5 m, la cubierta debe ocuparla entera.`
+        : libre <= 0 ? 'Las copas ocupan toda la calle y no queda anchura libre. Consulta con tu comunidad autónoma.'
+        : `Anchura libre de la proyección de copa: ${m(libre)} (calle de ${m(filas)} menos ${m(copa)} de copa). Anchura de la cubierta: ${m(cubierta)} como mínimo${0.4 * libre < 0.5 ? ', el menor ancho que se admite' : ', el 40 %'}.`;
+    const svg = elPl('plPerfil');
+    svg.style.display = filas < 1.5 || libre <= 0 ? 'none' : '';
+    if (svg.style.display) return;
+
+    // Perfil a escala en horizontal: dos árboles, la calle y la cubierta
+    const e = 300 / (filas + copa), rx = copa * e / 2, x1 = 10 + rx, x2 = x1 + filas * e, a = x1 + rx, b = x2 - rx, c = (a + b) / 2;
+    const ancho = Math.min(cubierta, libre) * e, ry = Math.min(32, Math.max(14, rx * 0.8)), suelo = 96;
+    const arbol = x => `<path d="M${x - 3} ${suelo}L${x - 2} ${suelo - 34}H${x + 2}L${x + 3} ${suelo}Z" fill="#7c4a21"/><ellipse cx="${x}" cy="${suelo - 30 - ry}" rx="${rx}" ry="${ry}" fill="#4d7c3a"/>`;
+    const flecha = (x, z, y, color) => `<path d="M${x} ${y}H${z}M${x} ${y - 4}V${y + 4}M${z} ${y - 4}V${y + 4}" stroke="${color}" stroke-width="1.5" fill="none"/>`;
+    const matas = Math.max(3, Math.round(ancho / 5));
+    const hierba = Array.from({ length: matas }, (_, i) => { const x = c - ancho / 2 + ancho * (i + 0.5) / matas; return `M${x - 1.5} ${suelo}L${x - 2.5} ${suelo - 8}M${x} ${suelo}V${suelo - 11}M${x + 1.5} ${suelo}L${x + 2.5} ${suelo - 8}`; }).join('');
+    svg.innerHTML = `<rect x="0" y="${suelo}" width="320" height="8" fill="#cdb48a"/><rect x="${c - ancho / 2}" y="${suelo}" width="${ancho}" height="8" fill="#65a30d"/>
+        <path d="${hierba}" stroke="#65a30d" stroke-width="1.3" fill="none"/>${arbol(x1)}${arbol(x2)}
+        <path d="M${a} ${suelo - 30 - ry}V152M${b} ${suelo - 30 - ry}V152" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        ${flecha(c - ancho / 2, c + ancho / 2, 114, '#4d7c0f')}<text x="160" y="130">Anchura de la cubierta: ${m(cubierta)}</text>
+        ${flecha(a, b, 152, '#1e3a8a')}<text x="160" y="170">Anchura libre de la proyección de copa: ${m(libre)}</text>`;
 }
 
 function leerPlantacion() {
     const filas = leerMedida(elPl('plFilas').value), arboles = leerMedida(elPl('plArboles').value);
     const escrita = leerRecursos(elPl('plDens').value);
     return {
-        filas, arboles, forma: elPl('plForma').value, copa: leerMedida(elPl('plCopa').value),
+        filas, arboles, forma: elPl('plSeto').checked ? 'fila' : 'sep', copa: leerMedida(elPl('plCopa').value),
         dens: arbolesPorHa(filas, arboles) || (escrita > 0 ? escrita : null)
     };
 }
@@ -1018,14 +1043,15 @@ function actualizarAyudaPlantacion() {
     const cultivo = cultivoDelFormulario();
     if (!cultivo?.plantacion) return;
     const datos = leerPlantacion(), { cat, texto, pct } = sugerirCategoria(cultivo.plantacion, datos);
-    elPl('plCopaRotulo').textContent = datos.forma === 'fila' ? 'Ancho de la fila (m)' : 'Ancho de copa (m)';
+    elPl('plCopaRotulo').textContent = datos.forma === 'fila' ? 'Ancho de la fila en pleno desarrollo (m)' : 'Ancho de copa en pleno desarrollo (m)';
     elPl('plCubierto').textContent = pct !== null ? `${pct} % de suelo cubierto`
         : datos.copa ? 'Falta el marco para calcular el suelo cubierto' : 'Suelo cubierto: escribe el ancho';
-    elPl('plResultado').textContent = texto;
+    elPl('plResultado').textContent = cat && cat === categoriaElegida(cultivo) ? `${texto} Es la que tienes elegida.` : texto;
     const boton = elPl('plElegir');
     boton.hidden = !cat || cat === categoriaElegida(cultivo);
     if (cat) { boton.textContent = `Elegir «${cat.nombre}»`; boton.dataset.categoria = cat.id; }
     dibujarCopas(datos);
+    mostrarCubiertaPac(datos);
 }
 
 function ponerMarco(filas, arboles) {
@@ -1050,17 +1076,12 @@ function mostrarPlantacion(guardado) {
     elPl('plantacion').hidden = !p;
     if (!p) return elPl('plCategorias').replaceChildren();
 
-    const kc = c => {
-        if (!p.temporada) return [c.kc.ini, c.kc.mid, c.kc.fin].map(v => fmtNum(v, 2)).join(' / ');
-        const v = Object.values(kcDeCategoria(p, c));
-        return `${fmtNum(Math.min(...v), 2)} a ${fmtNum(Math.max(...v), 2)}`;
-    };
     elPl('plCategorias').innerHTML = p.categorias.map(c => `
         <label class="categoria">
             <input type="radio" name="plCategoria" value="${c.id}">
             <span class="categoria-datos">
-                <span><strong>${c.nombre}</strong><small>${rangoSuelo(c.suelo_cubierto)} de suelo cubierto</small></span>
-                <span class="categoria-kc"><small>Kc</small> ${kc(c)}</span>
+                <span><strong>${c.nombre} · ${rangoSuelo(c.suelo_cubierto).toLowerCase()} de suelo cubierto</strong>${c.detalle ? `<small>${c.detalle}</small>` : ''}</span>
+                <span class="categoria-kc"><small>Kc</small> ${textoKc(p, c)}</span>
             </span>
         </label>`).join('');
     elPl('plFuente').textContent = (p.temporada
@@ -1087,14 +1108,17 @@ function mostrarPlantacion(guardado) {
 
     if (primero) ponerMarco(primero.filas, primero.arboles);
     else ['plFilas', 'plArboles', 'plDens'].forEach(c => { elPl(c).value = ''; });
-    elPl('plForma').value = p.forma || 'sep';
+    // Solo se pregunta por el seto si la tabla da filas de seto y de árbol aislado
+    elPl('plSeto').checked = p.forma === 'fila';
+    elPl('plSetoCampo').hidden = !p.categorias.some(c => c.seto);
+    elPl('plSetoRotulo').textContent = p.categorias.some(c => c.id.startsWith('esp-')) ? 'En espaldera' : 'En seto';
     elPl('plCopa').value = '';
     let id = p.defecto;
     if (guardado && p.categorias.some(c => c.id === guardado.categoria)) {
         id = guardado.categoria;
         for (const [campo, el] of [['filas', 'plFilas'], ['arboles', 'plArboles'], ['dens', 'plDens'], ['copa', 'plCopa']])
             if (typeof guardado[campo] === 'string') elPl(el).value = guardado[campo];
-        if (['sep', 'fila'].includes(guardado.forma)) elPl('plForma').value = guardado.forma;
+        if (p.categorias.some(c => c.seto)) elPl('plSeto').checked = guardado.forma === 'fila';
     }
     elegirCategoria(id);
 }
@@ -1102,7 +1126,7 @@ function mostrarPlantacion(guardado) {
 function plantacionParaGuardar(cultivo) {
     const cat = categoriaElegida(cultivo);
     return cat ? {
-        categoria: cat.id, forma: elPl('plForma').value, filas: elPl('plFilas').value,
+        categoria: cat.id, forma: elPl('plSeto').checked ? 'fila' : 'sep', filas: elPl('plFilas').value,
         arboles: elPl('plArboles').value, dens: elPl('plDens').value, copa: elPl('plCopa').value
     } : null;
 }
@@ -1118,7 +1142,7 @@ elPl('plDens').addEventListener('input', () => {
     elPl('plFilas').value = elPl('plArboles').value = '';
     actualizarAyudaPlantacion();
 });
-['plForma', 'plCopa'].forEach(id => elPl(id).addEventListener('input', actualizarAyudaPlantacion));
+['plSeto', 'plCopa'].forEach(id => elPl(id).addEventListener('input', actualizarAyudaPlantacion));
 
 // =======================
 // FECHA DE COSECHA (cultivos con campo `cosecha`)
