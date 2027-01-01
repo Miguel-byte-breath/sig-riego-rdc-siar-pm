@@ -22,7 +22,7 @@ Regla del proyecto: no se da por contrastada una referencia sin abrir el documen
 
 **FAO-56 revisada:** Pereira, L.S., Allen, R.G., Paredes, P., López-Urrea, R., Raes, D., Smith, M., Kilic, A. y Salman, M. (2025). *Crop evapotranspiration – Guidelines for computing crop water requirements. Second edition, revised 2025.* FAO Irrigation and Drainage Paper No. 56 Rev. 1. Roma, FAO. https://doi.org/10.4060/cd6621en. Licencia CC BY 4.0. En el PDF, página = impresa + 32.
 
-**Sativum:** Instituto Tecnológico Agrario de Castilla y León (ITACyL). [Portal de API](https://portal.api.itacyl.es). Licencia CC BY 4.0. Su catálogo no incluye Kc: **los Kc de esta app no deben citarse como de Sativum.**
+**Sativum:** Instituto Tecnológico Agrario de Castilla y León (ITACyL). [Portal de API](https://portal.api.itacyl.es). Licencia CC BY 4.0, según su documentación. Su catálogo no incluye Kc: **los Kc de esta app no deben citarse como de Sativum.**
 
 ## Calendario del MAPA
 

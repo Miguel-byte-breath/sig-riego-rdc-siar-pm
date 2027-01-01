@@ -141,7 +141,7 @@ Con la redistribución térmica activada, los días pesan según la ETo, interpo
 ## Límites
 
 - **Lluvia:** tres años es una serie corta, y una lluvia torrencial puede dejar un mes sin riego en la previsión.
-- **Recursos:** se tratan como agua neta. Si el dato es de contador, hay que descontar antes las pérdidas.
+- **Recursos:** se tratan como agua neta, la que llega al cultivo. La dotación suele ser bruta, a pie de finca, así que hay que descontar antes las pérdidas de la red de la finca y del sistema de riego. Si no, la previsión reparte más agua de la que llega.
 - **Suelo:** no se simula su reserva de agua.
 - **Invernaderos:** quedan fuera de la metodología (pág. 12).
 - **Kc:** los de la FAO son valores de referencia para cultivo sin estrés. No se corrigen por el clima local.

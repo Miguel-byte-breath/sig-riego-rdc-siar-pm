@@ -57,7 +57,7 @@ El RD 1051/2022 no exige un plan de riego como documento aparte. La app es un ap
 ## Límites principales
 
 - Es una previsión con clima medio, no un programa de riego en tiempo real. No predice el tiempo.
-- Trata los recursos como agua **neta**: no descuenta la eficiencia del riego.
+- Trata los recursos como agua **neta**. La dotación suele ser bruta, a pie de finca: hay que descontar antes las pérdidas de la red de la finca y del sistema de riego.
 - No simula el agua almacenada en el suelo.
 - La metodología FAO-56 no se aplica a invernaderos (pág. 12).
 - Tres años son pocos para la lluvia: un mes extraordinario pesa mucho en la media. Hay una serie de 10 años en preparación.
