@@ -29,6 +29,7 @@ Con esto, los 152 cultivos del catálogo de la app llevan anotado el origen de s
 | Cultivo sin fila | Se asimila a uno con parentesco cercano y se dice |
 | Valores por defecto | Siempre hay uno y el usuario puede cambiarlo |
 | Agua disponible | Se conserva como centro del cálculo, junto a la ETc. La dotación es agua bruta, a pie de finca |
+| Eficiencia del riego | La app no la aplica: el contador puede estar en cualquier punto de la red y el dato sería engañoso. Solo se avisará con una nota |
 | Cubierta entre filas | Solo avisa; no cambia el Kc |
 | Alfalfa | Una sola curva para toda la campaña |
 | Lluvia de 10 años | Se usará la mediana, menos sensible a un mes extraordinario |
@@ -39,7 +40,7 @@ Con esto, los 152 cultivos del catálogo de la app llevan anotado el origen de s
 
 **Nombres del catálogo SIEX.** El desplegable mostrará los nombres oficiales del SIEX. Los nombres internos y los de la API no cambian. Hay 12 de los 152 por decidir.
 
-**Dotación bruta.** La app la trata hoy como neta. Primero, una nota junto al campo que avise de las pérdidas de la red de la finca y del sistema de riego. Más adelante, una eficiencia editable con un valor por sistema; falta una fuente oficial para esos valores.
+**Nota junto a la dotación.** Avisará de que la app la cuenta como agua neta, sin descontar las pérdidas de la red de la finca ni del sistema de riego.
 
 ## Pendiente
 
