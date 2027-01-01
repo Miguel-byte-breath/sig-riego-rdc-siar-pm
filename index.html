@@ -48,7 +48,7 @@
         .cifras-cosecha { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 8px; }
         .cifras-cosecha strong { display: block; font-size: 1.3rem; color: #1e3a8a; }
         #tablaBalance td .pct-rdc { display: block; font-size: 0.78rem; font-weight: 600; }
-        #tablaBalance td.con-rdc { background: #ffedd5; color: #9a3412; }
+        #tablaBalance td.con-rdc { color: #854d0e; background: #fefce8; }
         .controles-rdc { display: grid; grid-template-columns: 90px 130px 130px minmax(110px, 1fr); gap: 10px; align-items: center; margin-bottom: 14px; color: #0f172a; }
         .controles-rdc strong { color: #334155; }
         .controles-rdc small { color: #475569; }
@@ -102,10 +102,11 @@
         .col-climate { color: #64748b; background-color: #fcfcfc; }
         .col-rain { background-color: #eff6ff; color: #0369a1; font-weight: 600; }
         .col-ideal { color: #166534; font-weight: 700; background: #f0fdf4; border-left: 2px solid #bbf7d0; }
-        .col-ajustada { color: #9a3412; font-weight: 700; background: #fff7ed; }
+        .col-ajustada { color: #9a3412; font-weight: 800; background: #fed7aa; border-left: 2px solid #fb923c; }
         
         /* Footer totales */
         .total-row td { background: #f1f5f9; font-weight: 800; color: #0f172a; border-top: 2px solid #cbd5e1; font-size: 0.95rem; }
+        .total-row #totalAjustado { background: #fdba74; color: #7c2d12; }
         
         sub { font-size: 0.7em; vertical-align: sub; }
     </style>
@@ -253,8 +254,8 @@
                         <th class="col-rain">P<br><small>(mm)</small></th>
                         <th class="col-rain">P<sub>e</sub><br><small>(mm)</small></th>
                         <th class="col-ideal">NH<sub>n</sub><br><small>(m³/ha)</small></th>
-                        <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                         <th class="col-ideal">Ajuste RDC<br><small>(m³/ha)</small></th>
+                        <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                     </tr>
                 </thead>
                 <tbody id="cuerpoTabla"></tbody>
@@ -267,8 +268,8 @@
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
-                        <td id="totalAjustado" class="col-ajustada"></td>
                         <td id="totalRDC" class="col-ideal"></td>
+                        <td id="totalAjustado" class="col-ajustada"></td>
                     </tr>
                 </tfoot>
             </table>
@@ -2486,8 +2487,8 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
       <td class="col-rain">${fmtNum(m.pMm, 1)}</td>
       <td class="col-rain" style="font-weight:bold">${fmtNum(m.peMm, 1)}</td>
       <td class="col-ideal">${fmtNum(m.nhn_m3)}</td>
-      <td class="col-ajustada">${fmtNum(m3Asignado)}</td>
       <td class="col-ideal${pctRdc(m) < 100 ? ' con-rdc' : ''}">${fmtNum(necesidadDe(m))}${hayRdc ? `<span class="pct-rdc">${fmtNum(pctRdc(m))} %</span>` : ''}</td>
+      <td class="col-ajustada">${fmtNum(m3Asignado)}</td>
     </tr>`;
 
    exportDataMensual.push({
@@ -2499,8 +2500,8 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   "P (mm)": fmtNum(m.pMm, 1),
   "Pe (mm)": fmtNum(m.peMm, 1),
   "NHn (m3/ha)": Math.round(m.nhn_m3),
-  "Asignado (m3/ha)": Math.round(m3Asignado),
   "Ajuste RDC (m3/ha)": Math.round(necesidadDe(m)),
+  "Asignado (m3/ha)": Math.round(m3Asignado),
   ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {}),
   ...(window._cosecha?.fecha ? { "Cosecha": window._cosecha.fecha } : {})
 });
