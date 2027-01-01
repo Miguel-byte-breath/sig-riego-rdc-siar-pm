@@ -220,6 +220,12 @@
                     <div id="plResultado"></div>
                     <button type="button" id="plElegir" class="btn-suave" hidden></button>
                 </div>
+                <div>
+                    <label>En los meses de más riego, ¿cómo está la cubierta entre filas?
+                        <select id="plCubierta" class="main-input"><option value="no">No hay, o está segada o seca</option><option value="verde">Verde</option></select>
+                    </label>
+                    <p id="plCubiertaAviso" aria-live="polite" style="margin-top:6px"></p>
+                </div>
                 <div id="plPac" class="cubierta-pac" hidden>
                     <strong style="color:#1e3a8a">¿Cubierta entre calles? Estas son tus medidas para la PAC</strong>
                     <svg id="plPerfil" viewBox="0 0 320 178" role="img" aria-labelledby="plPacTexto"></svg>
@@ -987,6 +993,14 @@ function cubiertaPac(calle, copa) {
     return { libre, cubierta: calle < 1.5 ? calle : libre > 0 ? Math.max(0.5, 0.4 * libre) : null };
 }
 
+// Solo avisa: la cubierta no cambia el Kc ni la categoría elegida.
+function avisarCubierta() {
+    elPl('plCubiertaAviso').textContent = elPl('plCubierta').value !== 'verde' ? 'No influye en la elección del Kc.'
+        : 'El Kc de la FAO no incluye el consumo de la hierba (se suma aparte, ec. 9.10, pág. 299): el real será mayor. '
+        + 'Segarla antes de estos meses reduce la competencia por el agua. Si la mantienes, valora tú una categoría superior. '
+        + 'El RD 1048/2022, art. 42.1.c), contempla ese manejo por medios mecánicos «con el objetivo de limitar la competencia por agua y nutrientes».';
+}
+
 function mostrarCubiertaPac({ filas, copa }) {
     const hay = filas && copa;
     elPl('plPac').hidden = !hay;
@@ -1113,13 +1127,16 @@ function mostrarPlantacion(guardado) {
     elPl('plSetoCampo').hidden = !p.categorias.some(c => c.seto);
     elPl('plSetoRotulo').textContent = p.categorias.some(c => c.id.startsWith('esp-')) ? 'En espaldera' : 'En seto';
     elPl('plCopa').value = '';
+    elPl('plCubierta').value = 'no';
     let id = p.defecto;
     if (guardado && p.categorias.some(c => c.id === guardado.categoria)) {
         id = guardado.categoria;
         for (const [campo, el] of [['filas', 'plFilas'], ['arboles', 'plArboles'], ['dens', 'plDens'], ['copa', 'plCopa']])
             if (typeof guardado[campo] === 'string') elPl(el).value = guardado[campo];
         if (p.categorias.some(c => c.seto)) elPl('plSeto').checked = guardado.forma === 'fila';
+        if (guardado.cubierta === 'verde') elPl('plCubierta').value = 'verde';
     }
+    avisarCubierta();
     elegirCategoria(id);
 }
 
@@ -1127,7 +1144,7 @@ function plantacionParaGuardar(cultivo) {
     const cat = categoriaElegida(cultivo);
     return cat ? {
         categoria: cat.id, forma: elPl('plSeto').checked ? 'fila' : 'sep', filas: elPl('plFilas').value,
-        arboles: elPl('plArboles').value, dens: elPl('plDens').value, copa: elPl('plCopa').value
+        arboles: elPl('plArboles').value, dens: elPl('plDens').value, copa: elPl('plCopa').value, cubierta: elPl('plCubierta').value
     } : null;
 }
 
@@ -1142,6 +1159,7 @@ elPl('plDens').addEventListener('input', () => {
     elPl('plFilas').value = elPl('plArboles').value = '';
     actualizarAyudaPlantacion();
 });
+elPl('plCubierta').addEventListener('change', avisarCubierta);
 ['plSeto', 'plCopa'].forEach(id => elPl(id).addEventListener('input', actualizarAyudaPlantacion));
 
 // =======================
