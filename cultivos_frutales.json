@@ -3,24 +3,24 @@
     "nombre": "Almendro",
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
-    "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55},
+    "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
       "siex": "104, almendro",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
-      "defecto": "media",
+      "defecto": "baja",
       "marcos": [{"nombre": "almendro", "filas": 7, "arboles": 6}],
       "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 18",
       "categorias": [
         {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.3, "mid": 0.5, "fin": 0.45}, "suelo_cubierto": [null, 30], "joven": true},
-        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, vigor alto, menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
+        {"id": "baja", "nombre": "Tradicional, cobertura baja", "detalle": "Vaso, vigor alto, menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
         {"id": "media", "nombre": "Cobertura media", "detalle": "Vaso, vigor medio, menos de 400 árb./ha", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [40, 55], "arboles_ha": [null, 400]},
         {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [55, 65], "arboles_ha": [200, null]},
         {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.55, "mid": 1.1, "fin": 0.85}, "suelo_cubierto": [65, null], "arboles_ha": [200, null]},
         {"id": "seto", "nombre": "Seto superintensivo", "detalle": "Más de 2.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [30, 45], "arboles_ha": [2500, null], "seto": true}
       ]
     },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.1 'Almond', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Almendro (sin tocar)."
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.1 'Almond', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Almendro (sin tocar). Por defecto, el tradicional de cobertura baja."
   },
   {
     "nombre": "Manzano",
@@ -74,15 +74,68 @@
   },
   {
     "nombre": "Aguacate",
-    "kc": { "1": 0.7, "2": 0.75, "3": 0.8, "4": 0.85, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.85, "9": 0.8, "10": 0.75, "11": 0.7, "12": 0.7 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "siex": "343, aguacate",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "media",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 3 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.5}, "suelo_cubierto": [null, 20], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 300 árb./ha", "kc": {"ini": 0.6, "mid": 0.65, "fin": 0.65}, "suelo_cubierto": [20, 35], "arboles_ha": [null, 300]},
+        {"id": "media", "nombre": "Cobertura media a alta", "detalle": "Vaso, 300-400 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [35, 60], "arboles_ha": [300, 400]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Vaso, más de 400 árb./ha", "kc": {"ini": 0.9, "mid": 1.0, "fin": 0.9}, "suelo_cubierto": [60, null], "arboles_ha": [400, null]},
+        {"id": "seto-media", "nombre": "Seto, densidad media", "detalle": "300-400 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.8}, "suelo_cubierto": [35, 60], "arboles_ha": [300, 400], "seto": true},
+        {"id": "seto-alta", "nombre": "Seto, densidad alta", "detalle": "Más de 400 árb./ha", "kc": {"ini": 0.9, "mid": 0.95, "fin": 0.85}, "suelo_cubierto": [60, 85], "arboles_ha": [400, null], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.5 'Avocado', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Aguacate (sin tocar)."
   },
   {
     "nombre": "Platanera",
-    "kc": { "1": 0.75, "2": 0.8, "3": 0.85, "4": 0.9, "5": 0.9, "6": 0.9, "7": 0.9, "8": 0.9, "9": 0.85, "10": 0.8, "11": 0.75, "12": 0.75 }
+    "tipo": "mensual_fijo",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"1": 0.87, "2": 0.83, "3": 0.82, "4": 0.83, "5": 0.86, "6": 0.9, "7": 0.94, "8": 0.98, "9": 0.99, "10": 0.98, "11": 0.96, "12": 0.92},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.1, pág. 166",
+      "siex": "905, platanera",
+      "ciclo": "Pon como ciclo el año entero en plantaciones establecidas.",
+      "defecto": "local",
+      "intro": "Elige la que más se parece a la tuya. Por defecto usamos el dato local; las filas de la FAO van por ciclo de cultivo, no por suelo cubierto.",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "local", "nombre": "Dato local de Canarias, cultivo establecido", "detalle": "Kc de cada mes, al aire libre", "kc": {"1": 0.87, "2": 0.83, "3": 0.82, "4": 0.83, "5": 0.86, "6": 0.9, "7": 0.94, "8": 0.98, "9": 0.99, "10": 0.98, "11": 0.96, "12": 0.92}, "local": true, "fuente": "Méndez Hernández, Cabildo de Tenerife, «Recomendaciones de riego en Tenerife»", "nota": "Media nuestra de cuatro zonas de Tenerife: Buenavista, La Orotava, Las Galletas y Guía de Isora. El Cabildo los basa en lisímetros del ICIA. Cifras leídas con un lector automático, pendientes de cotejar con el original"},
+        {"id": "primer-ciclo", "nombre": "Primer ciclo", "detalle": "Plantación nueva", "kc": {"ini": 0.5, "mid": 1.05, "fin": 1.0}},
+        {"id": "segundo-ciclo", "nombre": "Segundo ciclo", "detalle": "Plantación ya establecida", "kc": {"ini": 1.0, "mid": 1.15, "fin": 1.1}}
+      ]
+    },
+    "_nota": "Por defecto, Kc mensual local, fuente y límites en la categoría 'local'. Alternativas: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.1, p. 166, 'Banana', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct, solo para las filas de la FAO: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   },
   {
     "nombre": "Chirimoya",
-    "kc": { "1": 0.65, "2": 0.7, "3": 0.75, "4": 0.8, "5": 0.85, "6": 0.85, "7": 0.8, "8": 0.8, "9": 0.75, "10": 0.7, "11": 0.65, "12": 0.65 }
+    "tipo": "mensual_fijo",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"1": 0.21, "2": 0.21, "3": 0.21, "4": 0.21, "5": 0.52, "6": 0.62, "7": 0.65, "8": 0.6, "9": 0.45, "10": 0.38, "11": 0.21, "12": 0.21},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 173",
+      "siex": "345, chirimoyo",
+      "ciclo": "Pon como ciclo el año entero.",
+      "defecto": "local",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "local", "nombre": "Dato local de la costa de Granada", "detalle": "Kc de cada mes, 280 árb./ha", "kc": {"1": 0.21, "2": 0.21, "3": 0.21, "4": 0.21, "5": 0.52, "6": 0.62, "7": 0.65, "8": 0.6, "9": 0.45, "10": 0.38, "11": 0.21, "12": 0.21}, "local": true, "fuente": "Rodríguez Pleguezuelo, 2010, tesis, Universidad de Granada, págs. 123 y 125", "nota": "Medido en la costa de Granada en 2007 y 2008, con solo dos lisímetros y un árbol en cada uno; el Kc de cada mes está leído de la figura 8. De noviembre a abril no se midió: se repite el valor de después de la cosecha, por decisión nuestra"},
+        {"id": "joven", "nombre": "Joven, menos de 3 años", "kc": {"ini": 0.35, "mid": 0.45, "fin": 0.4}, "suelo_cubierto": [null, 15], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja a media", "detalle": "125-400 árb./ha", "kc": {"ini": 0.45, "mid": 0.6, "fin": 0.5}, "suelo_cubierto": [15, 35], "arboles_ha": [125, 400]},
+        {"id": "alta", "nombre": "Cobertura media a alta", "detalle": "500-1.250 árb./ha", "kc": {"ini": 0.65, "mid": 0.85, "fin": 0.7}, "suelo_cubierto": [35, null], "arboles_ha": [500, 1250]}
+      ]
+    },
+    "_nota": "Por defecto, Kc mensual local, fuente y límites en la categoría 'local'. Alternativas: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 173, c.1.3 'Cherimoya', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct, solo para las filas de la FAO: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   },
   {
     "nombre": "Cerezo",
@@ -116,15 +169,69 @@
   },
   {
     "nombre": "Palmera datilera",
-    "kc": { "1": 0.8, "2": 0.8, "3": 0.85, "4": 0.9, "5": 0.9, "6": 0.9, "7": 0.9, "8": 0.9, "9": 0.85, "10": 0.8, "11": 0.8, "12": 0.8 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
+      "siex": "943, palmera datilera",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "media",
+      "unidad": "palmeras/ha",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 10 años", "kc": {"ini": 0.45, "mid": 0.45, "fin": 0.45}, "suelo_cubierto": [null, 20], "joven": true},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "100-130 palmeras/ha", "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [20, 50], "arboles_ha": [100, 130]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "130-200 palmeras/ha", "kc": {"ini": 0.85, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [50, 70], "arboles_ha": [130, 200]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta", "detalle": "Más de 200 palmeras/ha", "kc": {"ini": 0.95, "mid": 0.95, "fin": 0.95}, "suelo_cubierto": [70, null], "arboles_ha": [200, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 174, c.3.3 'Date palm', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   },
   {
     "nombre": "Higuera",
-    "kc": { "1": 0.0, "2": 0.5, "3": 0.65, "4": 0.75, "5": 0.85, "6": 0.85, "7": 0.8, "8": 0.75, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.35},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "218, higuera",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "baja",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.45, "fin": 0.35}, "suelo_cubierto": [null, 20], "joven": true},
+        {"id": "baja", "nombre": "Tradicional, cobertura baja", "detalle": "Menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.35}, "suelo_cubierto": [20, 30], "arboles_ha": [null, 400]},
+        {"id": "alta", "nombre": "Intensiva, cobertura media a alta", "detalle": "800-1.000 árb./ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.4}, "suelo_cubierto": [30, 50], "arboles_ha": [800, 1000]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.6 'Fig tree', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Higuera (sin tocar)."
   },
   {
     "nombre": "Viña (uva de mesa)",
-    "kc": { "1": 0.0, "2": 0.0, "3": 0.45, "4": 0.65, "5": 0.8, "6": 0.95, "7": 0.95, "8": 0.85, "9": 0.7, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.8},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "siex": "102, viña",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "unidad": "cepas/ha",
+      "espaldera": true,
+      "defecto_provincia": {"A": "media", "CS": "media", "V": "media"},
+      "defecto_nota": "Por defecto marcamos el parral, y la espaldera si tu estación está en la Comunitat Valenciana: es una elección nuestra, cámbiala si no es tu caso.",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.55}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "media", "nombre": "En espaldera, cobertura media", "detalle": "También en T o en Y; 1.200-1.700 cepas/ha", "kc": {"ini": 0.35, "mid": 0.95, "fin": 0.7}, "suelo_cubierto": [40, 60], "arboles_ha": [1200, 1700]},
+        {"id": "alta", "nombre": "En parral, cobertura alta", "detalle": "También en Y; 1.200-1.700 cepas/ha", "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.8}, "suelo_cubierto": [60, 95], "arboles_ha": [1200, 1700]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.2 'Table grapes', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json. Defecto: deducido de la densidad de plantación por provincias (MAPA, ESYRCE 2019, tabla 13, leída con lector automático, sin cotejar con el original); no hay cifra oficial por sistema de formación."
   },
   {
     "nombre": "Pomelo",
@@ -171,7 +278,25 @@
   },
   {
     "nombre": "Kiwi",
-    "kc": { "1": 0.0, "2": 0.0, "3": 0.55, "4": 0.7, "5": 0.9, "6": 0.9, "7": 0.9, "8": 0.85, "9": 0.75, "10": 0.6, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.0833, "dev": 0.2292, "mid": 0.5, "fin": 0.1875},
+    "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.75},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "212, kiwi",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "unidad": "plantas/ha",
+      "forma": "fila",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 6 años", "kc": {"ini": 0.35, "mid": 0.75, "fin": 0.65}, "suelo_cubierto": [null, 60], "joven": true},
+        {"id": "media", "nombre": "En cruceta, densidad media", "detalle": "Cruceta en T (T-bar), menos de 800 plantas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.75}, "suelo_cubierto": [60, 80], "arboles_ha": [null, 800]},
+        {"id": "alta", "nombre": "En pérgola, densidad alta", "detalle": "Más de 800 plantas/ha", "kc": {"ini": 0.45, "mid": 1.0, "fin": 0.85}, "suelo_cubierto": [60, 95], "arboles_ha": [800, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.4.1 'Kiwifruit', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Kiwi (sin tocar)."
   },
   {
     "nombre": "Limón",
@@ -196,15 +321,67 @@
   },
   {
     "nombre": "Mango",
-    "kc": { "1": 0.75, "2": 0.8, "3": 0.85, "4": 0.9, "5": 0.9, "6": 0.9, "7": 0.9, "8": 0.9, "9": 0.85, "10": 0.8, "11": 0.75, "12": 0.75 }
+    "tipo": "mensual_fijo",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"1": 0.26, "2": 0.26, "3": 0.35, "4": 0.49, "5": 0.61, "6": 0.68, "7": 0.78, "8": 0.66, "9": 0.45, "10": 0.43, "11": 0.26, "12": 0.26},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
+      "siex": "344, mango",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "local",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "local", "nombre": "Dato local de la costa de Granada", "detalle": "Kc de cada mes, 600 árb./ha", "kc": {"1": 0.26, "2": 0.26, "3": 0.35, "4": 0.49, "5": 0.61, "6": 0.68, "7": 0.78, "8": 0.66, "9": 0.45, "10": 0.43, "11": 0.26, "12": 0.26}, "local": true, "fuente": "Rodríguez Pleguezuelo, 2010, tesis, Universidad de Granada, págs. 123 y 125", "nota": "Medido en la costa de Granada en 2007 y 2008, con solo dos lisímetros y un árbol en cada uno; el Kc de cada mes está leído de la figura 8. De noviembre a febrero no se midió: se repite el valor de después de la cosecha, por decisión nuestra"},
+        {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.45, "mid": 0.6, "fin": 0.55}, "suelo_cubierto": [null, 25], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja a media", "detalle": "100-250 árb./ha", "kc": {"ini": 0.6, "mid": 0.85, "fin": 0.75}, "suelo_cubierto": [25, 40], "arboles_ha": [100, 250]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "400-600 árb./ha", "kc": {"ini": 0.75, "mid": 0.95, "fin": 0.85}, "suelo_cubierto": [40, 50], "arboles_ha": [400, 600]}
+      ]
+    },
+    "_nota": "Por defecto, Kc mensual local, fuente y límites en la categoría 'local'. Alternativas: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 174, c.2.6 'Mango', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct, solo para las filas de la FAO: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Mango (sin tocar)."
   },
   {
     "nombre": "Palma de aceite",
-    "kc": { "1": 0.8, "2": 0.8, "3": 0.85, "4": 0.9, "5": 0.9, "6": 0.9, "7": 0.9, "8": 0.9, "9": 0.85, "10": 0.8, "11": 0.8, "12": 0.8 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"ini": 0.75, "mid": 0.85, "fin": 0.85},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "media",
+      "unidad": "palmeras/ha",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 3 años", "kc": {"ini": 0.45, "mid": 0.55, "fin": 0.55}, "suelo_cubierto": [null, 30], "joven": true},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "100-150 palmeras/ha", "kc": {"ini": 0.75, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [30, 50], "arboles_ha": [100, 150]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Más de 150 palmeras/ha", "kc": {"ini": 0.95, "mid": 1.0, "fin": 1.0}, "suelo_cubierto": [50, null], "arboles_ha": [150, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 174, c.3.5 'Oil palm', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   },
   {
     "nombre": "Olivo",
-    "kc": { "1": 0.45, "2": 0.5, "3": 0.6, "4": 0.65, "5": 0.7, "6": 0.5, "7": 0.45, "8": 0.45, "9": 0.55, "10": 0.6, "11": 0.65, "12": 0.5 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"ini": 0.5, "mid": 0.6, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "siex": "101, olivo",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "intensiva",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven", "detalle": "Menos de 7 años en tradicional o de 4 en intensivo", "kc": {"ini": 0.4, "mid": 0.35, "fin": 0.4}, "suelo_cubierto": [null, 30], "joven": true},
+        {"id": "tradicional-baja", "nombre": "Tradicional, densidad baja", "detalle": "100-200 árb./ha; la FAO la titula «no regado»", "kc": {"ini": 0.45, "mid": 0.45, "fin": 0.45}, "suelo_cubierto": [15, 30], "arboles_ha": [100, 200]},
+        {"id": "tradicional-media", "nombre": "Tradicional, densidad media", "detalle": "200-300 árb./ha; la FAO la titula «no regado»", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.5}, "suelo_cubierto": [20, 40], "arboles_ha": [200, 300]},
+        {"id": "intensiva", "nombre": "Intensiva", "detalle": "300-800 árb./ha", "kc": {"ini": 0.5, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [30, 40], "arboles_ha": [300, 800]},
+        {"id": "seto-media", "nombre": "Seto superintensivo, densidad media", "detalle": "800-1.500 árb./ha", "kc": {"ini": 0.55, "mid": 0.65, "fin": 0.65}, "suelo_cubierto": [35, 45], "arboles_ha": [800, 1500], "seto": true},
+        {"id": "seto-alta", "nombre": "Seto superintensivo, densidad alta", "detalle": "1.500-2.000 árb./ha", "kc": {"ini": 0.6, "mid": 0.7, "fin": 0.7}, "suelo_cubierto": [45, 55], "arboles_ha": [1500, 2000], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.1 'Olive', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Olivo (sin tocar)."
   },
   {
     "nombre": "Naranjo",
@@ -372,7 +549,25 @@
   },
   {
     "nombre": "Membrillero",
-    "kc": { "1": 0.0, "2": 0.45, "3": 0.6, "4": 0.7, "5": 0.8, "6": 0.8, "7": 0.75, "8": 0.7, "9": 0.6, "10": 0.45, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171, filas del peral",
+      "siex": "211, membrillo",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "baja",
+      "defecto_nota": "La FAO no da valores para el membrillero: lo asimilamos al peral, su pariente cercano, por decisión nuestra.",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.45}, "suelo_cubierto": [null, 35], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 1.000 árb./ha", "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5}, "suelo_cubierto": [35, 40], "arboles_ha": [null, 1000]},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Eje, 1.000-1.600 árb./ha", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [35, 60], "arboles_ha": [1000, 1600]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Eje u otras formas, más de 1.500 árb./ha", "kc": {"ini": 0.65, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [1500, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.1.2 'Pear', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Asimilación propia al peral: la FAO-56 revisada no tiene fila de membrillero. Equivalente en cultivos_sativum.json: Membrillo (sin tocar)."
   },
   {
     "nombre": "Nogal",
@@ -467,7 +662,23 @@
   },
   {
     "nombre": "Arándano",
-    "kc": { "1": 0.0, "2": 0.0, "3": 0.55, "4": 0.75, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.75, "9": 0.6, "10": 0.0, "11": 0.0, "12": 0.0 },
-    "_nota": "Kc ini/mid/end confirmados EXACTOS contra el PDF original FAO-56 rev. 2025 (Pereira/Allen/Paredes/López-Urrea et al.), Tabla 6.3, b.4.3 'Highbush blueberries (Vaccinium corymbosum)', fila 'Common density, 2 500–5 000 pl/ha' (fc 0.50–0.80, h 1.50–2.00 m) = Kc ini 0.55 / Kc mid 0.90 / Kc end 0.75. Coincide EXACTO con el valor que ya se había estimado leyendo el markdown antiguo (0.55/0.90/0.75) — confirmado contra el PDF real, no había error de conversión en este caso concreto. Curva mensual: FAO-56 no publica un reparto mes a mes, solo Kc ini/mid/end puntuales — se construyó por analogía con el patrón ya usado en este mismo fichero para otros arbustos/frutales deciduos de ventana activa marzo-octubre (mismo patrón que Kiwi: dormancia nov-feb, rampa mar-abr, meseta de pico may-jun, declive jul-sep hasta 0 en oct), ajustando los valores de pico/cola a los Kc ini/mid/end reales de esta tabla. Aproximación razonable para clima templado español (Huelva/Asturias, principales zonas de cultivo de arándano en España), no un dato FAO-56 literal mes a mes."
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.75},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "216, arándano",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "unidad": "plantas/ha",
+      "forma": "fila",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 3 años", "detalle": "Arándano alto (highbush)", "kc": {"ini": 0.3, "mid": 0.65, "fin": 0.45}, "suelo_cubierto": [null, 50], "joven": true},
+        {"id": "media", "nombre": "Arándano alto adulto", "detalle": "2.500-5.000 plantas/ha", "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.75}, "suelo_cubierto": [50, 80], "arboles_ha": [2500, 5000]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.4.3 'Highbush blueberries', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   }
 ]
