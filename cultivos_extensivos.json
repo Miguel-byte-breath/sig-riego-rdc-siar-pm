@@ -4,6 +4,7 @@
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "nota_kc": "Kc medio de toda la campaña, con las siegas ya promediadas (FAO-56 revisada, pág. 198). Tras cada siega el consumo baja, y vuelve a subir con el rebrote.",
     "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio."
   },
   {
@@ -11,6 +12,7 @@
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "nota_kc": "Kc medio de toda la campaña, con las siegas ya promediadas (FAO-56 revisada, pág. 198). Tras cada siega el consumo baja, y vuelve a subir con el rebrote.",
     "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio."
   },
   {
@@ -18,6 +20,7 @@
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "nota_kc": "Kc medio de toda la campaña, con las siegas ya promediadas (FAO-56 revisada, pág. 198). Tras cada siega el consumo baja, y vuelve a subir con el rebrote.",
     "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio. La tabla no separa la siega en verde: se usa la misma fila (asimilación propia)."
   },
   {
@@ -25,6 +28,7 @@
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
+    "nota_kc": "Kc medio de toda la campaña, con las siegas ya promediadas (FAO-56 revisada, pág. 198). Tras cada siega el consumo baja, y vuelve a subir con el rebrote.",
     "_nota": "Kc ini de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.4, p. 176, 'Alfalfa for hay; typical multiple cutting cycles' (0,50/1,20/1,15). El 1,20 es de cada corte; con una sola curva para toda la campaña, como esta, la p. 198 indica un Kc medio de 1,05. Kc fin 1,05: supuesto propio, para no pasar del medio. fases_pct: supuesto propio. La tabla no separa la siega en verde: se usa la misma fila (asimilación propia)."
   },
   {

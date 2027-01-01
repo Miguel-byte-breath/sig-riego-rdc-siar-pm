@@ -191,6 +191,7 @@
             <span id="notaFechasTexto"></span>
             <button type="button" id="usarFechasZona" class="btn-suave" hidden></button>
         </div>
+        <p id="notaKc" style="margin:0 0 20px; font-size:0.85rem; color:#475569; line-height:1.45" hidden></p>
         <div id="plantacion" class="plantacion" hidden>
             <fieldset>
                 <legend class="input-label">Tu plantación</legend>
@@ -1121,7 +1122,9 @@ function rangoSuelo([min, max]) {
 
 // Muestra la elección si el cultivo tiene categorías. `guardado` recupera la del último cálculo.
 function mostrarPlantacion(guardado) {
-    const p = cultivoDelFormulario()?.plantacion;
+    const cultivo = cultivoDelFormulario(), p = cultivo?.plantacion;
+    elPl('notaKc').hidden = !cultivo?.nota_kc;
+    elPl('notaKc').textContent = cultivo?.nota_kc || '';
     elPl('plantacion').hidden = !p;
     if (!p) return elPl('plCategorias').replaceChildren();
 
@@ -2477,7 +2480,7 @@ mesesCiclo.forEach(m => { const f = fraccion[m.monthKey] ?? 1; m.pctCosecha = f 
 if (rdcManual.cultivo !== cultivo.nombre) rdcManual = { cultivo: cultivo.nombre, meses: {} };
 rellenarRdc(mesesCiclo);
 const notaPl = document.getElementById('notaPlantacion');
-notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
+notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : cultivo.nota_kc || '';
 document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
 
 // Render (tabla + gráfica + semanal) usando el estado actual
