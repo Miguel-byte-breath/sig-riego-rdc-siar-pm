@@ -47,7 +47,14 @@
         .resumen-cosecha p { margin: 8px 0 0; font-size: 0.9rem; }
         .cifras-cosecha { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 8px; }
         .cifras-cosecha strong { display: block; font-size: 1.3rem; color: #1e3a8a; }
-        .tabla-sin-cosecha .col-cosecha { display: none; }
+        #tablaBalance td .pct-rdc { display: block; font-size: 0.78rem; font-weight: 600; }
+        #tablaBalance td.con-rdc { color: #854d0e; background: #fefce8; }
+        .controles-rdc { display: grid; grid-template-columns: 90px 130px 130px minmax(110px, 1fr); gap: 10px; align-items: center; margin-bottom: 14px; color: #0f172a; }
+        .controles-rdc strong { color: #334155; }
+        .controles-rdc small { color: #475569; }
+        .controles-rdc .main-input { width: 100%; box-sizing: border-box; }
+        .botones-rdc { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .botones-rdc[hidden], .botones-rdc [hidden] { display: none; }
         /* TIPO DE PLANTACIÓN (categorías FAO-56 revisada) */
         .plantacion { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-bottom: 25px; }
         .plantacion[hidden], .plantacion [hidden] { display: none; }
@@ -95,10 +102,11 @@
         .col-climate { color: #64748b; background-color: #fcfcfc; }
         .col-rain { background-color: #eff6ff; color: #0369a1; font-weight: 600; }
         .col-ideal { color: #166534; font-weight: 700; background: #f0fdf4; border-left: 2px solid #bbf7d0; }
-        .col-ajustada { color: #9a3412; font-weight: 700; background: #fff7ed; }
+        .col-ajustada { color: #9a3412; font-weight: 800; background: #fed7aa; border-left: 2px solid #fb923c; }
         
         /* Footer totales */
         .total-row td { background: #f1f5f9; font-weight: 800; color: #0f172a; border-top: 2px solid #cbd5e1; font-size: 0.95rem; }
+        .total-row #totalAjustado { background: #fdba74; color: #7c2d12; }
         
         sub { font-size: 0.7em; vertical-align: sub; }
     </style>
@@ -231,12 +239,11 @@
              <div id="resumenCosecha" class="resumen-cosecha" hidden>
                 <div class="cifras-cosecha">
                     <div>Necesidad plena<strong id="cosPlena"></strong></div>
-                    <div>Con menos riego tras la cosecha<strong id="cosReducida"></strong></div>
+                    <div>Con ajuste RDC<strong id="cosReducida"></strong></div>
                 </div>
-                <label><input type="checkbox" id="chkCosecha" checked> Repartir el riego con la reducción tras la cosecha</label>
                 <p id="cosTexto"></p>
              </div>
-             <table id="tablaBalance" class="tabla-sin-cosecha">
+             <table id="tablaBalance">
                 <thead>
                     <tr>
                         <th>Mes</th>
@@ -247,10 +254,8 @@
                         <th class="col-rain">P<br><small>(mm)</small></th>
                         <th class="col-rain">P<sub>e</sub><br><small>(mm)</small></th>
                         <th class="col-ideal">NH<sub>n</sub><br><small>(m³/ha)</small></th>
-                        <th class="col-ideal col-cosecha">Aplicado<br><small>(%)</small></th>
-                        <th class="col-ideal col-cosecha">NH<sub>n</sub> reducida<br><small>(m³/ha)</small></th>
-                        <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                         <th class="col-ideal">Ajuste RDC<br><small>(m³/ha)</small></th>
+                        <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                     </tr>
                 </thead>
                 <tbody id="cuerpoTabla"></tbody>
@@ -263,10 +268,8 @@
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
-                        <td class="col-ideal col-cosecha"></td>
-                        <td id="totalReducida" class="col-ideal col-cosecha"></td>
-                        <td id="totalAjustado" class="col-ajustada"></td>
                         <td id="totalRDC" class="col-ideal"></td>
+                        <td id="totalAjustado" class="col-ajustada"></td>
                     </tr>
                 </tfoot>
             </table>
@@ -276,15 +279,22 @@
     💧 2B. Ajuste RDC por mes
   </div>
 
+  <div id="rdcNota" style="color:#475569; font-size:0.95rem; margin-bottom:12px; line-height:1.5;">
+    Escribe qué parte de la necesidad (NHn) quieres regar cada mes: 60 riega el 60 % y 0 deja el mes sin riego. Vacío es el 100 %.
+  </div>
+
   <div id="rdcContainer"></div>
 
+  <p id="rdcAviso" style="color:#9a3412; margin:0 0 12px;" hidden></p>
+  <div class="botones-rdc">
+    <button type="button" class="btn-suave" id="rdcPoscosecha">Poner los de la poscosecha</button>
+    <button type="button" class="btn-suave" id="rdcQuitar">Quitar el ajuste</button>
+  </div>
+
   <button class="btn btn-blue" style="width:100%" onclick="aplicarRDCMensual()">
-    Aplicar RDC (solo reasignación)
+    Aplicar RDC
   </button>
 
-  <div id="rdcNota" style="color:#64748b; font-size:0.95rem; margin-top:8px;">
-    RDC mensual = ajuste porcentual sobre NHn mensual. No recalcula SiAR/ETo.
-  </div>
 </div>
         </div>
     </div>
@@ -1208,12 +1218,22 @@ function fraccionTrasCosecha(tramos, cosecha, ini, fin) {
     return Object.fromEntries(Object.entries(meses).map(([k, m]) => [k, m.suma / m.dias]));
 }
 
-// Necesidad con la que se reparte el riego: la reducida si el usuario la aplica.
-const necesidadDe = m => m.nhnCosecha_m3 != null && elPl('chkCosecha').checked ? m.nhnCosecha_m3 : m.nhn_m3;
+// =======================
+// AJUSTE RDC: un único % por mes, la parte de la NHn que se riega.
+// Sale relleno con la poscosecha del cultivo; lo que escribe el usuario manda y
+// se conserva al recalcular el mismo cultivo.
+// =======================
+let rdcManual = { cultivo: null, meses: {} }; // { "AAAA-MM": % o null (sin ajuste) }
+
+const pctRdc = m => m.rdc_pct ?? 100;
+const necesidadDe = m => m.nhn_m3 * pctRdc(m) / 100;
+
+function rellenarRdc(mesesCiclo) {
+    mesesCiclo.forEach(m => { m.rdc_pct = m.monthKey in rdcManual.meses ? rdcManual.meses[m.monthKey] : m.pctCosecha; });
+}
 
 CAMPOS_FECHA.forEach(id => elPl(id).addEventListener('change', () => { fechasEditadas.add(id); mostrarNotaFechas(); }));
 elPl('usarFechasZona').addEventListener('click', () => { fechasEditadas = new Set(); rellenarFechasZona(); });
-elPl('chkCosecha').addEventListener('change', () => { if (window._mesesCiclo) aplicarRDCMensual(); });
 
 // Funciones Auxiliares
 function daysBetweenInclusive(dateA, dateB) {
@@ -2298,8 +2318,7 @@ const pActiva = (pMensualTotal / diasMesTotal) * nDiasActivos;
         // NUEVO (FASE 1 - pasivo)
     monthKey: monthKey,                         // "YYYY-MM" del ciclo (campaña)
     tmMensualAvg: (temps ? temps.Tmean : null), // Tmean efectivo usado ese mes (ya resuelto)
-    rdc_pct: null,                              // ajuste RDC (%) -> todavía no usado
-    rdc_m3: null                                // resultado RDC mensual (m³/ha) -> todavía no usado
+    rdc_pct: null                               // % de la NHn que se riega; null = sin ajuste
     });
 }
             iter.setMonth(iter.getMonth() + 1);
@@ -2336,18 +2355,13 @@ window._fFin = fFin;
 
 // ── Modo API: redistribución térmica siempre activa, devolver datos ───────
 if (isApiMode) {
-  // Calcular m3AsignadoFinal y m3RdcAgro (normalmente los asigna renderBalanceMensual)
+  // Calcular m3AsignadoFinal (normalmente los asigna renderBalanceMensual)
   exportDataMensual = [];
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   const volEfectivo = Math.min(volV, sumaNHn);
   mesesCiclo.forEach(m => {
     const m3Base = sumaNHn > 0 ? (m.nhn_m3 / sumaNHn) * volEfectivo : 0;
-    const m3RDC = m.rdc_m3 || 0;
-    const m3Asignado = m3Base + m3RDC;
-    const pct = Math.max(0, Math.min(100, Number(m.rdc_pct || 0)));
-    const delta = Number(m.nhn_m3 || 0) * (pct / 100);
-    const m3RdcAgro = (pct > 0) ? delta : Number(m3Asignado || 0);
-    m.m3RdcAgro = m3RdcAgro;
+    const m3Asignado = m3Base;
     m.m3AsignadoFinal = m3Asignado;
     exportDataMensual.push({
       mes: m.etiqueta,
@@ -2383,10 +2397,10 @@ if (isApiMode) {
 
 window._plantacionTexto = cultivo.plantacionTexto || '';
 window._cosecha = posCosecha ? { ...posCosecha, fecha: fechaCosecha } : null;
-if (fechaCosecha) {
-  const fraccion = fraccionTrasCosecha(posCosecha.tramos, fechaCosecha, payload.cicloIni, payload.cicloFin);
-  mesesCiclo.forEach(m => { m.fraccionCosecha = fraccion[m.monthKey] ?? 1; m.nhnCosecha_m3 = m.nhn_m3 * m.fraccionCosecha; });
-}
+const fraccion = fechaCosecha ? fraccionTrasCosecha(posCosecha.tramos, fechaCosecha, payload.cicloIni, payload.cicloFin) : {};
+mesesCiclo.forEach(m => { const f = fraccion[m.monthKey] ?? 1; m.pctCosecha = f < 1 ? f * 100 : null; });
+if (rdcManual.cultivo !== cultivo.nombre) rdcManual = { cultivo: cultivo.nombre, meses: {} };
+rellenarRdc(mesesCiclo);
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
 document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
@@ -2408,21 +2422,18 @@ guardarUltimaParcela(ubicacion);
         if (btn) { btn.innerText = "✨ Calcular Balance Completo (Vía SIAR)"; btn.disabled = false; }
     }
 }
-// Las dos cifras (necesidad plena y reducida tras la cosecha) y de dónde sale la
-// reducción. Devuelve la suma reducida, o null si no hay fecha de cosecha.
-function mostrarResumenCosecha(mesesCiclo, sumaNHn) {
-  const c = window._cosecha, hay = mesesCiclo.some(m => m.nhnCosecha_m3 != null);
-  elPl('resumenCosecha').hidden = !c;
-  elPl('tablaBalance').classList.toggle('tabla-sin-cosecha', !hay);
-  if (!c) return null;
-  const suma = hay ? mesesCiclo.reduce((a, m) => a + m.nhnCosecha_m3, 0) : null;
+// Las dos cifras (necesidad plena y con ajuste RDC) y de dónde sale el ajuste.
+function mostrarResumenCosecha(mesesCiclo, sumaNHn, sumaNec, hayRdc) {
+  const c = window._cosecha;
+  elPl('resumenCosecha').hidden = !c && !hayRdc;
+  if (!c && !hayRdc) return;
   elPl('cosPlena').textContent = `${fmtNum(sumaNHn)} m³/ha`;
-  elPl('cosReducida').textContent = hay ? `${fmtNum(suma)} m³/ha` : 'Falta la fecha de cosecha';
-  elPl('chkCosecha').disabled = !hay;
-  elPl('cosTexto').textContent = hay
-    ? `Cosecha el ${diaYMes(c.fecha)}. Reducción orientativa: ${c.regla} (${c.fuente}).${c.aviso ? ` ${c.aviso}` : ''}`
-    : 'Escribe la fecha de cosecha y vuelve a calcular para ver también la necesidad reducida.';
-  return suma;
+  elPl('cosReducida').textContent = hayRdc || c?.fecha ? `${fmtNum(sumaNec)} m³/ha` : 'Falta la fecha de cosecha';
+  const propio = mesesCiclo.some(m => pctRdc(m) !== (m.pctCosecha ?? 100));
+  let texto = propio ? 'Con porcentajes escritos por ti.' : '';
+  if (c?.fecha) texto += `${propio ? ' Orientación para la' : 'Ajuste por poscosecha,'} cosecha el ${diaYMes(c.fecha)}: ${c.regla} (${c.fuente}).${c.aviso ? ` ${c.aviso}` : ''}`;
+  else if (c) texto += `${texto ? ' ' : ''}Escribe la fecha de cosecha y vuelve a calcular para rellenar el ajuste por poscosecha.`;
+  elPl('cosTexto').textContent = `${texto} Puedes cambiar los porcentajes en el apartado 2B.`;
 }
 function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   // --- RENDERIZADO DE TABLA Y GRÁFICO ---
@@ -2431,10 +2442,11 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   exportDataMensual = [];
 
   let labels = [], dataPe = [], dataIdeal = [], dataAjustada = [];
-  let sumaAsignada = 0, sumaEto = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0, sumaRDC = 0;
+  let sumaAsignada = 0, sumaEto = 0, sumaEtc = 0, sumaP = 0, sumaPe = 0;
 
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   // (Asignado sigue mandando cuando los recursos son escasos)
+  const hayRdc = mesesCiclo.some(m => pctRdc(m) < 100);
   const sumaNec = mesesCiclo.reduce((a, m) => a + necesidadDe(m), 0);
   const volEfectivo = Math.min(volV, sumaNec);
   const elNotaTope = document.getElementById('notaTopeRecursos');
@@ -2442,22 +2454,15 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
     const hayTope = volV > sumaNec && sumaNec > 0;
     elNotaTope.style.display = hayTope ? "block" : "none";
     elNotaTope.innerText = hayTope
-      ? `Recursos (${fmtNum(volV)} m³/ha) superiores a la necesidad ${sumaNec < sumaNHn ? 'reducida ' : ''}del ciclo (${fmtNum(sumaNec)} m³/ha): se asigna la necesidad.`
+      ? `Recursos (${fmtNum(volV)} m³/ha) superiores a la necesidad ${hayRdc ? 'ajustada ' : ''}del ciclo (${fmtNum(sumaNec)} m³/ha): se asigna la necesidad.`
       : "";
   }
 
-  const sumaReducida = mostrarResumenCosecha(mesesCiclo, sumaNHn);
+  mostrarResumenCosecha(mesesCiclo, sumaNHn, sumaNec, hayRdc);
 
   mesesCiclo.forEach(m => {
     const m3Base = sumaNec > 0 ? (necesidadDe(m) / sumaNec) * volEfectivo : 0;
-
-const m3RDC = m.rdc_m3 || 0;
-const m3Asignado = m3Base + m3RDC;
-
-const pct = Math.max(0, Math.min(100, Number(m.rdc_pct || 0)));
-const delta = Number(m.nhn_m3 || 0) * (pct / 100);
-const m3RdcAgro = (pct > 0) ? delta : Number(m3Asignado || 0);
-m.m3RdcAgro = m3RdcAgro; // para Sección 3
+    const m3Asignado = m3Base;
 
 
     sumaAsignada += m3Asignado;
@@ -2465,7 +2470,6 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
     sumaEtc += m.etcMm;
     sumaP += m.pMm;
     sumaPe += m.peMm;
-    sumaRDC += Number(m3RdcAgro || 0);
 
     m.m3AsignadoFinal = m3Asignado;
 
@@ -2483,10 +2487,8 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
       <td class="col-rain">${fmtNum(m.pMm, 1)}</td>
       <td class="col-rain" style="font-weight:bold">${fmtNum(m.peMm, 1)}</td>
       <td class="col-ideal">${fmtNum(m.nhn_m3)}</td>
-      <td class="col-ideal col-cosecha">${m.nhnCosecha_m3 != null ? `${fmtNum(m.fraccionCosecha * 100)} %` : ''}</td>
-      <td class="col-ideal col-cosecha">${m.nhnCosecha_m3 != null ? fmtNum(m.nhnCosecha_m3) : ''}</td>
+      <td class="col-ideal${pctRdc(m) < 100 ? ' con-rdc' : ''}">${fmtNum(necesidadDe(m))}${hayRdc ? `<span class="pct-rdc">${fmtNum(pctRdc(m))} %</span>` : ''}</td>
       <td class="col-ajustada">${fmtNum(m3Asignado)}</td>
-      <td class="col-ideal">${fmtNum(m3RdcAgro)}</td>
     </tr>`;
 
    exportDataMensual.push({
@@ -2498,11 +2500,10 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   "P (mm)": fmtNum(m.pMm, 1),
   "Pe (mm)": fmtNum(m.peMm, 1),
   "NHn (m3/ha)": Math.round(m.nhn_m3),
-  ...(m.nhnCosecha_m3 != null ? { "Aplicado (%)": Math.round(m.fraccionCosecha * 100), "NHn reducida tras la cosecha (m3/ha)": Math.round(m.nhnCosecha_m3) } : {}),
+  "Ajuste RDC (m3/ha)": Math.round(necesidadDe(m)),
   "Asignado (m3/ha)": Math.round(m3Asignado),
-  "Ajuste RDC (m3/ha)": Math.round(m3RdcAgro),
   ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {}),
-  ...(sumaReducida != null ? { "Cosecha": window._cosecha.fecha } : {})
+  ...(window._cosecha?.fecha ? { "Cosecha": window._cosecha.fecha } : {})
 });
   });
 
@@ -2511,10 +2512,9 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   document.getElementById('totalP').innerText = fmtNum(sumaP, 1);
   document.getElementById('totalPe').innerText = fmtNum(sumaPe, 1);
   document.getElementById('totalIdeal').innerText = fmtNum(sumaNHn);
-  document.getElementById('totalReducida').innerText = sumaReducida != null ? fmtNum(sumaReducida) : '';
   document.getElementById('totalAjustado').innerText = fmtNum(sumaAsignada);
   const elTotalRDC = document.getElementById('totalRDC');
-  if (elTotalRDC) elTotalRDC.innerText = fmtNum(sumaRDC);
+  if (elTotalRDC) elTotalRDC.innerText = fmtNum(sumaNec);
 
   document.getElementById('panelResultados').style.display = "block";
 
@@ -2562,7 +2562,7 @@ function calcularSemanasCorrelativas(mesesCiclo, fIni, fFin, redistribucionTermi
       ? !!redistribucionTermicaParam
       : !!document.getElementById("chkRedistribTermica")?.checked;
     mesesCiclo.forEach(m => {
-        const m3MesBase = Number((m.m3RdcAgro != null ? m.m3RdcAgro : m.m3AsignadoFinal) || 0);
+        const m3MesBase = Number(m.m3AsignadoFinal || 0);
         const m3Diario = (m.diasActivos > 0) ? (m3MesBase / m.diasActivos) : 0;
         let dIter = new Date(m.anio, m.mesNum - 1, 1);
         let dFinMes = new Date(m.anio, m.mesNum, 0);
@@ -2760,65 +2760,67 @@ const yMaxSugerido = Math.ceil(maxConMargen / 50) * 50; // 200, 250, 300...
 function renderizarControlesRDC(mesesCiclo) {
   const cont = document.getElementById('rdcContainer');
   if (!cont) return;
-  cont.innerHTML = "";
+  const redondeado = pct => pct == null ? '' : String(Math.round(pct * 10) / 10);
 
   const wrap = document.createElement("div");
-  wrap.style.display = "grid";
-  wrap.style.gridTemplateColumns = "140px 160px 160px";
-  wrap.style.gap = "10px";
-  wrap.style.alignItems = "end";
-  wrap.style.marginBottom = "10px";
+  wrap.className = "controles-rdc";
+  wrap.innerHTML = '<strong>Mes</strong><strong>RDC (%)</strong><strong>RDC (m³/ha)</strong><span></span>';
 
-  wrap.innerHTML = `
-    <div style="font-weight:800; color:#334155;">Mes</div>
-    <div style="font-weight:800; color:#334155;">RDC (%)</div>
-    <div style="font-weight:800; color:#334155;">RDC (m³/ha)</div>
-  `;
+  const pintarEstado = () => {
+    const aMano = mesesCiclo.filter(m => m.monthKey in rdcManual.meses && pctRdc(m) !== (m.pctCosecha ?? 100));
+    const aviso = elPl('rdcAviso'), hayRegla = mesesCiclo.some(m => m.pctCosecha != null);
+    aviso.hidden = !hayRegla || !aMano.length;
+    aviso.textContent = `Has escrito a mano ${aMano.map(m => m.etiqueta).join(', ')}. Se mantiene aunque cambies la fecha de cosecha.`;
+    elPl('rdcPoscosecha').hidden = aviso.hidden;
+    elPl('rdcQuitar').hidden = !mesesCiclo.some(m => pctRdc(m) < 100);
+  };
 
-  mesesCiclo.forEach((m, idx) => {
-    const lab = document.createElement("div");
-    lab.textContent = m.etiqueta || m.monthKey || `Mes ${idx + 1}`;
-    lab.style.color = "#0f172a";
-    lab.style.fontWeight = "700";
+  mesesCiclo.forEach(m => {
+    const lab = document.createElement("strong");
+    lab.textContent = m.etiqueta;
 
     const inp = document.createElement("input");
-    inp.type = "number";
-    inp.step = "0.1";
-    inp.min = "0";
-    inp.max = "100";
+    inp.type = "number"; inp.step = "0.1"; inp.min = "0"; inp.max = "100";
     inp.className = "main-input";
-    inp.placeholder = "0";
-    inp.value = (m.rdc_pct ?? "");
-    inp.dataset.idx = String(idx);
+    inp.placeholder = "100";
+    inp.setAttribute('aria-label', `RDC de ${m.etiqueta}, en %`);
+    inp.value = redondeado(m.rdc_pct);
 
-    const out = document.createElement("input");
-    out.type = "number";
-    out.className = "main-input";
-    out.disabled = true;
-    out.value = (m.rdc_m3 ?? "");
-    out.dataset.idx = String(idx);
+    const out = document.createElement("span"), origen = document.createElement("small");
+    const pintar = () => {
+      out.textContent = fmtNum(necesidadDe(m));
+      origen.textContent = pctRdc(m) === (m.pctCosecha ?? 100) ? (m.pctCosecha != null ? 'poscosecha' : '') : 'escrito a mano';
+    };
 
     inp.addEventListener("input", () => {
-      const i = parseInt(inp.dataset.idx, 10);
-      let pct = parseFloat(inp.value);
-if (Number.isFinite(pct)) pct = Math.max(0, Math.min(100, pct));
-      const base = Number(mesesCiclo[i].nhn_m3 || 0);
-
-      mesesCiclo[i].rdc_pct = Number.isFinite(pct) ? pct : null;
-
-      const delta = Number.isFinite(pct) ? (base * (pct / 100)) : null;
-      mesesCiclo[i].rdc_m3 = (delta == null ? null : Math.round(delta));
-
-      out.value = (mesesCiclo[i].rdc_m3 ?? "");
+      const pct = parseFloat(inp.value);
+      m.rdc_pct = Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : null;
+      // Volver a escribir el % de la poscosecha no cuenta como cambio
+      if (inp.value === redondeado(m.pctCosecha)) { m.rdc_pct = m.pctCosecha; delete rdcManual.meses[m.monthKey]; }
+      else rdcManual.meses[m.monthKey] = m.rdc_pct;
+      pintar();
+      pintarEstado();
     });
+    inp.addEventListener("change", () => { inp.value = redondeado(m.rdc_pct); });
 
-    wrap.appendChild(lab);
-    wrap.appendChild(inp);
-    wrap.appendChild(out);
+    pintar();
+    wrap.append(lab, inp, out, origen);
   });
 
-  cont.appendChild(wrap);
+  cont.replaceChildren(wrap);
+  pintarEstado();
 }
+
+// Cambia todos los meses a la vez y vuelve a repartir.
+function ponerRdc(manual) {
+  const mesesCiclo = window._mesesCiclo;
+  rdcManual.meses = manual ? Object.fromEntries(mesesCiclo.map(m => [m.monthKey, null])) : {};
+  rellenarRdc(mesesCiclo);
+  renderizarControlesRDC(mesesCiclo);
+  aplicarRDCMensual();
+}
+elPl('rdcPoscosecha').addEventListener('click', () => ponerRdc(false));
+elPl('rdcQuitar').addEventListener('click', () => ponerRdc(true));
 
 function aplicarRDCMensual() {
   const mesesCiclo = window._mesesCiclo;
