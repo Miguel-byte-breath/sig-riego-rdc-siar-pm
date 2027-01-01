@@ -40,6 +40,14 @@
         .main-input { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: #fff; width: 100%; box-sizing: border-box; transition: all 0.2s; }
         .main-input:focus { border-color: #ca8a04; outline: none; box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.1); }
         
+        .input-group [hidden], .nota-fechas[hidden], .resumen-cosecha[hidden] { display: none; }
+        /* FECHA DE COSECHA Y RIEGO TRAS LA COSECHA */
+        .nota-fechas, .resumen-cosecha { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 16px; margin-bottom: 25px; line-height: 1.5; color: #334155; }
+        .resumen-cosecha { margin: 20px 0 0; }
+        .resumen-cosecha p { margin: 8px 0 0; font-size: 0.9rem; }
+        .cifras-cosecha { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 8px; }
+        .cifras-cosecha strong { display: block; font-size: 1.3rem; color: #1e3a8a; }
+        .tabla-sin-cosecha .col-cosecha { display: none; }
         /* TIPO DE PLANTACIÓN (categorías FAO-56 revisada) */
         .plantacion { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-bottom: 25px; }
         .plantacion[hidden], .plantacion [hidden] { display: none; }
@@ -162,8 +170,13 @@
         <div class="input-group">
             <div><label class="input-label">Cultivo</label><select id="selectCultivo" class="main-input"><option value="">Cargando...</option></select></div>
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
+            <div id="campoCosecha" hidden><label class="input-label" for="cosecha">Cosecha</label><input type="date" id="cosecha" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
             <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
+        </div>
+        <div id="notaFechas" class="nota-fechas" aria-live="polite" hidden>
+            <span id="notaFechasTexto"></span>
+            <button type="button" id="usarFechasZona" class="btn-suave" hidden></button>
         </div>
         <div id="plantacion" class="plantacion" hidden>
             <fieldset>
@@ -215,7 +228,15 @@
                 <strong id="nombreCultivoTabla" style="display:block; color:#1e3a8a; font-size:1.15rem;"></strong>
                 <span id="notaPlantacion"></span>
              </div>
-             <table>
+             <div id="resumenCosecha" class="resumen-cosecha" hidden>
+                <div class="cifras-cosecha">
+                    <div>Necesidad plena<strong id="cosPlena"></strong></div>
+                    <div>Con menos riego tras la cosecha<strong id="cosReducida"></strong></div>
+                </div>
+                <label><input type="checkbox" id="chkCosecha" checked> Repartir el riego con la reducción tras la cosecha</label>
+                <p id="cosTexto"></p>
+             </div>
+             <table id="tablaBalance" class="tabla-sin-cosecha">
                 <thead>
                     <tr>
                         <th>Mes</th>
@@ -226,6 +247,7 @@
                         <th class="col-rain">P<br><small>(mm)</small></th>
                         <th class="col-rain">P<sub>e</sub><br><small>(mm)</small></th>
                         <th class="col-ideal">NH<sub>n</sub><br><small>(m³/ha)</small></th>
+                        <th class="col-ideal col-cosecha">NH<sub>n</sub> reducida<br><small>(m³/ha)</small></th>
                         <th class="col-ajustada">Asignado<br><small>(m³/ha)</small></th>
                         <th class="col-ideal">Ajuste RDC<br><small>(m³/ha)</small></th>
                     </tr>
@@ -240,6 +262,7 @@
                         <td id="totalP" class="col-rain"></td>
                         <td id="totalPe" class="col-rain"></td>
                         <td id="totalIdeal" class="col-ideal"></td>
+                        <td id="totalReducida" class="col-ideal col-cosecha"></td>
                         <td id="totalAjustado" class="col-ajustada"></td>
                         <td id="totalRDC" class="col-ideal"></td>
                     </tr>
@@ -804,8 +827,10 @@ Promise.all([
     fetch('cultivos_horticolas.json').then(r => r.json()),
     fetch('cultivos_leguminosas.json').then(r => r.json()).catch(() => []),
     fetch('cultivos_extensivos.json').then(r => r.json()).catch(() => []),
-    fetch('cultivos_sativum.json').then(r => r.json())
-]).then(([frutales, horticolas, leguminosas, extensivos, sativum]) => {
+    fetch('cultivos_sativum.json').then(r => r.json()),
+    fetch('fechas_cosecha.json').then(r => r.json()).catch(() => null)
+]).then(([frutales, horticolas, leguminosas, extensivos, sativum, fechasMapa]) => {
+fechasCosecha = fechasMapa;
 
     // Frutales (leñosos): mensual_fijo por defecto, sin pisar el tipo de
     // entradas que ya lo traen propio (ej. Viña vinificación, fenológico)
@@ -838,8 +863,9 @@ if (ultimoCalculo && typeof ultimoCalculo.cultivo === 'string') {
     if (idx >= 0) document.getElementById('selectCultivo').value = String(idx);
 }
 
-document.getElementById('selectCultivo').addEventListener('change', () => mostrarPlantacion());
+document.getElementById('selectCultivo').addEventListener('change', () => { mostrarPlantacion(); cambiarFechasCultivo(); });
 mostrarPlantacion(ultimoCalculo && cultivoDelFormulario()?.nombre === ultimoCalculo.cultivo ? ultimoCalculo.plantacion : null);
+cambiarFechasCultivo(ultimoCalculo);
 });
 
 // =======================
@@ -1091,6 +1117,101 @@ elPl('plDens').addEventListener('input', () => {
     actualizarAyudaPlantacion();
 });
 ['plForma', 'plCopa'].forEach(id => elPl(id).addEventListener('input', actualizarAyudaPlantacion));
+
+// =======================
+// FECHA DE COSECHA (cultivos con campo `cosecha`)
+// Inicio de ciclo, cosecha y fin se rellenan según la provincia de la estación
+// (fechas_cosecha.json) y el usuario los puede cambiar: lo que escribe no se pisa.
+// =======================
+let fechasCosecha = null;
+const CAMPOS_FECHA = ['cicloIni', 'cosecha', 'cicloFin'];
+let fechasEditadas = new Set();  // campos que ha escrito el usuario
+let cicloPrevio = null;          // ciclo que había antes de rellenarlo, para los demás cultivos
+
+const diaYMes = iso => `${Number(iso.slice(8, 10))} ${nombresMesesCortos[Number(iso.slice(5, 7)) - 1]}`;
+
+// { provincia, fechas } de la estación elegida; null si aún no hay estación.
+function zonaDeCosecha(cultivo) {
+    if (!estacionSeleccionadaId) return null;
+    const zona = fechasCosecha?.provincias[String(estacionSeleccionadaMeta?.Codigo ?? '').match(/^[A-Z]+/)?.[0]];
+    const mapa = zona?.cultivos[cultivo.nombre] || {};
+    const hoy = toISODate(new Date()), anio = Number(hoy.slice(0, 4)) + (hoy.slice(5) > cultivo.cosecha.caida_hoja ? 1 : 0);
+    const fecha = md => md ? `${anio}-${md}` : null;
+    return {
+        provincia: zona?.provincia || null,
+        fechas: { cicloIni: fecha(mapa.floracion), cosecha: fecha(mapa.cosecha), cicloFin: fecha(cultivo.cosecha.caida_hoja) }
+    };
+}
+
+function rellenarFechasZona() {
+    const cultivo = cultivoDelFormulario();
+    if (!cultivo?.cosecha) return;
+    const zona = zonaDeCosecha(cultivo);
+    if (zona) CAMPOS_FECHA.filter(id => !fechasEditadas.has(id)).forEach(id => {
+        if (zona.fechas[id]) elPl(id).value = zona.fechas[id];
+        else if (id === 'cosecha') elPl(id).value = '';
+    });
+    mostrarNotaFechas();
+}
+
+function mostrarNotaFechas() {
+    const cultivo = cultivoDelFormulario(), c = cultivo?.cosecha;
+    elPl('campoCosecha').hidden = elPl('notaFechas').hidden = !c;
+    if (!c) return;
+    const zona = zonaDeCosecha(cultivo), f = zona?.fechas, prov = zona?.provincia;
+    let texto = 'Busca la estación en el paso 1 y rellenaremos fechas orientativas de tu provincia. También puedes escribir las tuyas.';
+    if (f?.cicloIni && f.cosecha) texto = `Fechas orientativas de ${prov}: floración ${diaYMes(f.cicloIni)} y cosecha ${diaYMes(f.cosecha)} (MAPA, 2014-2016). El fin de ciclo es una estimación nuestra.`;
+    else if (f?.cosecha) texto = `Cosecha orientativa de ${prov}: ${diaYMes(f.cosecha)} (MAPA, 2014-2016). No tenemos una floración fiable: escribe tú el inicio de ciclo.`;
+    else if (f?.cicloIni) texto = `Floración orientativa de ${prov}: ${diaYMes(f.cicloIni)} (MAPA, 2014-2016). No hay fecha de cosecha: escribe la tuya.`;
+    else if (f) texto = `El calendario del MAPA no da fechas de este cultivo en ${prov || 'tu provincia'}. Escribe el inicio de ciclo y la cosecha.`;
+    if (f) texto += ' Pon las reales de tu parcela y variedad: el Kc y el riego se ajustan a ellas.';
+    elPl('notaFechasTexto').textContent = texto;
+    const boton = elPl('usarFechasZona');
+    boton.hidden = !f?.cosecha || CAMPOS_FECHA.every(id => !f[id] || f[id] === elPl(id).value);
+    boton.textContent = `Usar las fechas de ${prov}`;
+}
+
+// Al cambiar de cultivo. `guardado` recupera las fechas del último cálculo.
+function cambiarFechasCultivo(guardado) {
+    const cultivo = cultivoDelFormulario();
+    const mismo = guardado && cultivo && guardado.cultivo === cultivo.nombre;
+    if (cultivo?.cosecha) {
+        if (mismo) {
+            // Cálculos anteriores a este cambio: el ciclo guardado era del usuario
+            fechasEditadas = new Set(Array.isArray(guardado.fechasEditadas) ? guardado.fechasEditadas.filter(id => CAMPOS_FECHA.includes(id)) : ['cicloIni', 'cicloFin']);
+            elPl('cosecha').value = /^\d{4}-\d{2}-\d{2}$/.test(guardado.cosecha || '') ? guardado.cosecha : '';
+        } else {
+            cicloPrevio ??= { cicloIni: elPl('cicloIni').value, cicloFin: elPl('cicloFin').value };
+            fechasEditadas = new Set();
+            elPl('cosecha').value = '';
+        }
+    } else if (cicloPrevio) {
+        elPl('cicloIni').value = cicloPrevio.cicloIni;
+        elPl('cicloFin').value = cicloPrevio.cicloFin;
+        cicloPrevio = null;
+    }
+    if (cultivo?.cosecha) rellenarFechasZona(); else mostrarNotaFechas();
+}
+
+// Parte de la necesidad que se riega cada mes (1 = toda), contando por días
+// del ciclo. `tramos`: [días desde la cosecha, % de la necesidad].
+function fraccionTrasCosecha(tramos, cosecha, ini, fin) {
+    const dia = iso => Date.parse(`${iso}T00:00:00Z`) / 86400000, meses = {};
+    for (let d = dia(ini); d <= dia(fin); d++) {
+        const m = meses[new Date(d * 86400000).toISOString().slice(0, 7)] ??= { suma: 0, dias: 0 };
+        const tramo = tramos.filter(([desde]) => d - dia(cosecha) > desde).pop();
+        m.suma += tramo ? tramo[1] / 100 : 1;
+        m.dias++;
+    }
+    return Object.fromEntries(Object.entries(meses).map(([k, m]) => [k, m.suma / m.dias]));
+}
+
+// Necesidad con la que se reparte el riego: la reducida si el usuario la aplica.
+const necesidadDe = m => m.nhnCosecha_m3 != null && elPl('chkCosecha').checked ? m.nhnCosecha_m3 : m.nhn_m3;
+
+CAMPOS_FECHA.forEach(id => elPl(id).addEventListener('change', () => { fechasEditadas.add(id); mostrarNotaFechas(); }));
+elPl('usarFechasZona').addEventListener('click', () => { fechasEditadas = new Set(); rellenarFechasZona(); });
+elPl('chkCosecha').addEventListener('change', () => { if (window._mesesCiclo) aplicarRDCMensual(); });
 
 // Funciones Auxiliares
 function daysBetweenInclusive(dateA, dateB) {
@@ -1669,6 +1790,8 @@ renderDiagnosticoSeccion1_SIAR({
   siar
 });
 
+rellenarFechasZona();
+
 return principal;
 } catch (e) {
     res.innerHTML = `❌ Error al conectar con el servicio de estaciones: ${e.message}`;
@@ -1700,6 +1823,12 @@ async function calcularPlanRiego(opts = {}) {
     return alert("⚠️ Revisa los recursos: escribe los m³/ha como 4000, 4.000 o 3500,5.");
   }
 
+  const posCosecha = isApiMode ? null : cultivoDelFormulario().cosecha;
+  const fechaCosecha = posCosecha ? document.getElementById('cosecha').value : '';
+  if (fechaCosecha && (fechaCosecha < document.getElementById('cicloIni').value || fechaCosecha > document.getElementById('cicloFin').value)) {
+    return alert("⚠️ Revisa las fechas: la cosecha debe quedar entre el inicio y el fin del ciclo.");
+  }
+
   // Recordar cultivo, fechas y recursos del último cálculo (solo en este navegador)
   if (!isApiMode) {
     try {
@@ -1709,6 +1838,7 @@ async function calcularPlanRiego(opts = {}) {
         plantacion: plantacionParaGuardar(c),
         cicloIni: document.getElementById('cicloIni').value,
         cicloFin: document.getElementById('cicloFin').value,
+        ...(posCosecha ? { cosecha: fechaCosecha, fechasEditadas: [...fechasEditadas] } : {}),
         vol:      volV
       }));
     } catch (e) {}
@@ -2250,6 +2380,11 @@ if (isApiMode) {
 }
 
 window._plantacionTexto = cultivo.plantacionTexto || '';
+window._cosecha = posCosecha ? { ...posCosecha, fecha: fechaCosecha } : null;
+if (fechaCosecha) {
+  const fraccion = fraccionTrasCosecha(posCosecha.tramos, fechaCosecha, payload.cicloIni, payload.cicloFin);
+  mesesCiclo.forEach(m => { m.nhnCosecha_m3 = m.nhn_m3 * (fraccion[m.monthKey] ?? 1); });
+}
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : '';
 document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
@@ -2271,6 +2406,22 @@ guardarUltimaParcela(ubicacion);
         if (btn) { btn.innerText = "✨ Calcular Balance Completo (Vía SIAR)"; btn.disabled = false; }
     }
 }
+// Las dos cifras (necesidad plena y reducida tras la cosecha) y de dónde sale la
+// reducción. Devuelve la suma reducida, o null si no hay fecha de cosecha.
+function mostrarResumenCosecha(mesesCiclo, sumaNHn) {
+  const c = window._cosecha, hay = mesesCiclo.some(m => m.nhnCosecha_m3 != null);
+  elPl('resumenCosecha').hidden = !c;
+  elPl('tablaBalance').classList.toggle('tabla-sin-cosecha', !hay);
+  if (!c) return null;
+  const suma = hay ? mesesCiclo.reduce((a, m) => a + m.nhnCosecha_m3, 0) : null;
+  elPl('cosPlena').textContent = `${fmtNum(sumaNHn)} m³/ha`;
+  elPl('cosReducida').textContent = hay ? `${fmtNum(suma)} m³/ha` : 'Falta la fecha de cosecha';
+  elPl('chkCosecha').disabled = !hay;
+  elPl('cosTexto').textContent = hay
+    ? `Cosecha el ${diaYMes(c.fecha)}. Reducción orientativa: ${c.regla} (${c.fuente}).${c.aviso ? ` ${c.aviso}` : ''}`
+    : 'Escribe la fecha de cosecha y vuelve a calcular para ver también la necesidad reducida.';
+  return suma;
+}
 function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
   // --- RENDERIZADO DE TABLA Y GRÁFICO ---
   const cuerpo = document.getElementById('cuerpoTabla');
@@ -2282,18 +2433,21 @@ function renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin) {
 
   // Tope: si los recursos superan la necesidad del ciclo, se asigna la necesidad
   // (Asignado sigue mandando cuando los recursos son escasos)
-  const volEfectivo = Math.min(volV, sumaNHn);
+  const sumaNec = mesesCiclo.reduce((a, m) => a + necesidadDe(m), 0);
+  const volEfectivo = Math.min(volV, sumaNec);
   const elNotaTope = document.getElementById('notaTopeRecursos');
   if (elNotaTope) {
-    const hayTope = volV > sumaNHn && sumaNHn > 0;
+    const hayTope = volV > sumaNec && sumaNec > 0;
     elNotaTope.style.display = hayTope ? "block" : "none";
     elNotaTope.innerText = hayTope
-      ? `Recursos (${fmtNum(volV)} m³/ha) superiores a la necesidad del ciclo (${fmtNum(sumaNHn)} m³/ha): se asigna la necesidad.`
+      ? `Recursos (${fmtNum(volV)} m³/ha) superiores a la necesidad ${sumaNec < sumaNHn ? 'reducida ' : ''}del ciclo (${fmtNum(sumaNec)} m³/ha): se asigna la necesidad.`
       : "";
   }
 
+  const sumaReducida = mostrarResumenCosecha(mesesCiclo, sumaNHn);
+
   mesesCiclo.forEach(m => {
-    const m3Base = sumaNHn > 0 ? (m.nhn_m3 / sumaNHn) * volEfectivo : 0;
+    const m3Base = sumaNec > 0 ? (necesidadDe(m) / sumaNec) * volEfectivo : 0;
 
 const m3RDC = m.rdc_m3 || 0;
 const m3Asignado = m3Base + m3RDC;
@@ -2327,6 +2481,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
       <td class="col-rain">${fmtNum(m.pMm, 1)}</td>
       <td class="col-rain" style="font-weight:bold">${fmtNum(m.peMm, 1)}</td>
       <td class="col-ideal">${fmtNum(m.nhn_m3)}</td>
+      <td class="col-ideal col-cosecha">${m.nhnCosecha_m3 != null ? fmtNum(m.nhnCosecha_m3) : ''}</td>
       <td class="col-ajustada">${fmtNum(m3Asignado)}</td>
       <td class="col-ideal">${fmtNum(m3RdcAgro)}</td>
     </tr>`;
@@ -2340,9 +2495,11 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   "P (mm)": fmtNum(m.pMm, 1),
   "Pe (mm)": fmtNum(m.peMm, 1),
   "NHn (m3/ha)": Math.round(m.nhn_m3),
+  ...(m.nhnCosecha_m3 != null ? { "NHn reducida tras la cosecha (m3/ha)": Math.round(m.nhnCosecha_m3) } : {}),
   "Asignado (m3/ha)": Math.round(m3Asignado),
   "Ajuste RDC (m3/ha)": Math.round(m3RdcAgro),
-  ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {})
+  ...(window._plantacionTexto ? { "Plantación (Kc)": window._plantacionTexto } : {}),
+  ...(sumaReducida != null ? { "Cosecha": window._cosecha.fecha } : {})
 });
   });
 
@@ -2351,6 +2508,7 @@ m.m3RdcAgro = m3RdcAgro; // para Sección 3
   document.getElementById('totalP').innerText = fmtNum(sumaP, 1);
   document.getElementById('totalPe').innerText = fmtNum(sumaPe, 1);
   document.getElementById('totalIdeal').innerText = fmtNum(sumaNHn);
+  document.getElementById('totalReducida').innerText = sumaReducida != null ? fmtNum(sumaReducida) : '';
   document.getElementById('totalAjustado').innerText = fmtNum(sumaAsignada);
   const elTotalRDC = document.getElementById('totalRDC');
   if (elTotalRDC) elTotalRDC.innerText = fmtNum(sumaRDC);
