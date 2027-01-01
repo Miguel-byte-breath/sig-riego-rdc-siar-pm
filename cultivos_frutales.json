@@ -1,15 +1,70 @@
 [
   {
     "nombre": "Almendro",
-    "kc": { "1": 0.0, "2": 0.6, "3": 0.75, "4": 0.85, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.7, "10": 0.55, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "104, almendro",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "marcos": [{"nombre": "almendro", "filas": 7, "arboles": 6}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 18",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.3, "mid": 0.5, "fin": 0.45}, "suelo_cubierto": [null, 30], "joven": true},
+        {"id": "baja", "nombre": "Vaso, vigor alto, menos de 400 árb./ha", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45}, "suelo_cubierto": [20, 40], "arboles_ha": [null, 400]},
+        {"id": "media", "nombre": "Vaso, vigor medio, menos de 400 árb./ha", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [40, 55], "arboles_ha": [null, 400]},
+        {"id": "alta", "nombre": "Vaso, vigor bajo, más de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [55, 65], "arboles_ha": [200, null]},
+        {"id": "muy-alta", "nombre": "Vaso, vigor bajo, más de 200 árb./ha, cobertura muy alta", "kc": {"ini": 0.55, "mid": 1.1, "fin": 0.85}, "suelo_cubierto": [65, null], "arboles_ha": [200, null]},
+        {"id": "seto", "nombre": "Seto superintensivo, más de 2.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [30, 45], "arboles_ha": [2500, null], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.1 'Almond', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Almendro (sin tocar)."
   },
   {
     "nombre": "Manzano",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "109, manzano",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [],
+      "marcos_nota": "Densidad más habitual en España: de 1.600 a 3.199 árb./ha, el 52 % de la superficie (MAPA, encuesta de frutales de 2017).",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 4 años, en eje", "kc": {"ini": 0.3, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [null, 25], "joven": true},
+        {"id": "baja", "nombre": "Eje, menos de 1.500 árb./ha", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.4}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 1500]},
+        {"id": "media", "nombre": "Eje, 1.500-3.000 árb./ha, cobertura media", "kc": {"ini": 0.45, "mid": 0.85, "fin": 0.45}, "suelo_cubierto": [40, 50], "arboles_ha": [1500, 3000]},
+        {"id": "alta", "nombre": "Eje, 1.500-3.000 árb./ha, cobertura alta", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 70], "arboles_ha": [1500, 3000]},
+        {"id": "muy-alta", "nombre": "Eje, más de 3.000 árb./ha", "kc": {"ini": 0.55, "mid": 1.0, "fin": 0.75}, "suelo_cubierto": [70, null], "arboles_ha": [3000, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.1.1 'Apple', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Manzano (sin tocar)."
   },
   {
     "nombre": "Albaricoque",
-    "kc": { "1": 0.0, "2": 0.6, "3": 0.75, "4": 0.85, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "107, albaricoquero",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [{"nombre": "albaricoquero", "filas": 6, "arboles": 4}],
+      "marcos_fuente": "García García, IMIDA, 2018, tabla 4, pág. 46",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
+        {"id": "media", "nombre": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
+        {"id": "alta", "nombre": "Vaso, más de 400 árb./ha, cobertura alta", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
+        {"id": "muy-alta", "nombre": "Vaso, más de 400 árb./ha, cobertura muy alta", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.1 'Apricot, plums', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Albaricoquero (sin tocar)."
   },
   {
     "nombre": "Aguacate",
@@ -25,7 +80,26 @@
   },
   {
     "nombre": "Cerezo",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.7},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "110, cerezo",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "vaso-alta",
+      "marcos": [{"nombre": "cerezo", "filas": 5, "arboles": 3}],
+      "marcos_fuente": "García García, IMIDA, 2018, pág. 21",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.4, "mid": 0.6, "fin": 0.5}, "suelo_cubierto": [null, 30], "joven": true},
+        {"id": "vaso-baja", "nombre": "Vaso, menos de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.65, "fin": 0.5}, "suelo_cubierto": [25, 40], "arboles_ha": [null, 800]},
+        {"id": "vaso-alta", "nombre": "Vaso, patrón vigoroso, menos de 800 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [null, 800]},
+        {"id": "eje-semi", "nombre": "Eje, patrón semivigoroso, 800-1.250 árb./ha", "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.6}, "suelo_cubierto": [40, 50], "arboles_ha": [800, 1250]},
+        {"id": "eje-semienano", "nombre": "Eje, patrón semienanizante, más de 1.200 árb./ha", "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.65}, "suelo_cubierto": [40, 70], "arboles_ha": [1200, null]},
+        {"id": "eje-enano", "nombre": "Eje, patrón enanizante, más de 1.200 árb./ha", "kc": {"ini": 0.6, "mid": 1.0, "fin": 0.85}, "suelo_cubierto": [70, 90], "arboles_ha": [1200, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.2 'Cherry', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Cerezo (sin tocar)."
   },
   {
     "nombre": "Palmera datilera",
@@ -62,7 +136,25 @@
   },
   {
     "nombre": "Avellano",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.5},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "123, avellano",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "baja",
+      "marcos": [{"nombre": "amplio", "filas": 7, "arboles": 4}, {"nombre": "estrecho", "filas": 6, "arboles": 3}],
+      "marcos_fuente": "Tous y Rovira, IRTA, Vida Rural, 2004, pág. 43",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 6 años", "kc": {"ini": 0.35, "mid": 0.65, "fin": 0.45}, "suelo_cubierto": [null, 35], "joven": true},
+        {"id": "baja", "nombre": "Varios pies, menos de 500 árb./ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [35, 55], "arboles_ha": [null, 500]},
+        {"id": "media", "nombre": "Varios pies, 500-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [55, 70], "arboles_ha": [500, 700]},
+        {"id": "alta", "nombre": "Varios pies, más de 700 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.6}, "suelo_cubierto": [70, null], "arboles_ha": [700, null]},
+        {"id": "seto", "nombre": "Seto superintensivo, más de 1.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.05, "fin": 0.55}, "suelo_cubierto": [55, null], "arboles_ha": [1000, null], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.2 'Hazelnut', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Avellano (sin tocar)."
   },
   {
     "nombre": "Kiwi",
@@ -144,23 +236,112 @@
   },
   {
     "nombre": "Melocotonero",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.45, "mid": 0.95, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "105, melocotonero",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "marcos": [{"nombre": "melocotonero", "filas": 5, "arboles": 3.5}],
+      "marcos_fuente": "García García, IMIDA, 2018, pág. 25",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 4 años", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 30], "joven": true},
+        {"id": "baja", "nombre": "Vaso, vigor alto, 400-600 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.5}, "suelo_cubierto": [30, 50], "arboles_ha": [400, 600]},
+        {"id": "media", "nombre": "Vaso, vigor medio, 400-700 árb./ha", "kc": {"ini": 0.45, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [50, 65], "arboles_ha": [400, 700]},
+        {"id": "alta", "nombre": "Vaso, vigor bajo, más de 700 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [65, null], "arboles_ha": [700, null]},
+        {"id": "esp-media", "nombre": "Espaldera, vigor medio, más de 1.100 árb./ha", "kc": {"ini": 0.4, "mid": 0.85, "fin": 0.55}, "suelo_cubierto": [30, 60], "arboles_ha": [1100, null], "seto": true},
+        {"id": "esp-alta", "nombre": "Espaldera, vigor bajo, más de 1.500 árb./ha", "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.65}, "suelo_cubierto": [60, 75], "arboles_ha": [1500, null], "seto": true},
+        {"id": "esp-muy-alta", "nombre": "Espaldera, vigor bajo, más de 2.000 árb./ha", "kc": {"ini": 0.5, "mid": 1.15, "fin": 0.75}, "suelo_cubierto": [75, null], "arboles_ha": [2000, null], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.2.3 'Peach', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Melocotón (sin tocar)."
   },
   {
     "nombre": "Peral",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "108, peral",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "marcos": [{"nombre": "peral", "filas": 4, "arboles": 2}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 28",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.45}, "suelo_cubierto": [null, 35], "joven": true},
+        {"id": "baja", "nombre": "Vaso, menos de 1.000 árb./ha", "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5}, "suelo_cubierto": [35, 40], "arboles_ha": [null, 1000]},
+        {"id": "media", "nombre": "Eje, 1.000-1.600 árb./ha", "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6}, "suelo_cubierto": [35, 60], "arboles_ha": [1000, 1600]},
+        {"id": "alta", "nombre": "Eje o espaldera, más de 1.500 árb./ha", "kc": {"ini": 0.65, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [1500, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.1.2 'Pear', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
   },
   {
     "nombre": "Caqui",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": { "ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174 },
+    "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "213, caqui",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [{"nombre": "caqui", "filas": 5, "arboles": 3}],
+      "marcos_fuente": "Malagón, 2015, pág. 84",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.35, "mid": 0.4, "fin": 0.25}, "suelo_cubierto": [null, 15], "joven": true},
+        {"id": "media", "nombre": "300-500 árb./ha", "kc": {"ini": 0.3, "mid": 0.65, "fin": 0.35}, "suelo_cubierto": [15, 40], "arboles_ha": [300, 500]},
+        {"id": "alta", "nombre": "500-800 árb./ha", "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.8 'Persimmon', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, la que corresponde al marco típico. fases_pct: supuesto propio, el mismo reparto que usa cultivos_sativum.json para el caqui; la tabla 6.3 no da duración de fases."
   },
   {
     "nombre": "Ciruelo",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "111, ciruelo",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [{"nombre": "ciruelo", "filas": 5, "arboles": 4}],
+      "marcos_fuente": "García García, IMIDA, 2018, tabla 4, pág. 46",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años, en vaso", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45}, "suelo_cubierto": [40, 65], "arboles_ha": [null, 200]},
+        {"id": "media", "nombre": "Vaso, 200-400 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.55}, "suelo_cubierto": [65, 70], "arboles_ha": [200, 400]},
+        {"id": "alta", "nombre": "Vaso, más de 400 árb./ha, cobertura alta", "kc": {"ini": 0.55, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [70, 80], "arboles_ha": [400, null]},
+        {"id": "muy-alta", "nombre": "Vaso, más de 400 árb./ha, cobertura muy alta", "kc": {"ini": 0.6, "mid": 1.05, "fin": 0.65}, "suelo_cubierto": [80, null], "arboles_ha": [400, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, b.2.1 'Apricot, plums', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Ciruelo (sin tocar)."
   },
   {
     "nombre": "Granado",
-    "kc": { "1": 0.0, "2": 0.5, "3": 0.65, "4": 0.75, "5": 0.85, "6": 0.85, "7": 0.8, "8": 0.75, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.45, "mid": 0.7, "fin": 0.45},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "siex": "217, granado",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "marcos": [{"nombre": "granado", "filas": 5, "arboles": 4}],
+      "marcos_tipo": "Marco de una parcela de ensayo",
+      "marcos_fuente": "Bonet, Bartual e Intrigliolo, IVIA, Interempresas",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.4, "fin": 0.3}, "suelo_cubierto": [null, 25], "joven": true},
+        {"id": "baja", "nombre": "Vaso, 500-800 árb./ha, cobertura baja", "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.35}, "suelo_cubierto": [25, 40], "arboles_ha": [500, 800]},
+        {"id": "media", "nombre": "Vaso, 500-800 árb./ha, cobertura media", "kc": {"ini": 0.45, "mid": 0.7, "fin": 0.45}, "suelo_cubierto": [40, 60], "arboles_ha": [500, 800]},
+        {"id": "alta", "nombre": "Vaso, más de 800 árb./ha", "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.6}, "suelo_cubierto": [60, null], "arboles_ha": [800, null]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.9 'Pomegranate', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Granado (sin tocar)."
   },
   {
     "nombre": "Membrillero",
@@ -168,29 +349,94 @@
   },
   {
     "nombre": "Nogal",
-    "kc": { "1": 0.0, "2": 0.55, "3": 0.7, "4": 0.8, "5": 0.9, "6": 0.9, "7": 0.85, "8": 0.8, "9": 0.65, "10": 0.5, "11": 0.0, "12": 0.0 }
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.5, "mid": 1.1, "fin": 0.7},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "112, nogal",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "alta",
+      "marcos": [{"nombre": "nogal", "filas": 7, "arboles": 6}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 24",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 7 años, en vaso", "kc": {"ini": 0.45, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [null, 55], "joven": true},
+        {"id": "baja", "nombre": "Vaso, menos de 200 árb./ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.6}, "suelo_cubierto": [55, 75], "arboles_ha": [null, 200]},
+        {"id": "alta", "nombre": "Vaso, 200-550 árb./ha", "kc": {"ini": 0.5, "mid": 1.1, "fin": 0.7}, "suelo_cubierto": [75, 95], "arboles_ha": [200, 550]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.5 'Walnut', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Nogal (sin tocar)."
   },
   {
     "nombre": "Viña vinificación Rto. igual o superior a 8.000 kg/ha",
     "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818 },
-    "kc": { "ini": 0.3, "mid": 0.85, "fin": 0.45 },
-    "_nota": "Copiado de cultivos_sativum.json ('Viñedo (vino) - Rto. igual o superior a 8.000 kg/ha') — mismo Kc que la variante de rendimiento inferior, tal como confirmó Miguel (el Kc no depende del objetivo de rendimiento)."
+    "fases_pct": {"ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818},
+    "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "siex": "102, viña",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "unidad": "cepas/ha",
+      "forma": "fila",
+      "marcos": [{"nombre": "viña", "filas": 3, "arboles": 1.5, "de": "de la viña en espaldera con riego"}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 36",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.35, "fin": 0.3}, "suelo_cubierto": [null, 15], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja, 2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
+        {"id": "media", "nombre": "Cobertura media, 2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
+        {"id": "alta", "nombre": "Cobertura alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.3 'Wine grapes', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Viñedo (vino) - Rto. igual o superior a 8.000 kg/ha (sin tocar)."
   },
   {
     "nombre": "Viña vinificación Rto. inferior a 8.000 kg/ha",
     "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818 },
-    "kc": { "ini": 0.3, "mid": 0.85, "fin": 0.45 },
-    "_nota": "Copiado de cultivos_sativum.json ('Viñedo (vino) - Rto. inferior a 8.000 kg/ha')."
+    "fases_pct": {"ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818},
+    "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "siex": "102, viña",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "unidad": "cepas/ha",
+      "forma": "fila",
+      "marcos": [{"nombre": "viña", "filas": 3, "arboles": 1.5, "de": "de la viña en espaldera con riego"}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 36",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "kc": {"ini": 0.3, "mid": 0.35, "fin": 0.3}, "suelo_cubierto": [null, 15], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja, 2.000-3.300 cepas/ha", "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.4}, "suelo_cubierto": [15, 35], "arboles_ha": [2000, 3300]},
+        {"id": "media", "nombre": "Cobertura media, 2.000-3.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55}, "suelo_cubierto": [35, 50], "arboles_ha": [2000, 3300]},
+        {"id": "alta", "nombre": "Cobertura alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.65}, "suelo_cubierto": [50, 60], "arboles_ha": [2000, 4300]},
+        {"id": "muy-alta", "nombre": "Cobertura muy alta, 2.000-4.300 cepas/ha", "kc": {"ini": 0.45, "mid": 1.05, "fin": 0.7}, "suelo_cubierto": [60, null], "arboles_ha": [2000, 4300]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.3 'Wine grapes', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Viñedo (vino) - Rto. inferior a 8.000 kg/ha (sin tocar)."
   },
   {
     "nombre": "Pistacho (sin cáscara)",
     "etiqueta": "Pistacho",
     "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174 },
-    "kc": { "ini": 0.4, "mid": 1.0, "fin": 0.45 },
-    "_nota": "Copiado de cultivos_sativum.json ('Pistacho')."
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.4, "mid": 0.9, "fin": 0.55},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
+      "siex": "124, pistacho",
+      "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
+      "defecto": "media",
+      "marcos": [{"nombre": "pistacho", "filas": 7, "arboles": 6}],
+      "marcos_fuente": "García García, CARM-IMIDA, 2019, pág. 30",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 10 años", "kc": {"ini": 0.3, "mid": 0.5, "fin": 0.35}, "suelo_cubierto": [null, 35], "joven": true},
+        {"id": "baja", "nombre": "Vaso, más de 100 árb./ha", "kc": {"ini": 0.35, "mid": 0.8, "fin": 0.45}, "suelo_cubierto": [35, 50], "arboles_ha": [100, null]},
+        {"id": "media", "nombre": "Vaso, 150-350 árb./ha", "kc": {"ini": 0.4, "mid": 0.9, "fin": 0.55}, "suelo_cubierto": [50, 70], "arboles_ha": [150, 350]},
+        {"id": "alta", "nombre": "Vaso, más de 300 árb./ha", "kc": {"ini": 0.5, "mid": 1.0, "fin": 0.65}, "suelo_cubierto": [70, null], "arboles_ha": [300, null]},
+        {"id": "seto", "nombre": "Seto superintensivo, más de 1.000 árb./ha", "kc": {"ini": 0.35, "mid": 0.95, "fin": 0.5}, "suelo_cubierto": [30, null], "arboles_ha": [1000, null], "seto": true}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.3.4 'Pistachio', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Pistacho (sin tocar)."
   },
   {
     "nombre": "Arándano",
