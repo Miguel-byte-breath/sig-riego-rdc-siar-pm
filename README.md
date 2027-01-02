@@ -16,7 +16,7 @@ Para cada mes del ciclo calcula cuánta agua necesita el cultivo, descuenta la l
 ## Cómo se usa
 
 1. **Parcela.** Latitud y longitud. La app busca la estación SiAR más cercana.
-2. **Cultivo y ciclo.** Cultivo, fechas y recursos disponibles (m³/ha). En los 30 leñosos se elige además el tipo de plantación; en ciruelo, albaricoque, melocotonero y cerezo, la fecha de cosecha.
+2. **Cultivo y ciclo.** Cultivo, fechas y recursos disponibles (m³/ha). En los leñosos se elige además el tipo de plantación; en ciruelo, albaricoque, melocotonero y cerezo, la fecha de cosecha.
 3. **Balance mensual.** Tabla con ETo, Kc, ETc, lluvia, necesidad neta, ajuste RDC y riego asignado.
 4. **Ajuste por mes (opcional).** Porcentaje de la necesidad que se quiere regar cada mes.
 5. **Plan semanal.** Riego neto por semana natural. Las dos tablas se exportan a Excel.
@@ -41,8 +41,10 @@ El detalle está en [Metodología](docs/metodologia.md).
 
 Hay dos listas independientes:
 
-- **Catálogo de la app:** 152 cultivos, los del desplegable. Son 30 leñosos, 39 hortícolas, 9 leguminosas de grano y 74 extensivos y forrajeros. La nota `_nota` de cada cultivo dice de dónde sale su Kc.
+- **Catálogo de la app:** 120 cultivos en el desplegable, con el nombre del catálogo SIEX: 28 leñosos, 33 hortícolas, 8 leguminosas de grano y 51 extensivos y forrajeros. El nombre añade el uso cuando cambia el Kc, como en «Maíz (grano)» y «Maíz (ensilado)». La nota `_nota` de cada entrada dice de dónde sale su Kc.
 - **Nuestra lista con nombres de Sativum:** 207 cultivos, solo para la API. De [Sativum](https://portal.api.itacyl.es) (ITACyL, CC BY 4.0) son **los nombres**. Los Kc y las etapas son nuestros y todavía no se han actualizado: una parte no coincide con la FAO-56 revisada.
+
+Los archivos del catálogo de la app guardan 142 entradas. Las que comparten nombre SIEX y Kc se ven una sola vez, pero todas siguen disponibles en la API por su nombre interno (`nombre`). El nombre visible está en `etiqueta` y el cultivo oficial, en `siex`.
 
 Cuando existe un Kc local respaldado por un organismo oficial o un trabajo reconocido, prevalece sobre el de la FAO. Hoy se aplica a platanera, mango y chirimoya.
 
@@ -57,7 +59,7 @@ El RD 1051/2022 no exige un plan de riego como documento aparte. La app es un ap
 ## Límites principales
 
 - Es una previsión con clima medio, no un programa de riego en tiempo real. No predice el tiempo.
-- Trata los recursos como agua **neta**. La dotación suele ser bruta, a pie de finca: hay que descontar antes las pérdidas de la red de la finca y del sistema de riego.
+- Trata los recursos como agua **neta**, y así lo avisa junto al campo. La dotación suele ser bruta, a pie de finca: hay que descontar antes las pérdidas de la red de la finca y del sistema de riego.
 - No simula el agua almacenada en el suelo.
 - La metodología FAO-56 no se aplica a invernaderos (pág. 12).
 - Tres años son pocos para la lluvia: un mes extraordinario pesa mucho en la media. Hay una serie de 10 años en preparación.
@@ -71,10 +73,10 @@ index.html                    Interfaz y cálculo de la app
 api/siar_mensual.py           Consulta al SiAR y elección de estación
 api/calcular-riego.js         API de cálculo para otras aplicaciones
 api/ping.py                   Comprobación de servicio
-cultivos_frutales.json        30 leñosos, con tipos de plantación
-cultivos_horticolas.json      39 hortícolas
-cultivos_leguminosas.json     9 leguminosas de grano
-cultivos_extensivos.json      74 extensivos y forrajeros
+cultivos_frutales.json        29 entradas de leñosos, con tipos de plantación
+cultivos_horticolas.json      39 entradas de hortícolas
+cultivos_leguminosas.json     9 entradas de leguminosas de grano
+cultivos_extensivos.json      65 entradas de extensivos y forrajeros
 cultivos_sativum.json         207 nombres de Sativum, con Kc y etapas nuestros
 fechas_cosecha.json           Floración y cosecha por provincia, calculadas del MAPA
 estaciones_siar.json          Copia del catálogo de 633 estaciones SiAR

@@ -31,8 +31,12 @@ https://sig-riego-rdc-siar-pm.vercel.app/api/calcular-riego
 | `origen` | Lista |
 |---|---|
 | `"sativum"` | Nuestra lista con nombres de Sativum, 207 cultivos |
-| `"fertipro"` | Catálogo de la app, 152 cultivos. El valor conserva el nombre antiguo del proyecto |
+| `"fertipro"` | Catálogo de la app, 142 entradas. El valor conserva el nombre antiguo del proyecto |
 | Sin indicar | Las dos, con prioridad para el catálogo de la app |
+
+En el catálogo de la app, `cultivo` es el nombre interno (`nombre` en los JSON), no el nombre SIEX que muestra el desplegable (`etiqueta`).
+
+Desde el 2 de enero de 2027 ya no existen diez entradas de este catálogo y devuelven 404: palma de aceite; mijo africano; mijo perla, en grano y ensilado; bromo, raigrás, meliloto y pasto de trigo para heno; y Poaceae genérica, para heno y ensilada.
 
 El mismo nombre puede dar cifras distintas en cada lista, porque los Kc no son los mismos. Conviene indicar siempre `origen`.
 

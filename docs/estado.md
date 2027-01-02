@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-A 1 de enero de 2027. Lo publicado coincide con la rama `main`.
+A 2 de enero de 2027. Lo publicado coincide con la rama `main`.
 
 ## Publicado
 
@@ -17,8 +17,10 @@ A 1 de enero de 2027. Lo publicado coincide con la rama `main`.
 | Un solo porcentaje de ajuste RDC por mes | [12](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/12) |
 | «Tu plantación» por suelo cubierto y cubiertas de la PAC | [13](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/13) |
 | Los 18 cultivos que faltaban y el almendro tradicional | [14](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/14) |
+| Retirada la consulta a AEMET, que ya no se usaba | [16](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/16) |
+| Nombres y códigos del catálogo SIEX, y nota de dotación neta | [18](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/18) |
 
-Con esto, los 152 cultivos del catálogo de la app llevan anotado el origen de su Kc. No todos tienen una fuente externa: ver [Fuentes](fuentes.md#kc-que-no-son-de-la-fao-56).
+El catálogo de la app muestra 120 cultivos con su nombre SIEX. Las 142 entradas de sus archivos llevan anotado el origen de su Kc. No todos tienen una fuente externa: ver [Fuentes](fuentes.md#kc-que-no-son-de-la-fao-56).
 
 ## Decisiones
 
@@ -29,7 +31,8 @@ Con esto, los 152 cultivos del catálogo de la app llevan anotado el origen de s
 | Cultivo sin fila | Se asimila a uno con parentesco cercano y se dice |
 | Valores por defecto | Siempre hay uno y el usuario puede cambiarlo |
 | Agua disponible | Se conserva como centro del cálculo, junto a la ETc. La dotación es agua bruta, a pie de finca |
-| Eficiencia del riego | La app no la aplica: el contador puede estar en cualquier punto de la red y el dato sería engañoso. Solo se avisará con una nota informativa |
+| Eficiencia del riego | La app no la aplica: el contador puede estar en cualquier punto de la red y el dato sería engañoso. Solo avisa, con una nota junto a los recursos |
+| Catálogo de la app | Cada entrada corresponde a un cultivo del SIEX. Se retiraron 10 sin equivalente claro |
 | Cubierta entre filas | Solo avisa; no cambia el Kc |
 | Alfalfa | Una sola curva para toda la campaña |
 | Lluvia de 10 años | Se usará la mediana, menos sensible a un mes extraordinario |
@@ -38,13 +41,11 @@ Con esto, los 152 cultivos del catálogo de la app llevan anotado el origen de s
 
 ## Siguiente
 
-**Nombres del catálogo SIEX.** El desplegable mostrará los nombres oficiales del SIEX. Los nombres internos y los de la API no cambian. Hay 12 de los 152 por decidir.
-
-**Nota junto a la dotación.** Avisará de que la app la cuenta como agua neta, sin descontar las pérdidas de la red de la finca ni del sistema de riego. Podrá orientar sobre la eficiencia media de cada sistema, solo como información; falta una fuente oficial para esos valores.
+**32 cultivos SIEX más.** Son cultivos de regadío que ya maneja plandeabonado.app y faltan en el catálogo de la app. En preparación: sus Kc están por aprobar.
 
 ## Pendiente
 
-- **Lluvia de 10 años.** Descargadas 43 de las 206 estaciones de Andalucía, Región de Murcia y Comunitat Valenciana. Están en la rama `datos-lluvia`. Falta terminar la descarga y llevar la mediana a la app.
+- **Lluvia de 10 años.** Descargadas 87 de las 206 estaciones de Andalucía, Región de Murcia y Comunitat Valenciana. Están en la rama `datos-lluvia`. Falta terminar la descarga y llevar la mediana a la app.
 - **Kc del SiAR.** Averiguar de dónde salen y para qué plantación valen, porque de ellos depende la temporada de los cítricos.
 - **Platanera.** Cotejar los Kc con el original del Cabildo de Tenerife.
 - **Uva de mesa.** Cotejar las densidades de ESYRCE 2019.

@@ -44,6 +44,8 @@ La tabla 6.3 de la FAO no da la duración de las etapas en leñosos. Usamos un r
 
 ### De dónde sale el Kc
 
+Entre paréntesis, las entradas de cada grupo en los archivos del catálogo de la app. Son más que los cultivos del desplegable, porque varias comparten nombre SIEX y Kc.
+
 | Grupo | Fuente |
 |---|---|
 | Hortícolas (39) | Tablas 6.1 y 6.2, págs. 165-169. La acelga no tiene fila y se asimila a la espinaca |
@@ -54,7 +56,7 @@ La tabla 6.3 de la FAO no da la duración de las etapas en leñosos. Usamos un r
 | Avena y centeno para heno | Tabla 6.2, pág. 169. El Kc final, 0,90 y 0,85, es nuestro; el ciclo debe acabar en la siega |
 | Veza (3), veza vellosa y trébol encarnado | Sin fila en la FAO y sin otra fuente: criterio nuestro |
 | Tabaco (2) y adormidera | Otras fuentes, con reservas. Ver [Fuentes](fuentes.md) |
-| Leñosos (30) | Tabla 6.3, págs. 170-174, salvo lo que sigue |
+| Leñosos (29) | Tabla 6.3, págs. 170-174, salvo lo que sigue |
 
 La regla de asimilación es usar un cultivo con parentesco botánico cercano y decirlo en la nota. El membrillero, por ejemplo, usa la fila del peral.
 
