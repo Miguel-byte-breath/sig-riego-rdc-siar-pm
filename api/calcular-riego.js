@@ -326,6 +326,15 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    // Cultivo conocido, pero sin Kc en la FAO-56 revisada ni en una fuente local: no se
+    // calcula. Mismo código y campos que «no encontrado», que Plan-de-abonado ya lee.
+    if (cultivoObj.sin_kc_referencia) {
+      return res.status(404).json({
+        ok: false,
+        error: 'No hay un Kc de referencia (FAO-56 o fuente local reconocida) para este cultivo, por lo que no se calcula el riego.',
+      });
+    }
+
     // ── 3. Llamar a siar_mensual ───────────────────────────────────────────
     const siarResp = await fetch(
       'https://sig-riego-rdc-siar-pm.vercel.app/api/siar_mensual',

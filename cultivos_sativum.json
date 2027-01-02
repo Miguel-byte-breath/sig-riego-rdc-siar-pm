@@ -466,6 +466,7 @@
   },
   {
     "nombre": "Veza panónica (ensilado)",
+    "sin_kc_referencia": true,
     "tipo": "fenologico",
     "fases_pct": {
       "ini": 0.1,
@@ -481,6 +482,7 @@
   },
   {
     "nombre": "Veza panónica (heno)",
+    "sin_kc_referencia": true,
     "tipo": "fenologico",
     "fases_pct": {
       "ini": 0.1,
@@ -2776,6 +2778,7 @@
   },
   {
     "nombre": "Endrino",
+    "sin_kc_referencia": true,
     "tipo": "fenologico",
     "fases_pct": {
       "ini": 0.1304,
@@ -2986,6 +2989,7 @@
   },
   {
     "nombre": "Algarroba",
+    "sin_kc_referencia": true,
     "tipo": "fenologico",
     "fases_pct": {
       "ini": 0.1,

@@ -587,5 +587,54 @@
     "fases_pct": { "ini": 0.1894, "dev": 0.2023, "mid": 0.3135, "fin": 0.2948 },
     "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.3 },
     "_nota": "NO aparece en FAO-56 (confirmado — ni 1998 ni rev.2025). Kc ini/mid REALES de campo: Cuesta A. et al. (2005), 'Metodología operativa para la obtención del coeficiente de cultivo desde imágenes de satélite', ITEA 101(3): 212-224 — proyecto DEMETER, campañas 2002-2003 en Barrax (Albacete), 43 parcelas de adormidera monitorizadas. Su Tabla 3 confirma explícitamente que Allen et al. (1998) 'No existe referencia' para adormidera, y da los valores corregidos por el Instituto Técnico Agronómico Provincial de Albacete (ITAP) para la zona: Kc,ini=0.30, Kc,med=1.00 (dato de campo real, no analogía). El paper no da Kc final explícito — aproximado a 0.30 por analogía con Cártamo (Tabla 6.2 FAO-56 rev.2025, oleaginosa de ciclo similar con secado completo en pie antes de cosecha mecánica de la cápsula). fases_pct: sin dato de días propio en la fuente — aproximado reutilizando el reparto de Colza (misma dinámica estructural roseta→elongación→floración→secado de silicua/cápsula, oleaginosa de primavera comparable)."
+  },
+  {
+    "nombre": "Alholva",
+    "etiqueta": "Alholva",
+    "siex": {"codigo": 61, "nombre": "ALHOLVA"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.16, "dev": 0.28, "mid": 0.36, "fin": 0.2},
+    "kc": {"ini": 0.6, "mid": 1, "fin": 0.75},
+    "nota_kc": "Kc de la FAO-56 para la alholva como hierba de hoja. Si la cosechas en seco, para semilla, el Kc del final puede quedar alto.",
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.1, p. 166, fila 'Fenugreek', tal cual. La tabla la incluye entre las hierbas de hoja. fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Fenogreco')."
+  },
+  {
+    "nombre": "Lúpulo",
+    "etiqueta": "Lúpulo",
+    "siex": {"codigo": 84, "nombre": "LÚPULO"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1087, "dev": 0.2174, "mid": 0.5217, "fin": 0.1522},
+    "kc": {"ini": 0.3, "mid": 1, "fin": 0.9},
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, fila 'b.4.2 Hop, common density, trellis, < 3 500 pl/ha', tal cual. fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Lúpulo')."
+  },
+  {
+    "nombre": "Hinojo (semillas)",
+    "etiqueta": "Hinojo (semilla)",
+    "siex": {"codigo": 260, "nombre": "HINOJO"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1818, "dev": 0.2727, "mid": 0.3636, "fin": 0.1818},
+    "kc": {"ini": 0.35, "mid": 1, "fin": 0.4},
+    "nota_kc": "Vale para hinojo de semilla, cosechado en seco. El de bulbo se cosecha en verde y necesita más agua al final.",
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.1, p. 166, fila 'Fennel', tal cual. La tabla no dice si es de bulbo o de semilla; por su Kc final bajo se interpreta como cosecha en seco (supuesto propio). fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Hinojo (semillas)')."
+  },
+  {
+    "nombre": "Azafrán",
+    "etiqueta": "Azafrán",
+    "siex": {"codigo": 262, "nombre": "AZAFRÁN"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.2222, "dev": 0.2222, "mid": 0.3889, "fin": 0.1667},
+    "kc": {"ini": 0.6, "mid": 0.95, "fin": 0.4},
+    "nota_kc": "Pon como ciclo de otoño a primavera: en verano el azafrán está en reposo.",
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.1, p. 167, fila 'Saffron', tal cual. fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Azafrán')."
+  },
+  {
+    "nombre": "Menta",
+    "etiqueta": "Menta",
+    "siex": {"codigo": 266, "nombre": "MENTA"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.075, "dev": 0.125, "mid": 0.6, "fin": 0.2},
+    "kc": {"ini": 0.55, "mid": 1, "fin": 0.95},
+    "nota_kc": "Kc para varios cortes al año. Con un solo corte, la FAO-56 da algo más: 0,55 / 1,10 / 1,05.",
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.1, p. 167, fila 'Peppermint (Mentha x piperita), Multiple harvests', tal cual. Con un solo corte sería 0,55/1,10/1,05; varios cortes es elección propia. fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Menta')."
   }
 ]
