@@ -31,7 +31,7 @@ https://sig-riego-rdc-siar-pm.vercel.app/api/calcular-riego
 | `origen` | Lista |
 |---|---|
 | `"sativum"` | Nuestra lista con nombres de Sativum, 207 cultivos |
-| `"fertipro"` | Catálogo de la app, 142 entradas. El valor conserva el nombre antiguo del proyecto |
+| `"fertipro"` | Catálogo de la app, 160 entradas. El valor conserva el nombre antiguo del proyecto |
 | Sin indicar | Las dos, con prioridad para el catálogo de la app |
 
 En el catálogo de la app, `cultivo` es el nombre interno (`nombre` en los JSON), no el nombre SIEX que muestra el desplegable (`etiqueta`).
@@ -81,10 +81,12 @@ Responden `{ "ok": false, "error": "…" }`.
 | Código | Motivo |
 |---|---|
 | 400 | Falta un parámetro |
-| 404 | El cultivo no está en la lista consultada |
+| 404 | El cultivo no está en la lista consultada, o no tiene Kc de referencia. El texto de `error` los distingue |
 | 405 | El método no es `POST` |
 | 502 | El SiAR no responde o rechaza la consulta |
 | 500 | Error interno |
+
+Sin Kc de referencia (`sin_kc_referencia` en `cultivos_sativum.json`): Algarroba, Endrino, Veza panónica (ensilado) y Veza panónica (heno).
 
 El SiAR limita las consultas por minuto de cada cuenta. Varias peticiones seguidas pueden devolver un 502 aunque la parcela tenga datos.
 
@@ -96,4 +98,4 @@ El SiAR limita las consultas por minuto de cada cuenta. Varias peticiones seguid
 
 ## Desde la propia página
 
-`index.html` expone `window.calcularBalanceAPI(params)` con los mismos parámetros, salvo `origen`. Busca primero en el catálogo de la app y luego en la lista con nombres de Sativum. Su respuesta solo trae `ok`, `redistribucion_termica`, `programacion_semanal` y `balance_mensual`, este último sin estación ni años de datos.
+`index.html` expone `window.calcularBalanceAPI(params)` con los mismos parámetros, salvo `origen`. No comprueba si el cultivo carece de Kc de referencia. Busca primero en el catálogo de la app y luego en la lista con nombres de Sativum. Su respuesta solo trae `ok`, `redistribucion_termica`, `programacion_semanal` y `balance_mensual`, este último sin estación ni años de datos.

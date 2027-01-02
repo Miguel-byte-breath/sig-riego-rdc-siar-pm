@@ -19,8 +19,9 @@ A 2 de enero de 2027. Lo publicado coincide con la rama `main`.
 | Los 18 cultivos que faltaban y el almendro tradicional | [14](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/14) |
 | Retirada la consulta a AEMET, que ya no se usaba | [16](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/16) |
 | Nombres y códigos del catálogo SIEX, y nota de dotación neta | [18](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/18) |
+| 18 cultivos SIEX más, y aviso en la API de los que no tienen Kc de referencia | [19](https://github.com/Miguel-byte-breath/sig-riego-rdc-siar-pm/pull/19) |
 
-El catálogo de la app muestra 120 cultivos con su nombre SIEX. Las 142 entradas de sus archivos llevan anotado el origen de su Kc. No todos tienen una fuente externa: ver [Fuentes](fuentes.md#kc-que-no-son-de-la-fao-56).
+El catálogo de la app muestra 138 cultivos con su nombre SIEX. Las 160 entradas de sus archivos llevan anotado el origen de su Kc. No todos tienen una fuente externa: ver [Fuentes](fuentes.md#kc-que-no-son-de-la-fao-56).
 
 ## Decisiones
 
@@ -29,6 +30,7 @@ El catálogo de la app muestra 120 cultivos con su nombre SIEX. Las 142 entradas
 | Referencia de Kc | FAO-56 revisada (2025), no la de 1998 |
 | Kc locales | Prevalecen si los respalda un organismo oficial o un trabajo reconocido |
 | Cultivo sin fila | Se asimila a uno con parentesco cercano y se dice |
+| Cultivo sin Kc de referencia | No se calcula y la API dice por qué. Hoy: algarrobo, endrino y alverja húngara (en Sativum, veza panónica) |
 | Valores por defecto | Siempre hay uno y el usuario puede cambiarlo |
 | Agua disponible | Se conserva como centro del cálculo, junto a la ETc. La dotación es agua bruta, a pie de finca |
 | Eficiencia del riego | La app no la aplica: el contador puede estar en cualquier punto de la red y el dato sería engañoso. Solo avisa, con una nota junto a los recursos |
@@ -41,7 +43,7 @@ El catálogo de la app muestra 120 cultivos con su nombre SIEX. Las 142 entradas
 
 ## Siguiente
 
-**32 cultivos SIEX más.** Son cultivos de regadío que ya maneja plandeabonado.app y faltan en el catálogo de la app. En preparación: sus Kc están por aprobar.
+**11 cultivos SIEX sin fila propia en la FAO.** Hay una propuesta para asimilarlos a un cultivo parecido, por decidir: esparceta, castaño, col de Milán, cardo, lavandín, trigo Khorasan, judía escarlata, canónigo, judía de Egipto, grelos y remolacha forrajera.
 
 ## Pendiente
 
@@ -73,6 +75,7 @@ Actualizarlos cambia las cifras que recibe plandeabonado.app, así que se hará 
 
 ## Fallos conocidos
 
+- **Cultivos sin Kc de referencia desde la propia página.** `calcularBalanceAPI` no comprueba el aviso y los calcula. `POST /api/calcular-riego` sí lo comprueba.
 - **Ciclos de un año o más.** Si el ciclo acaba en el mismo mes en que empezó un año antes (del 15 de octubre al 14 de octubre, por ejemplo) o dura más, solo se consulta el clima de parte de los meses y el resto sale a cero, sin aviso. Del 1 de enero al 31 de diciembre funciona.
 - **Semana 1.** En los años en que los últimos días de diciembre pertenecen a la semana 1, un ciclo de enero a diciembre los suma a la primera semana de enero.
 - **Recursos 0 en la API.** Se convierten en 4.000 m³/ha.

@@ -10,7 +10,7 @@ Qué hace la app con cada dato, de dónde sale y qué hemos decidido nosotros. L
 | Kc de hortícolas, leguminosas y la mayoría de extensivos | ✓ | | | Asimilaciones, cuando no hay fila propia |
 | Kc de leñosos | ✓ | | | Qué tipo de plantación sale por defecto |
 | Kc de cítricos | Nivel | Temporada | | Combinar ambos |
-| Kc de platanera, mango y chirimoya | Alternativa | | ✓ | Meses sin medir; media de zonas |
+| Kc de platanera, mango, chirimoya y níspero | Alternativa | | ✓ | Meses sin medir; media de zonas |
 | Duración de las etapas en leñosos | | | | ✓ |
 | Floración y cosecha por provincia | | | MAPA | El día concreto |
 | Fin de ciclo en frutal de hueso | | | | ✓ |
@@ -48,15 +48,16 @@ Entre paréntesis, las entradas de cada grupo en los archivos del catálogo de l
 
 | Grupo | Fuente |
 |---|---|
-| Hortícolas (39) | Tablas 6.1 y 6.2, págs. 165-169. La acelga no tiene fila y se asimila a la espinaca |
-| Leguminosas de grano (9) | Tabla 6.2, pág. 168 |
+| Hortícolas (48) | Tablas 6.1 y 6.2, págs. 165-169. La acelga no tiene fila y se asimila a la espinaca |
+| Leguminosas de grano (10) | Tabla 6.2, pág. 168 |
 | Cereales, oleaginosas, azucareras, fibras y tubérculos | Tablas 6.1 y 6.2. Algunos sin fila propia se asimilan a un cultivo cercano |
+| Alholva, hinojo para semilla, azafrán, menta y lúpulo | Tabla 6.1, págs. 166-167; lúpulo, tabla 6.3, pág. 172. Que el hinojo de la FAO sea el de semilla, y la menta de varios cortes, es criterio nuestro |
 | Praderas para heno | Tabla 6.4, pág. 176, fila general de heno en regadío |
 | Alfalfa (4) | 0,50/1,05/1,05. La tabla 6.4 da 1,20 para cada corte; con una sola curva para toda la campaña, el medio suele ser 1,05 (pág. 198). El final de 1,05 es nuestro |
 | Avena y centeno para heno | Tabla 6.2, pág. 169. El Kc final, 0,90 y 0,85, es nuestro; el ciclo debe acabar en la siega |
 | Veza (3), veza vellosa y trébol encarnado | Sin fila en la FAO y sin otra fuente: criterio nuestro |
 | Tabaco (2) y adormidera | Otras fuentes, con reservas. Ver [Fuentes](fuentes.md) |
-| Leñosos (29) | Tabla 6.3, págs. 170-174, salvo lo que sigue |
+| Leñosos (32) | Tabla 6.3, págs. 170-174, salvo lo que sigue |
 
 La regla de asimilación es usar un cultivo con parentesco botánico cercano y decirlo en la nota. El membrillero, por ejemplo, usa la fila del peral.
 
@@ -69,7 +70,7 @@ El Kc de la FAO para el naranjo apenas cambia en el año. Para que siga la tempo
 - **Temporada (SiAR, naranjo, estación de Carlet, 2022-2026):** 0,50 de noviembre a febrero; 0,55 de marzo a mayo y en octubre; 0,67 de junio a septiembre.
 - **Nivel (tabla 6.3, pág. 170):** 0,70 es el Kc medio del naranjo en vaso con 400-600 árb./ha.
 
-Son supuestos nuestros que el Kc de SiAR corresponde a esa densidad, y que mandarino, limonero y pomelo siguen la temporada del naranjo. SiAR no publica ahí de dónde salen sus Kc; está pendiente de estudiar.
+Son supuestos nuestros que el Kc de SiAR corresponde a esa densidad, y que mandarino, clementina, limonero y pomelo siguen la temporada del naranjo. SiAR no publica ahí de dónde salen sus Kc; está pendiente de estudiar.
 
 ### Kc locales
 
@@ -80,8 +81,9 @@ Si hay un Kc local respaldado por un organismo oficial o un trabajo reconocido, 
 | Platanera | 0,82 a 0,99 | Cabildo de Tenerife | Media nuestra de cuatro zonas. **Pendiente de cotejar con el original** |
 | Mango | 0,26 a 0,78 | Tesis, Universidad de Granada, 2010 | Dos lisímetros con un árbol cada uno, 2007-2008. Valores leídos de una figura. De noviembre a febrero no se midió |
 | Chirimoya | 0,21 a 0,65 | La misma | Los mismos. De noviembre a abril no se midió |
+| Níspero | 0,40 a 0,59 | IVIA, ficha técnica n.º 14 | Ejemplo de Callosa d'en Sarrià, con un 31 % de suelo cubierto. La ficha no explica cómo se obtuvo el Kc |
 
-En los meses sin medir se repite el valor de después de la cosecha, por decisión nuestra.
+En mango y chirimoya, en los meses sin medir se repite el valor de después de la cosecha, por decisión nuestra.
 
 ## 3. Tipo de plantación
 

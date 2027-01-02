@@ -1,6 +1,6 @@
 # Fuentes
 
-Regla del proyecto: no se da por contrastada una referencia sin abrir el documento original y comprobar el dato y la página. Revisión del 1 de enero de 2027.
+Regla del proyecto: no se da por contrastada una referencia sin abrir el documento original y comprobar el dato y la página. Revisión del 1 de enero de 2027; los cultivos añadidos después, el día 2.
 
 | Marca | Significado |
 |---|---|
@@ -88,6 +88,7 @@ python3 scripts/fechas_cosecha.py calendario_provincias_2014-2016.csv
 | Cultivo | Fuente | Estado |
 |---|---|---|
 | Mango y chirimoya | Rodríguez Pleguezuelo (2010), tesis, Universidad de Granada, págs. 123 y 125 | ✓ Kc mensual leído por nosotros de la figura 8 |
+| Níspero | IVIA, ficha técnica n.º 14, [*Riego del níspero*](http://riegos.ivia.es/ficheros/recursos/ficha_tecnica_riego_nispero.pdf), tabla 1, pág. 2 | ✓ La ficha no dice de dónde sale el Kc |
 | Platanera | Méndez Hernández, Cabildo de Tenerife, *Recomendaciones de riego en Tenerife* | ◐ Pendiente de cotejar |
 | Tabaco, 0,5/1,1/0,8 | Página de la FAO sobre el tabaco | ◐ La atribución al manual FAO 24 no está contrastada |
 | Adormidera, 0,30/1,00/0,30 | Cuesta y otros (2005), *ITEA* 101(3), págs. 212-224 | ✓ El 0,30 final es analogía nuestra |
@@ -101,6 +102,7 @@ python3 scripts/fechas_cosecha.py calendario_provincias_2014-2016.csv
 | Almendro, pistacho, nogal, peral y viña de vinificación | García García, CARM-IMIDA (2019), págs. 18, 30, 24, 28 y 36 | ✓ |
 | Cítricos | *Guía práctica de la fertilización racional de los cultivos en España*, tabla 24.4, pág. 200 | ✓ |
 | Avellano | Tous y Rovira (2004), *Vida Rural* 201, pág. 44 | ✓ La app cita por error la pág. 43 |
+| Níspero | IVIA, ficha técnica n.º 14, pág. 2 | ✓ Marco del ejemplo de la ficha |
 | Granado | Bonet, Bartual e Intrigliolo, IVIA (2012), *Interempresas* | ✓ |
 | Caqui | Malagón y Monzó (2015), *Agrícola Vergel* | ✓ La app cita solo a Malagón |
 | Manzano, densidad | MAPA, encuesta de frutales de 2017, pág. 90 | ✓ |

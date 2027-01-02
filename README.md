@@ -41,12 +41,12 @@ El detalle está en [Metodología](docs/metodologia.md).
 
 Hay dos listas independientes:
 
-- **Catálogo de la app:** 120 cultivos en el desplegable, con el nombre del catálogo SIEX: 28 leñosos, 33 hortícolas, 8 leguminosas de grano y 51 extensivos y forrajeros. El nombre añade el uso cuando cambia el Kc, como en «Maíz (grano)» y «Maíz (ensilado)». La nota `_nota` de cada entrada dice de dónde sale su Kc.
-- **Nuestra lista con nombres de Sativum:** 207 cultivos, solo para la API. De [Sativum](https://portal.api.itacyl.es) (ITACyL, CC BY 4.0) son **los nombres**. Los Kc y las etapas son nuestros y todavía no se han actualizado: una parte no coincide con la FAO-56 revisada.
+- **Catálogo de la app:** 138 cultivos en el desplegable, con el nombre del catálogo SIEX: 31 leñosos, 42 hortícolas, 9 leguminosas de grano y 56 extensivos y forrajeros. El nombre añade el uso cuando cambia el Kc, como en «Maíz (grano)» y «Maíz (ensilado)». La nota `_nota` de cada entrada dice de dónde sale su Kc.
+- **Nuestra lista con nombres de Sativum:** 207 cultivos, solo para la API. De [Sativum](https://portal.api.itacyl.es) (ITACyL, CC BY 4.0) son **los nombres**. Los Kc y las etapas son nuestros y todavía no se han actualizado: una parte no coincide con la FAO-56 revisada. Cuatro entradas no tienen Kc de referencia y la API no las calcula: algarroba, endrino y las dos de veza panónica.
 
-Los archivos del catálogo de la app guardan 142 entradas. Las que comparten nombre SIEX y Kc se ven una sola vez, pero todas siguen disponibles en la API por su nombre interno (`nombre`). El nombre visible está en `etiqueta` y el cultivo oficial, en `siex`.
+Los archivos del catálogo de la app guardan 160 entradas. Las que comparten nombre SIEX y Kc se ven una sola vez, pero todas siguen disponibles en la API por su nombre interno (`nombre`). El nombre visible está en `etiqueta` y el cultivo oficial, en `siex`.
 
-Cuando existe un Kc local respaldado por un organismo oficial o un trabajo reconocido, prevalece sobre el de la FAO. Hoy se aplica a platanera, mango y chirimoya.
+Cuando existe un Kc local respaldado por un organismo oficial o un trabajo reconocido, prevalece sobre el de la FAO. Hoy se aplica a platanera, mango, chirimoya y níspero.
 
 ## Encaje normativo
 
@@ -73,10 +73,10 @@ index.html                    Interfaz y cálculo de la app
 api/siar_mensual.py           Consulta al SiAR y elección de estación
 api/calcular-riego.js         API de cálculo para otras aplicaciones
 api/ping.py                   Comprobación de servicio
-cultivos_frutales.json        29 entradas de leñosos, con tipos de plantación
-cultivos_horticolas.json      39 entradas de hortícolas
-cultivos_leguminosas.json     9 entradas de leguminosas de grano
-cultivos_extensivos.json      65 entradas de extensivos y forrajeros
+cultivos_frutales.json        32 entradas de leñosos, con tipos de plantación
+cultivos_horticolas.json      48 entradas de hortícolas
+cultivos_leguminosas.json     10 entradas de leguminosas de grano
+cultivos_extensivos.json      70 entradas de extensivos y forrajeros
 cultivos_sativum.json         207 nombres de Sativum, con Kc y etapas nuestros
 fechas_cosecha.json           Floración y cosecha por provincia, calculadas del MAPA
 estaciones_siar.json          Copia del catálogo de 633 estaciones SiAR
