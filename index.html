@@ -244,7 +244,7 @@
                 </div>
             </div>
         </div>
-        <button class="btn btn-gold" onclick="calcularPlanRiego({ skipAemet: true })">✨ Calcular Balance Completo (Vía SiAR)</button>
+        <button class="btn btn-gold" onclick="calcularPlanRiego()">✨ Calcular Balance Completo (Vía SiAR)</button>
 
         <div id="panelResultados" style="display:none">
             <div class="chart-container"><canvas id="graficaDoble"></canvas></div>
@@ -342,49 +342,10 @@
 </div>
 
 <script>
-// --- CONFIGURACIÓN API AEMET Y MEMORIA ---
-const API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYW1vcmVub0B2aXN1YWxuYWNlcnQuY29tIiwianRpIjoiZTY0NzI0MmQtODViZi00MjI1LWE4OTUtZGQzMDhlZDcxODczIiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE3Njk2ODg1NDAsInVzZXJJZCI6ImU2NDcyNDJkLTg1YmYtNDIyNS1hODk1LWRkMzA4ZWQ3MTg3MyIsInJvbGUiOiIifQ.Z8zZ2V46tQcyR1OhJiHmxf3yn5LxKTDHjXNqxNRVmKI";
+// --- MEMORIA ---
 let estacionSeleccionadaId = null; 
 let estacionSeleccionadaMeta = null;
 let estacionSeleccionadaVars = null;
-// =======================
-// CACHÉ AEMET (para reutilizar descargas por estación/años)
-// =======================
-const aemetMensualCache = new Map();
-
-async function fetchAemetMensual(estacionId, anioIni, anioFin) {
-  const url = `https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/${anioIni}/aniofin/${anioFin}/estacion/${estacionId}?api_key=${API_KEY}`;
-
-  // 1) Primera llamada (meta)
-  const respMeta = await fetch(url, { cache: "no-store" });
-  const ctMeta = (respMeta.headers.get("content-type") || "").toLowerCase();
-  const txtMeta = await respMeta.text();
-
-  if (!respMeta.ok) {
-    throw new Error(`AEMET meta HTTP ${respMeta.status} (${estacionId}) url=${url} body=${txtMeta.slice(0,80)}`);
-  }
-  let meta;
-try { meta = JSON.parse(txtMeta); }
-catch (e) {
-  throw new Error(`AEMET meta no-JSON (${estacionId}) ct=${ctMeta} url=${url} body=${txtMeta.slice(0,80)}`);
-}
-
-  if (!meta || !meta.datos) return null;
-
-  // 2) Segunda llamada (datos reales)
-  const respDatos = await fetch(meta.datos, { cache: "no-store" });
-  const ctDatos = (respDatos.headers.get("content-type") || "").toLowerCase();
-  const txtDatos = await respDatos.text();
-
-  if (!respDatos.ok) {
-    throw new Error(`AEMET datos HTTP ${respDatos.status} (${estacionId}) url=${meta.datos} body=${txtDatos.slice(0,80)}`);
-  }
-  try { return JSON.parse(txtDatos); }
-catch (e) {
-  throw new Error(`AEMET datos no-JSON (${estacionId}) ct=${ctDatos} url=${meta.datos} body=${txtDatos.slice(0,80)}`);
-}
-}
-
 function validarVariablesImprescindiblesPorCiclo(fIni, fFin, usageLogMensual) {
     // Recorre meses del ciclo y verifica disponibilidad mínima para PM (FAO-56)
     const faltan = [];
@@ -1897,9 +1858,10 @@ return principal;
     res.innerHTML = `❌ Error al conectar con el servicio de estaciones: ${e.message}`;
 }
 }        
-// SECCIÓN 2: Cálculo con API AEMET (Bucle de Resiliencia)
+// SECCIÓN 2: Cálculo del plan de riego
 async function calcularPlanRiego(opts = {}) {
-  const { skipAemet = false, apiParams = null } = opts;
+  const { apiParams = null } = opts;
+  const skipAemet = true; // el clima viene siempre del SiAR
 
   // ── Modo API: los parámetros llegan directamente, sin formulario ──────────
   const isApiMode = apiParams != null;
@@ -1953,56 +1915,11 @@ async function calcularPlanRiego(opts = {}) {
         const anioFin = new Date().getFullYear() - 1;
         const anioIni = anioFin - 2;
 
-        const urlAemet = `https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/${anioIni}/aniofin/${anioFin}/estacion/${estacionSeleccionadaId}?api_key=${API_KEY}`;
         let aemet = [];
         const mediasPorEstacion = {};
         const supportStations = (estacionesModelo.support || []).slice(0, 5);
         const supportIds = supportStations.map(s => s.id);
 
-        if (!skipAemet) {        
-        const response = await fetch(urlAemet);
-        const metadata = await response.json();
-        if (!metadata || !metadata.datos) {
-  throw new Error(`AEMET metadata sin 'datos' (HTTP ${response.status}): ` + JSON.stringify(metadata));
-}
-        const dataResponse = await fetch(metadata.datos);
-        const aemet = await dataResponse.json(); 
-console.log("ESTACIÓN:", estacionSeleccionadaId, estacionSeleccionadaMeta);
-console.log("AEMET ejemplo (primer registro):", aemet && aemet.length ? aemet[0] : null);
-console.log("Campos presentes (primer registro):", aemet && aemet.length ? Object.keys(aemet[0]) : []);
-// ---- PASO 2: mediasPorEstacion para fallback por variable (principal + supports) ----
-usageLogMensual = {};              // evita arrastre entre ejecuciones
-const mediasPorEstacion = {};      // acumuladores por estación
-
-// estación principal
-mediasPorEstacion[estacionSeleccionadaId] = buildMediasPorMesDesdeAemet(aemet);
-
-// estaciones de apoyo (las mismas que ya usas para radiación)
-const supportStations = (estacionesModelo.support || []).slice(0, 5);
-const supportIds = supportStations.map(s => s.id);
-
-// precarga supports (HR, viento, temperaturas)
-for (const st of supportStations) {
-    try {
-        const aemetSup = await fetchAemetMensual(st.id, anioIni, anioFin);
-        mediasPorEstacion[st.id] = buildMediasPorMesDesdeAemet(aemetSup);
-    } catch (e) {
-        console.warn("Datos mensuales no disponibles para estación support", st.id, e);
-    }
-}
-
-        radMensualPorEstacion[estacionSeleccionadaId] = indexarRadiacionMensualDesdeAemet(aemet);
-       // --- Paso 5.3.1: radiación de estaciones de apoyo (máx 5, por distancia) ---
-
-for (const st of supportStations) {
-    try {
-        const aemetSup = await fetchAemetMensual(st.id, anioIni, anioFin);
-        radMensualPorEstacion[st.id] = indexarRadiacionMensualDesdeAemet(aemetSup);
-    } catch (e) {
-        console.warn("Radiación no disponible para estación support", st.id, e);
-    }
-}
-    }
         // --- LÓGICA AGRONÓMICA ORIGINAL ---
         const cultivo = isApiMode
           ? cultivosData.find(c => normalizar(c.nombre) === normalizar(apiParams.cultivo))
@@ -2981,7 +2898,6 @@ window.calcularBalanceAPI = async function(params) {
 
   try {
     const resultado = await calcularPlanRiego({
-      skipAemet: true,
       apiParams: { lat, lon, cultivo, fecha_ini, fecha_fin, vol_disponible }
     });
     return resultado;
