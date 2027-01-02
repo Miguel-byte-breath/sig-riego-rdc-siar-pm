@@ -1,6 +1,8 @@
 [
   {
     "nombre": "Alfalfa (heno, floración)",
+    "etiqueta": "Alfalfa",
+    "siex": {"codigo": 60, "nombre": "ALFALFA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
@@ -9,6 +11,8 @@
   },
   {
     "nombre": "Alfalfa (heno, vegetativo)",
+    "etiqueta": "Alfalfa",
+    "siex": {"codigo": 60, "nombre": "ALFALFA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
@@ -17,6 +21,8 @@
   },
   {
     "nombre": "Alfalfa (verde, floración)",
+    "etiqueta": "Alfalfa",
+    "siex": {"codigo": 60, "nombre": "ALFALFA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
@@ -25,6 +31,8 @@
   },
   {
     "nombre": "Alfalfa (verde, vegetativo)",
+    "etiqueta": "Alfalfa",
+    "siex": {"codigo": 60, "nombre": "ALFALFA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.05 },
@@ -33,20 +41,17 @@
   },
   {
     "nombre": "Poa pratensis (heno)",
+    "etiqueta": "Poa de los prados",
+    "siex": {"codigo": 545, "nombre": "POA DE LOS PRADOS"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
     "_nota": "Gramínea perenne de pradera de siega, sin entrada propia en FAO-56 (ni Tabla 6.2 ni 6.3, que no cubren pastos/praderas por especie). Kc de la Tabla 6.4 del PDF original FAO-56 rev. 2025, fila 'Irrigated, for hay (typical cut cycles)' = 0.55/1.05/1.00 — la propia tabla ya promedia el efecto de los cortes sucesivos sin distinguir especie de gramínea/leguminosa de pradera. Se usa la variante de regadío porque esta herramienta (sig-riego) calcula necesidades de riego — el escenario de secano no aplica aquí. fases_pct: mismo patrón que Alfalfa (única fuente disponible con ese reparto, FAO-56 no da duración de fases para pastizales). Decisión de Miguel (2026-07-11): reutilizar fenologico + Kc genérico de Tabla 6.4 para todas las forrajeras plurianuales sin entrada propia en FAO-56, en vez de construir un motor de cortes dedicado."
   },
   {
-    "nombre": "Bromus spp. (heno)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
-    "_nota": "Ver nota de 'Poa pratensis (heno)' — mismo criterio y misma fuente (Tabla 6.4 FAO-56, 'Irrigated, for hay')."
-  },
-  {
     "nombre": "Phalaris arundinacea (heno)",
+    "etiqueta": "Hierba cinta",
+    "siex": {"codigo": 139, "nombre": "HIERBA CINTA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -54,6 +59,8 @@
   },
   {
     "nombre": "Trifolium hybridum (heno)",
+    "etiqueta": "Trébol híbrido",
+    "siex": {"codigo": 551, "nombre": "TRÉBOL HÍBRIDO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -61,6 +68,8 @@
   },
   {
     "nombre": "Trifolium pratense (heno)",
+    "etiqueta": "Trébol violeta",
+    "siex": {"codigo": 555, "nombre": "TRÉBOL VIOLETA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -68,6 +77,8 @@
   },
   {
     "nombre": "Trifolium repens (heno)",
+    "etiqueta": "Trébol blanco",
+    "siex": {"codigo": 556, "nombre": "TRÉBOL BLANCO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -75,20 +86,17 @@
   },
   {
     "nombre": "Trifolium repens (ladino) (heno)",
+    "etiqueta": "Trébol blanco",
+    "siex": {"codigo": 556, "nombre": "TRÉBOL BLANCO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
     "_nota": "Ver nota de 'Trifolium hybridum (heno)' — mismo Kc que 'Trifolium repens (heno)', la variante ladino (de mayor porte) no tiene entrada diferenciada en FAO-56."
   },
   {
-    "nombre": "Lolium sp. (heno)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
-    "_nota": "Ver nota de 'Poa pratensis (heno)' — mismo criterio y misma fuente (Tabla 6.4 FAO-56, 'Irrigated, for hay'). Tratado como raigrás perenne genérico de siega (no como variante anual tipo raigrás italiano); si el uso real fuera de un solo corte anual, mejor tratarlo como cultivo anual en lugar de esta partida."
-  },
-  {
     "nombre": "Lolium pratense (heno)",
+    "etiqueta": "Festuca pratense",
+    "siex": {"codigo": 520, "nombre": "FESTUCA PRATENSE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -96,6 +104,8 @@
   },
   {
     "nombre": "Lolium arundinaceum (heno)",
+    "etiqueta": "Festuca alta",
+    "siex": {"codigo": 517, "nombre": "FESTUCA ALTA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -103,6 +113,8 @@
   },
   {
     "nombre": "Dactilo (siega verde)",
+    "etiqueta": "Dactilo",
+    "siex": {"codigo": 72, "nombre": "DACTILO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -110,6 +122,8 @@
   },
   {
     "nombre": "Dactilo (heno)",
+    "etiqueta": "Dactilo",
+    "siex": {"codigo": 72, "nombre": "DACTILO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -117,6 +131,8 @@
   },
   {
     "nombre": "Raigrás perenne (heno)",
+    "etiqueta": "Raygrass perenne",
+    "siex": {"codigo": 69, "nombre": "RAYGRASS PERENNE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -124,6 +140,8 @@
   },
   {
     "nombre": "Phleum pratense (heno)",
+    "etiqueta": "Fleo",
+    "siex": {"codigo": 73, "nombre": "FLEO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
@@ -131,34 +149,17 @@
   },
   {
     "nombre": "Lotus (heno)",
+    "etiqueta": "Cuernecillo",
+    "siex": {"codigo": 937, "nombre": "CUERNECILLO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
     "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
     "_nota": "Ver nota de 'Trifolium hybridum (heno)' — leguminosa de pradera (Lotus corniculatus), misma fila genérica de Tabla 6.4."
   },
   {
-    "nombre": "El pasto de trigo (heno) Poaceae",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
-    "_nota": "Ver nota de 'Poa pratensis (heno)' — mismo criterio y misma fuente (Tabla 6.4 FAO-56, 'Irrigated, for hay'). Wheatgrass (Agropyron/Elymus/Thinopyrum spp.), gramínea perenne de pradera/pastizal — sin entrada diferenciada en FAO-56."
-  },
-  {
-    "nombre": "Poaceae (heno)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
-    "_nota": "Entrada genérica del catálogo canónico FertiPRO para mezcla de gramíneas de pradera sin especie determinada. Mismo criterio y fuente que el resto de esta partida (Tabla 6.4 FAO-56, 'Irrigated, for hay') — es, de hecho, la entrada para la que esta tabla genérica encaja mejor por definición. No confundir con 'Poaceae (ensilado)', que queda fuera de esta partida (uso típico de un solo corte, se tratará como cultivo anual en el resto del backlog de cultivos_extensivos.json)."
-  },
-  {
-    "nombre": "Melilotus sp. (heno)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.0952, "dev": 0.1429, "mid": 0.5238, "fin": 0.2381 },
-    "kc": { "ini": 0.55, "mid": 1.05, "fin": 1.0 },
-    "_nota": "Ver nota de 'Trifolium hybridum (heno)' — leguminosa perenne de pradera (meliloto, Melilotus spp.), misma fila genérica de Tabla 6.4 FAO-56 'Irrigated, for hay'. Añadida a posteriori tras detectar que se había quedado fuera de las '17 más' de la sesión 2026-07-11 por omisión — es forrajera perenne, no anual/bienal, y encaja en el mismo grupo que Trifolium/Lotus."
-  },
-  {
     "nombre": "Cebada 2 carreras",
+    "etiqueta": "Cebada",
+    "siex": {"codigo": 5, "nombre": "CEBADA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1645, "dev": 0.3021, "mid": 0.2674, "fin": 0.266 },
     "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.25 },
@@ -166,6 +167,8 @@
   },
   {
     "nombre": "Cebada 6 carreras",
+    "etiqueta": "Cebada",
+    "siex": {"codigo": 5, "nombre": "CEBADA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1645, "dev": 0.3021, "mid": 0.2674, "fin": 0.266 },
     "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.25 },
@@ -173,6 +176,8 @@
   },
   {
     "nombre": "Alforfón",
+    "etiqueta": "Alforfón",
+    "siex": {"codigo": 9, "nombre": "ALFORFÓN"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1645, "dev": 0.3021, "mid": 0.2674, "fin": 0.266 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.25 },
@@ -180,6 +185,8 @@
   },
   {
     "nombre": "Maíz (grano)",
+    "etiqueta": "Maíz (grano)",
+    "siex": {"codigo": 4, "nombre": "MAÍZ"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1459, "dev": 0.2412, "mid": 0.3743, "fin": 0.2386 },
     "kc": { "ini": 0.3, "mid": 1.2, "fin": 0.3 },
@@ -187,41 +194,35 @@
   },
   {
     "nombre": "Maíz (ensilado)",
+    "etiqueta": "Maíz (ensilado)",
+    "siex": {"codigo": 4, "nombre": "MAÍZ"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1691, "dev": 0.3294, "mid": 0.3838, "fin": 0.1177 },
     "kc": { "ini": 0.3, "mid": 1.15, "fin": 0.95 },
     "_nota": "FAO-56 rev.2025, Tabla 6.2, 'Maize (Zea mays)', fila 'Silage' — 0.30/1.15/0.95. fases_pct: media GDD corto (200/380/430/120=1130) y largo (250/500/600/200=1550), Tabla 6.11."
   },
   {
-    "nombre": "Mijo africano",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
-    "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.35 },
-    "_nota": "El FAO-56 rev.2025 (Tabla 6.2) solo lista 'Pearl Millet (Pennisetum glaucum)' — 0.30/1.10/0.35 — sin entrada específica para mijo africano ni mijo común. Por decisión de Miguel (2026-07-11: 'usamos el mismo Kc... es una web para estimaciones estacionales, seguro que nadie nos reclama'), se reutiliza el Kc de Pearl Millet para las 3 variedades de mijo del catálogo canónico. fases_pct: sin dato GDD propio en Tabla 6.11/6.12 — aproximado reutilizando el reparto de Sorgo (gramínea C4 de verano de dinámica similar)."
-  },
-  {
-    "nombre": "Mijo perla",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
-    "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.35 },
-    "_nota": "FAO-56 rev.2025, Tabla 6.2, fila 'Pearl Millet (Pennisetum glaucum)' — 0.30/1.10/0.35 (match directo de especie). fases_pct: sin dato GDD propio en Tabla 6.11/6.12 — aproximado reutilizando el reparto de Sorgo (gramínea C4 de verano de dinámica similar). Ver también 'Mijo perla (ensilado)' en la partida de forrajeras (entrada distinta, uso ensilado)."
-  },
-  {
     "nombre": "Mijo común",
+    "etiqueta": "Mijo",
+    "siex": {"codigo": 10, "nombre": "MIJO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.35 },
-    "_nota": "Ver nota de 'Mijo africano' — mismo criterio, Kc de Pearl Millet reutilizado por decisión de Miguel al no existir entrada propia en el FAO-56."
+    "_nota": "El FAO-56 rev.2025 (Tabla 6.2) solo lista 'Pearl Millet (Pennisetum glaucum)' — 0.30/1.10/0.35 — sin entrada para el mijo común (Panicum miliaceum). Por asimilación nuestra, se usa ese Kc. fases_pct: sin dato GDD propio en Tabla 6.11/6.12 — aproximado con el reparto de Sorgo (gramínea C4 de verano de dinámica similar)."
   },
   {
     "nombre": "Avena",
+    "etiqueta": "Avena (grano)",
+    "siex": {"codigo": 8, "nombre": "AVENA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2432, "dev": 0.3216, "mid": 0.2973, "fin": 0.1379 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.25 },
-    "_nota": "FAO-56 rev.2025, Tabla 6.2, fila 'Oats (Avena sativa)' — 0.30/1.05/0.25. fases_pct: Tabla 6.11 solo da un valor 'Common' (450/595/550/255=1850), sin split corto/largo. Ver también 'Avena (heno)' en forrajeras (mismo Kc, uso de forraje segado en vez de grano)."
+    "_nota": "FAO-56 rev.2025, Tabla 6.2, fila 'Oats (Avena sativa)' — 0.30/1.05/0.25. fases_pct: Tabla 6.11 solo da un valor 'Common' (450/595/550/255=1850), sin split corto/largo. Ver también 'Avena (heno)' en forrajeras (Kc final más alto, porque se siega en verde)."
   },
   {
     "nombre": "Quinoa",
+    "etiqueta": "Quinoa",
+    "siex": {"codigo": 222, "nombre": "QUINOA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1645, "dev": 0.3021, "mid": 0.2674, "fin": 0.266 },
     "kc": { "ini": 0.4, "mid": 1.1, "fin": 0.5 },
@@ -229,6 +230,8 @@
   },
   {
     "nombre": "Arroz cáscara",
+    "etiqueta": "Arroz",
+    "siex": {"codigo": 80, "nombre": "ARROZ"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1414, "dev": 0.2758, "mid": 0.4053, "fin": 0.1775 },
     "kc": { "ini": 1.05, "mid": 1.2, "fin": 1.05 },
@@ -236,6 +239,8 @@
   },
   {
     "nombre": "Arroz descascarillado",
+    "etiqueta": "Arroz",
+    "siex": {"codigo": 80, "nombre": "ARROZ"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1414, "dev": 0.2758, "mid": 0.4053, "fin": 0.1775 },
     "kc": { "ini": 1.05, "mid": 1.2, "fin": 1.05 },
@@ -243,6 +248,8 @@
   },
   {
     "nombre": "Centeno",
+    "etiqueta": "Centeno (grano)",
+    "siex": {"codigo": 6, "nombre": "CENTENO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.25 },
@@ -250,6 +257,8 @@
   },
   {
     "nombre": "Sorgo (grano)",
+    "etiqueta": "Sorgo (grano)",
+    "siex": {"codigo": 7, "nombre": "SORGO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.45 },
@@ -257,6 +266,8 @@
   },
   {
     "nombre": "Sorgo (ensilaje)",
+    "etiqueta": "Sorgo (ensilado)",
+    "siex": {"codigo": 7, "nombre": "SORGO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
@@ -264,6 +275,8 @@
   },
   {
     "nombre": "Sorgo (verde)",
+    "etiqueta": "Sorgo (verde)",
+    "siex": {"codigo": 7, "nombre": "SORGO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.1, "fin": 0.95 },
@@ -271,6 +284,8 @@
   },
   {
     "nombre": "Triticale",
+    "etiqueta": "Triticale",
+    "siex": {"codigo": 13, "nombre": "TRITICALE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.7, "mid": 1.15, "fin": 0.25 },
@@ -278,6 +293,8 @@
   },
   {
     "nombre": "Trigo espelta",
+    "etiqueta": "Espelta",
+    "siex": {"codigo": 2, "nombre": "ESPELTA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.7, "mid": 1.15, "fin": 0.25 },
@@ -285,6 +302,8 @@
   },
   {
     "nombre": "Trigo blando",
+    "etiqueta": "Trigo blando",
+    "siex": {"codigo": 1, "nombre": "TRIGO BLANDO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.7, "mid": 1.15, "fin": 0.25 },
@@ -292,6 +311,8 @@
   },
   {
     "nombre": "Trigo (duro)",
+    "etiqueta": "Trigo duro",
+    "siex": {"codigo": 3, "nombre": "TRIGO DURO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 0.25 },
@@ -299,6 +320,8 @@
   },
   {
     "nombre": "Ricino",
+    "etiqueta": "Ricino",
+    "siex": {"codigo": 355, "nombre": "RICINO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1237, "dev": 0.265, "mid": 0.3883, "fin": 0.223 },
     "kc": { "ini": 0.35, "mid": 1.05, "fin": 0.4 },
@@ -306,6 +329,8 @@
   },
   {
     "nombre": "Algodón",
+    "etiqueta": "Algodón",
+    "siex": {"codigo": 81, "nombre": "ALGODÓN"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.152, "dev": 0.3438, "mid": 0.3482, "fin": 0.156 },
     "kc": { "ini": 0.4, "mid": 1.1, "fin": 0.5 },
@@ -313,6 +338,8 @@
   },
   {
     "nombre": "Lino",
+    "etiqueta": "Lino",
+    "siex": {"codigo": 85, "nombre": "LINO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1387, "dev": 0.1864, "mid": 0.3727, "fin": 0.3022 },
     "kc": { "ini": 0.45, "mid": 1.05, "fin": 0.25 },
@@ -320,6 +347,8 @@
   },
   {
     "nombre": "Colza",
+    "etiqueta": "Colza",
+    "siex": {"codigo": 35, "nombre": "COLZA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1894, "dev": 0.2023, "mid": 0.3135, "fin": 0.2948 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.35 },
@@ -327,6 +356,8 @@
   },
   {
     "nombre": "Cártamo",
+    "etiqueta": "Cártamo",
+    "siex": {"codigo": 88, "nombre": "CÁRTAMO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0801, "dev": 0.2311, "mid": 0.4275, "fin": 0.2613 },
     "kc": { "ini": 0.35, "mid": 1.05, "fin": 0.25 },
@@ -334,6 +365,8 @@
   },
   {
     "nombre": "Remolacha azucarera",
+    "etiqueta": "Remolacha azucarera",
+    "siex": {"codigo": 590, "nombre": "REMOLACHA AZUCARERA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1588, "dev": 0.1887, "mid": 0.4962, "fin": 0.1563 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.75 },
@@ -341,6 +374,8 @@
   },
   {
     "nombre": "Remolacha azucarera - Rto. igual o superior a 90.000 kg/ha",
+    "etiqueta": "Remolacha azucarera",
+    "siex": {"codigo": 590, "nombre": "REMOLACHA AZUCARERA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1588, "dev": 0.1887, "mid": 0.4962, "fin": 0.1563 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.75 },
@@ -348,6 +383,8 @@
   },
   {
     "nombre": "Remolacha azucarera - Rto. inferior a 90.000 kg/ha",
+    "etiqueta": "Remolacha azucarera",
+    "siex": {"codigo": 590, "nombre": "REMOLACHA AZUCARERA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1588, "dev": 0.1887, "mid": 0.4962, "fin": 0.1563 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.75 },
@@ -355,6 +392,8 @@
   },
   {
     "nombre": "Caña de azucar",
+    "etiqueta": "Caña de azúcar",
+    "siex": {"codigo": 220, "nombre": "CAÑA DE AZÚCAR"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0649, "dev": 0.1586, "mid": 0.5022, "fin": 0.2743 },
     "kc": { "ini": 0.4, "mid": 1.2, "fin": 0.8 },
@@ -362,6 +401,8 @@
   },
   {
     "nombre": "Girasol (aceite)",
+    "etiqueta": "Girasol",
+    "siex": {"codigo": 33, "nombre": "GIRASOL"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1974, "dev": 0.3046, "mid": 0.3795, "fin": 0.1185 },
     "kc": { "ini": 0.35, "mid": 1.15, "fin": 0.3 },
@@ -369,6 +410,8 @@
   },
   {
     "nombre": "Girasol (pipa)",
+    "etiqueta": "Girasol",
+    "siex": {"codigo": 33, "nombre": "GIRASOL"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1974, "dev": 0.3046, "mid": 0.3795, "fin": 0.1185 },
     "kc": { "ini": 0.35, "mid": 1.15, "fin": 0.3 },
@@ -376,6 +419,8 @@
   },
   {
     "nombre": "Mandioca",
+    "etiqueta": "Yuca",
+    "siex": {"codigo": 388, "nombre": "YUCA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.0903, "dev": 0.1771, "mid": 0.4375, "fin": 0.2951 },
     "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.6 },
@@ -383,6 +428,8 @@
   },
   {
     "nombre": "Ñame chino",
+    "etiqueta": "Ñame",
+    "siex": {"codigo": 933, "nombre": "ÑAME"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.115, "dev": 0.223, "mid": 0.3737, "fin": 0.2883 },
     "kc": { "ini": 0.7, "mid": 1.05, "fin": 1.0 },
@@ -390,6 +437,8 @@
   },
   {
     "nombre": "Patata",
+    "etiqueta": "Patata",
+    "siex": {"codigo": 99, "nombre": "PATATA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1709, "dev": 0.2704, "mid": 0.2725, "fin": 0.2862 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.5 },
@@ -397,6 +446,8 @@
   },
   {
     "nombre": "Batata",
+    "etiqueta": "Batata",
+    "siex": {"codigo": 926, "nombre": "BATATA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.115, "dev": 0.223, "mid": 0.3737, "fin": 0.2883 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.65 },
@@ -404,6 +455,8 @@
   },
   {
     "nombre": "Ñame blanco",
+    "etiqueta": "Ñame",
+    "siex": {"codigo": 933, "nombre": "ÑAME"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.115, "dev": 0.223, "mid": 0.3737, "fin": 0.2883 },
     "kc": { "ini": 0.7, "mid": 1.05, "fin": 1.0 },
@@ -411,6 +464,8 @@
   },
   {
     "nombre": "Ñame amarillo",
+    "etiqueta": "Ñame",
+    "siex": {"codigo": 933, "nombre": "ÑAME"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.115, "dev": 0.223, "mid": 0.3737, "fin": 0.2883 },
     "kc": { "ini": 0.7, "mid": 1.05, "fin": 1.0 },
@@ -418,6 +473,8 @@
   },
   {
     "nombre": "Chufa",
+    "etiqueta": "Chufa",
+    "siex": {"codigo": 89, "nombre": "CHUFA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1709, "dev": 0.2704, "mid": 0.2725, "fin": 0.2862 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.6 },
@@ -425,6 +482,8 @@
   },
   {
     "nombre": "Avena (heno)",
+    "etiqueta": "Avena (heno)",
+    "siex": {"codigo": 8, "nombre": "AVENA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2432, "dev": 0.3216, "mid": 0.2973, "fin": 0.1379 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
@@ -432,34 +491,26 @@
   },
   {
     "nombre": "Centeno (heno)",
+    "etiqueta": "Centeno (heno)",
+    "siex": {"codigo": 6, "nombre": "CENTENO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.2531, "dev": 0.2315, "mid": 0.3071, "fin": 0.2083 },
     "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.85 },
     "_nota": "Kc ini y mid de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.2, p. 169, 'Rye' (0,30/1,00/0,25). El 0,25 final es de grano seco; para heno se siega en verde y el final es alto (p. 145). Kc fin 0,85: supuesto propio, con la bajada de 0,15 del sorgo para ensilar (1,05 a 0,90, p. 169). El ciclo debe acabar en la siega."
   },
   {
-    "nombre": "Mijo perla (ensilado)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
-    "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
-    "_nota": "Distinto de 'Mijo perla' (grano) del bloque de cereales — para ensilado se corta en verde antes de la senescencia de grano. Sin fila propia de 'Pearl Millet silage' en FAO-56 — se usa como proxy 'Sorghum (Sorghum bicolor), Silage' (0.30/1.05/0.90, Tabla 6.2), siguiendo el mismo criterio agronómico aplicado a Setaria italica/Poaceae ensilado (gramínea C4 estival, dinámica de corte en verde equivalente). fases_pct: reparto GDD de Sorgo (Tabla 6.11)."
-  },
-  {
     "nombre": "Setaria italica (ensilado)",
+    "etiqueta": "Panizo (ensilado)",
+    "siex": {"codigo": 395, "nombre": "PANIZO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
     "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
     "_nota": "Sin entrada propia en FAO-56 (mijo cola de zorro/moha). Proxy 'Sorghum (Sorghum bicolor), Silage' (0.30/1.05/0.90, Tabla 6.2) — gramínea C4 de crecimiento estival rápido, corte en verde antes de senescencia completa, dinámica de transpiración y cierre de dosel equivalente a un sorgo forrajero de ciclo corto/medio. fases_pct: reparto GDD de Sorgo (Tabla 6.11)."
   },
   {
-    "nombre": "Poaceae (ensilado)",
-    "tipo": "fenologico",
-    "fases_pct": { "ini": 0.1936, "dev": 0.2107, "mid": 0.4203, "fin": 0.1754 },
-    "kc": { "ini": 0.3, "mid": 1.05, "fin": 0.9 },
-    "_nota": "Entrada genérica del catálogo canónico FertiPRO para gramínea anual de ensilado sin especie determinada. Proxy 'Sorghum (Sorghum bicolor), Silage' (0.30/1.05/0.90, Tabla 6.2) — mismo criterio que 'Setaria italica (ensilado)': cultivo anual de siembra (no perenne de pradera como 'Poaceae (heno)'), por lo que NO se usa el Kc genérico de Tabla 6.4 (0.55 ini) que asumiría cobertura ya establecida. fases_pct: reparto GDD de Sorgo (Tabla 6.11)."
-  },
-  {
     "nombre": "Nabo",
+    "etiqueta": "Nabo",
+    "siex": {"codigo": 179, "nombre": "NABO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1709, "dev": 0.2704, "mid": 0.2725, "fin": 0.2862 },
     "kc": { "ini": 0.5, "mid": 1.05, "fin": 1.0 },
@@ -467,6 +518,8 @@
   },
   {
     "nombre": "Veza (verde) en floración",
+    "etiqueta": "Veza (verde)",
+    "siex": {"codigo": 52, "nombre": "VEZA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1039, "dev": 0.2349, "mid": 0.4351, "fin": 0.2261 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 1.05 },
@@ -474,6 +527,8 @@
   },
   {
     "nombre": "Veza (heno)",
+    "etiqueta": "Veza (heno)",
+    "siex": {"codigo": 52, "nombre": "VEZA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1039, "dev": 0.2349, "mid": 0.4351, "fin": 0.2261 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.85 },
@@ -481,6 +536,8 @@
   },
   {
     "nombre": "Veza (heno) en floración",
+    "etiqueta": "Veza (heno)",
+    "siex": {"codigo": 52, "nombre": "VEZA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1039, "dev": 0.2349, "mid": 0.4351, "fin": 0.2261 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.85 },
@@ -488,6 +545,8 @@
   },
   {
     "nombre": "Vicia villosa (heno)",
+    "etiqueta": "Veza vellosa (heno)",
+    "siex": {"codigo": 483, "nombre": "VEZA VELLOSA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1039, "dev": 0.2349, "mid": 0.4351, "fin": 0.2261 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.85 },
@@ -495,6 +554,8 @@
   },
   {
     "nombre": "Trifolium incarnatum (heno)",
+    "etiqueta": "Trébol encarnado (heno)",
+    "siex": {"codigo": 552, "nombre": "TRÉBOL ENCARNADO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1039, "dev": 0.2349, "mid": 0.4351, "fin": 0.2261 },
     "kc": { "ini": 0.35, "mid": 1.1, "fin": 0.85 },
@@ -502,6 +563,8 @@
   },
   {
     "nombre": "Tabaco Burley",
+    "etiqueta": "Tabaco",
+    "siex": {"codigo": 83, "nombre": "TABACO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1818, "dev": 0.2727, "mid": 0.2727, "fin": 0.2727 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.8 },
@@ -509,6 +572,8 @@
   },
   {
     "nombre": "Tabaco Flue",
+    "etiqueta": "Tabaco",
+    "siex": {"codigo": 83, "nombre": "TABACO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1818, "dev": 0.2727, "mid": 0.2727, "fin": 0.2727 },
     "kc": { "ini": 0.5, "mid": 1.1, "fin": 0.8 },
@@ -516,6 +581,8 @@
   },
   {
     "nombre": "Adormidera",
+    "etiqueta": "Adormidera",
+    "siex": {"codigo": 138, "nombre": "ADORMIDERA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1894, "dev": 0.2023, "mid": 0.3135, "fin": 0.2948 },
     "kc": { "ini": 0.3, "mid": 1.0, "fin": 0.3 },

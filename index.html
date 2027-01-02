@@ -42,6 +42,7 @@
         
         .input-group [hidden], .nota-fechas[hidden], .resumen-cosecha[hidden] { display: none; }
         /* FECHA DE COSECHA Y RIEGO TRAS LA COSECHA */
+        .nota-dotacion { margin: -13px 0 25px; font-size: 0.85rem; color: #475569; line-height: 1.45; }
         .nota-fechas, .resumen-cosecha { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 16px; margin-bottom: 25px; line-height: 1.5; color: #334155; }
         .resumen-cosecha { margin: 20px 0 0; }
         .resumen-cosecha p { margin: 8px 0 0; font-size: 0.9rem; }
@@ -185,8 +186,9 @@
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
             <div id="campoCosecha" hidden><label class="input-label" for="cosecha">Cosecha</label><input type="date" id="cosecha" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
-            <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
+            <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input" aria-describedby="notaDotacion"></div>
         </div>
+        <p id="notaDotacion" class="nota-dotacion">Se considera una dotación neta, sin tener en cuenta las pérdidas de cada instalación de riego.</p>
         <div id="notaFechas" class="nota-fechas" aria-live="polite" hidden>
             <span id="notaFechasTexto"></span>
             <button type="button" id="usarFechasZona" class="btn-suave" hidden></button>
@@ -244,7 +246,7 @@
                 </div>
             </div>
         </div>
-        <button class="btn btn-gold" onclick="calcularPlanRiego({ skipAemet: true })">✨ Calcular Balance Completo (Vía SiAR)</button>
+        <button class="btn btn-gold" onclick="calcularPlanRiego()">✨ Calcular Balance Completo (Vía SiAR)</button>
 
         <div id="panelResultados" style="display:none">
             <div class="chart-container"><canvas id="graficaDoble"></canvas></div>
@@ -342,49 +344,10 @@
 </div>
 
 <script>
-// --- CONFIGURACIÓN API AEMET Y MEMORIA ---
-const API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYW1vcmVub0B2aXN1YWxuYWNlcnQuY29tIiwianRpIjoiZTY0NzI0MmQtODViZi00MjI1LWE4OTUtZGQzMDhlZDcxODczIiwiaXNzIjoiQUVNRVQiLCJpYXQiOjE3Njk2ODg1NDAsInVzZXJJZCI6ImU2NDcyNDJkLTg1YmYtNDIyNS1hODk1LWRkMzA4ZWQ3MTg3MyIsInJvbGUiOiIifQ.Z8zZ2V46tQcyR1OhJiHmxf3yn5LxKTDHjXNqxNRVmKI";
+// --- MEMORIA ---
 let estacionSeleccionadaId = null; 
 let estacionSeleccionadaMeta = null;
 let estacionSeleccionadaVars = null;
-// =======================
-// CACHÉ AEMET (para reutilizar descargas por estación/años)
-// =======================
-const aemetMensualCache = new Map();
-
-async function fetchAemetMensual(estacionId, anioIni, anioFin) {
-  const url = `https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/${anioIni}/aniofin/${anioFin}/estacion/${estacionId}?api_key=${API_KEY}`;
-
-  // 1) Primera llamada (meta)
-  const respMeta = await fetch(url, { cache: "no-store" });
-  const ctMeta = (respMeta.headers.get("content-type") || "").toLowerCase();
-  const txtMeta = await respMeta.text();
-
-  if (!respMeta.ok) {
-    throw new Error(`AEMET meta HTTP ${respMeta.status} (${estacionId}) url=${url} body=${txtMeta.slice(0,80)}`);
-  }
-  let meta;
-try { meta = JSON.parse(txtMeta); }
-catch (e) {
-  throw new Error(`AEMET meta no-JSON (${estacionId}) ct=${ctMeta} url=${url} body=${txtMeta.slice(0,80)}`);
-}
-
-  if (!meta || !meta.datos) return null;
-
-  // 2) Segunda llamada (datos reales)
-  const respDatos = await fetch(meta.datos, { cache: "no-store" });
-  const ctDatos = (respDatos.headers.get("content-type") || "").toLowerCase();
-  const txtDatos = await respDatos.text();
-
-  if (!respDatos.ok) {
-    throw new Error(`AEMET datos HTTP ${respDatos.status} (${estacionId}) url=${meta.datos} body=${txtDatos.slice(0,80)}`);
-  }
-  try { return JSON.parse(txtDatos); }
-catch (e) {
-  throw new Error(`AEMET datos no-JSON (${estacionId}) ct=${ctDatos} url=${meta.datos} body=${txtDatos.slice(0,80)}`);
-}
-}
-
 function validarVariablesImprescindiblesPorCiclo(fIni, fFin, usageLogMensual) {
     // Recorre meses del ciclo y verifica disponibilidad mínima para PM (FAO-56)
     const faltan = [];
@@ -873,23 +836,29 @@ const cultivosExtensivos = extensivos;
 // Cultivos Sativum (207 cultivos, formato fenologico, nombres exactos API)
 cultivosSativumData = sativum;
 
-// Unificar catálogo propio de FertiPRO para la UI (el dropdown no cambia)
+// Unificar el catálogo de la app: cada entrada lleva su cultivo SIEX (`siex`) y su nombre visible (`etiqueta`)
 cultivosData = [...cultivosFrutales, ...cultivosHorticolas, ...cultivosLeguminosas, ...cultivosExtensivos];
 
-// Ordenar alfabéticamente
-cultivosData.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+// Ordenar por el nombre visible, el del catálogo SIEX
+cultivosData.sort((a, b) => a.etiqueta.localeCompare(b.etiqueta, 'es'));
 
-// Poblar selector
+// Poblar selector. Las entradas con la misma etiqueta son el mismo cultivo SIEX con el
+// mismo Kc: se ve la primera, y las demás siguen disponibles para la API por su nombre.
+const indiceVisible = new Map();
+cultivosData.forEach((c, i) => { if (!indiceVisible.has(c.etiqueta)) indiceVisible.set(c.etiqueta, i); });
 document.getElementById('selectCultivo').innerHTML =
-    '<option value="">Elige un cultivo</option>' + cultivosData.map((c, i) =>
-        `<option value="${i}">${c.etiqueta || c.nombre}</option>`
+    '<option value="">Elige un cultivo</option>' + [...indiceVisible].map(([etiqueta, i]) =>
+        `<option value="${i}">${etiqueta}</option>`
     ).join('');
 
 // Seleccionar el cultivo del último cálculo (se busca por nombre: el índice
 // puede cambiar si el catálogo cambia). Si ya no existe, queda sin elegir.
 if (ultimoCalculo && typeof ultimoCalculo.cultivo === 'string') {
-    const idx = cultivosData.findIndex(c => c.nombre === ultimoCalculo.cultivo);
-    if (idx >= 0) document.getElementById('selectCultivo').value = String(idx);
+    const idx = indiceVisible.get(cultivosData.find(c => c.nombre === ultimoCalculo.cultivo)?.etiqueta);
+    if (idx !== undefined) {
+        document.getElementById('selectCultivo').value = String(idx);
+        ultimoCalculo.cultivo = cultivosData[idx].nombre;
+    }
 }
 
 document.getElementById('selectCultivo').addEventListener('change', () => { mostrarPlantacion(); cambiarFechasCultivo(); });
@@ -1143,7 +1112,7 @@ function mostrarPlantacion(guardado) {
     elPl('plFuente').textContent = (p.temporada
         ? `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}.`
         : `${hayLocal ? 'En el dato local, Kc más bajo y más alto del año. En las demás, ' : ''}Kc inicial / medio / final de la ${p.fuente}. El Kc de cada mes cambia según la etapa del cultivo.`)
-        + `${p.siex ? ` Catálogo SIEX: ${p.siex}.` : ''}${p.ciclo ? ` ${p.ciclo}` : ''}${p.defecto_nota ? ` ${p.defecto_nota}` : ''}`;
+        + ` Catálogo SIEX: ${cultivo.siex.codigo}, ${cultivo.siex.nombre.toLowerCase()}.${p.ciclo ? ` ${p.ciclo}` : ''}${p.defecto_nota ? ` ${p.defecto_nota}` : ''}`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;
@@ -1897,9 +1866,10 @@ return principal;
     res.innerHTML = `❌ Error al conectar con el servicio de estaciones: ${e.message}`;
 }
 }        
-// SECCIÓN 2: Cálculo con API AEMET (Bucle de Resiliencia)
+// SECCIÓN 2: Cálculo del plan de riego
 async function calcularPlanRiego(opts = {}) {
-  const { skipAemet = false, apiParams = null } = opts;
+  const { apiParams = null } = opts;
+  const skipAemet = true; // el clima viene siempre del SiAR
 
   // ── Modo API: los parámetros llegan directamente, sin formulario ──────────
   const isApiMode = apiParams != null;
@@ -1953,56 +1923,11 @@ async function calcularPlanRiego(opts = {}) {
         const anioFin = new Date().getFullYear() - 1;
         const anioIni = anioFin - 2;
 
-        const urlAemet = `https://opendata.aemet.es/opendata/api/valores/climatologicos/mensualesanuales/datos/anioini/${anioIni}/aniofin/${anioFin}/estacion/${estacionSeleccionadaId}?api_key=${API_KEY}`;
         let aemet = [];
         const mediasPorEstacion = {};
         const supportStations = (estacionesModelo.support || []).slice(0, 5);
         const supportIds = supportStations.map(s => s.id);
 
-        if (!skipAemet) {        
-        const response = await fetch(urlAemet);
-        const metadata = await response.json();
-        if (!metadata || !metadata.datos) {
-  throw new Error(`AEMET metadata sin 'datos' (HTTP ${response.status}): ` + JSON.stringify(metadata));
-}
-        const dataResponse = await fetch(metadata.datos);
-        const aemet = await dataResponse.json(); 
-console.log("ESTACIÓN:", estacionSeleccionadaId, estacionSeleccionadaMeta);
-console.log("AEMET ejemplo (primer registro):", aemet && aemet.length ? aemet[0] : null);
-console.log("Campos presentes (primer registro):", aemet && aemet.length ? Object.keys(aemet[0]) : []);
-// ---- PASO 2: mediasPorEstacion para fallback por variable (principal + supports) ----
-usageLogMensual = {};              // evita arrastre entre ejecuciones
-const mediasPorEstacion = {};      // acumuladores por estación
-
-// estación principal
-mediasPorEstacion[estacionSeleccionadaId] = buildMediasPorMesDesdeAemet(aemet);
-
-// estaciones de apoyo (las mismas que ya usas para radiación)
-const supportStations = (estacionesModelo.support || []).slice(0, 5);
-const supportIds = supportStations.map(s => s.id);
-
-// precarga supports (HR, viento, temperaturas)
-for (const st of supportStations) {
-    try {
-        const aemetSup = await fetchAemetMensual(st.id, anioIni, anioFin);
-        mediasPorEstacion[st.id] = buildMediasPorMesDesdeAemet(aemetSup);
-    } catch (e) {
-        console.warn("Datos mensuales no disponibles para estación support", st.id, e);
-    }
-}
-
-        radMensualPorEstacion[estacionSeleccionadaId] = indexarRadiacionMensualDesdeAemet(aemet);
-       // --- Paso 5.3.1: radiación de estaciones de apoyo (máx 5, por distancia) ---
-
-for (const st of supportStations) {
-    try {
-        const aemetSup = await fetchAemetMensual(st.id, anioIni, anioFin);
-        radMensualPorEstacion[st.id] = indexarRadiacionMensualDesdeAemet(aemetSup);
-    } catch (e) {
-        console.warn("Radiación no disponible para estación support", st.id, e);
-    }
-}
-    }
         // --- LÓGICA AGRONÓMICA ORIGINAL ---
         const cultivo = isApiMode
           ? cultivosData.find(c => normalizar(c.nombre) === normalizar(apiParams.cultivo))
@@ -2481,7 +2406,7 @@ if (rdcManual.cultivo !== cultivo.nombre) rdcManual = { cultivo: cultivo.nombre,
 rellenarRdc(mesesCiclo);
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : cultivo.nota_kc || '';
-document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
+document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta;
 
 // Render (tabla + gráfica + semanal) usando el estado actual
 renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin);
@@ -2981,7 +2906,6 @@ window.calcularBalanceAPI = async function(params) {
 
   try {
     const resultado = await calcularPlanRiego({
-      skipAemet: true,
       apiParams: { lat, lon, cultivo, fecha_ini, fecha_fin, vol_disponible }
     });
     return resultado;

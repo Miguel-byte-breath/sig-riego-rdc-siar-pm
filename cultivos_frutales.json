@@ -1,12 +1,13 @@
 [
   {
     "nombre": "Almendro",
+    "etiqueta": "Almendro",
+    "siex": {"codigo": 104, "nombre": "ALMENDRO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.35, "mid": 0.55, "fin": 0.45},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "104, almendro",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "baja",
       "marcos": [{"nombre": "almendro", "filas": 7, "arboles": 6}],
@@ -24,12 +25,13 @@
   },
   {
     "nombre": "Manzano",
+    "etiqueta": "Manzano",
+    "siex": {"codigo": 109, "nombre": "MANZANO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "109, manzano",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "alta",
       "marcos": [],
@@ -46,12 +48,13 @@
   },
   {
     "nombre": "Albaricoque",
+    "etiqueta": "Albaricoquero",
+    "siex": {"codigo": 107, "nombre": "ALBARICOQUERO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "107, albaricoquero",
       "ciclo": "El ciclo va de la floración (supuesto nuestro) a la caída de la hoja, no el año entero.",
       "defecto": "baja",
       "marcos": [{"nombre": "albaricoquero", "filas": 6, "arboles": 4}],
@@ -74,12 +77,13 @@
   },
   {
     "nombre": "Aguacate",
+    "etiqueta": "Aguacate",
+    "siex": {"codigo": 343, "nombre": "AGUACATE"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "343, aguacate",
       "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
       "defecto": "media",
       "marcos": [],
@@ -97,12 +101,13 @@
   },
   {
     "nombre": "Platanera",
+    "etiqueta": "Platanera",
+    "siex": {"codigo": 905, "nombre": "PLATANERA"},
     "tipo": "mensual_fijo",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"1": 0.87, "2": 0.83, "3": 0.82, "4": 0.83, "5": 0.86, "6": 0.9, "7": 0.94, "8": 0.98, "9": 0.99, "10": 0.98, "11": 0.96, "12": 0.92},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.1, pág. 166",
-      "siex": "905, platanera",
       "ciclo": "Pon como ciclo el año entero en plantaciones establecidas.",
       "defecto": "local",
       "intro": "Elige la que más se parece a la tuya. Por defecto usamos el dato local; las filas de la FAO van por ciclo de cultivo, no por suelo cubierto.",
@@ -118,12 +123,13 @@
   },
   {
     "nombre": "Chirimoya",
+    "etiqueta": "Chirimoyo",
+    "siex": {"codigo": 345, "nombre": "CHIRIMOYO"},
     "tipo": "mensual_fijo",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"1": 0.21, "2": 0.21, "3": 0.21, "4": 0.21, "5": 0.52, "6": 0.62, "7": 0.65, "8": 0.6, "9": 0.45, "10": 0.38, "11": 0.21, "12": 0.21},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 173",
-      "siex": "345, chirimoyo",
       "ciclo": "Pon como ciclo el año entero.",
       "defecto": "local",
       "marcos": [],
@@ -139,12 +145,13 @@
   },
   {
     "nombre": "Cerezo",
+    "etiqueta": "Cerezo",
+    "siex": {"codigo": 110, "nombre": "CEREZO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.5, "mid": 0.85, "fin": 0.7},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "110, cerezo",
       "ciclo": "El ciclo va de la floración (supuesto nuestro) a la caída de la hoja, no el año entero.",
       "defecto": "vaso-alta",
       "marcos": [{"nombre": "cerezo", "filas": 5, "arboles": 3}],
@@ -169,12 +176,13 @@
   },
   {
     "nombre": "Palmera datilera",
+    "etiqueta": "Palmera datilera",
+    "siex": {"codigo": 943, "nombre": "PALMERA DATILERA"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"ini": 0.7, "mid": 0.7, "fin": 0.7},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
-      "siex": "943, palmera datilera",
       "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
       "defecto": "media",
       "unidad": "palmeras/ha",
@@ -191,12 +199,13 @@
   },
   {
     "nombre": "Higuera",
+    "etiqueta": "Higuera",
+    "siex": {"codigo": 218, "nombre": "HIGUERA"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.35, "mid": 0.6, "fin": 0.35},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "218, higuera",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "baja",
       "marcos": [],
@@ -211,12 +220,13 @@
   },
   {
     "nombre": "Viña (uva de mesa)",
+    "etiqueta": "Viña (uva de mesa)",
+    "siex": {"codigo": 102, "nombre": "VIÑA"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.45, "mid": 1.1, "fin": 0.8},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "102, viña",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "alta",
       "unidad": "cepas/ha",
@@ -235,11 +245,12 @@
   },
   {
     "nombre": "Pomelo",
+    "etiqueta": "Pomelo o toronja",
+    "siex": {"codigo": 208, "nombre": "POMELO O TORONJA"},
     "tipo": "mensual_fijo",
     "kc": {"1": 0.43, "2": 0.43, "3": 0.47, "4": 0.47, "5": 0.47, "6": 0.57, "7": 0.57, "8": 0.57, "9": 0.57, "10": 0.47, "11": 0.43, "12": 0.43},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "208, pomelo o toronja",
       "defecto": "vaso-baja",
       "marcos": [{"nombre": "pomelo", "filas": 7, "arboles": 5}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
@@ -256,12 +267,13 @@
   },
   {
     "nombre": "Avellano",
+    "etiqueta": "Avellano",
+    "siex": {"codigo": 123, "nombre": "AVELLANO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.5},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "123, avellano",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "baja",
       "marcos": [{"nombre": "amplio", "filas": 7, "arboles": 4}, {"nombre": "estrecho", "filas": 6, "arboles": 3}],
@@ -278,12 +290,13 @@
   },
   {
     "nombre": "Kiwi",
+    "etiqueta": "Kiwi",
+    "siex": {"codigo": 212, "nombre": "KIWI"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.0833, "dev": 0.2292, "mid": 0.5, "fin": 0.1875},
     "kc": {"ini": 0.4, "mid": 0.95, "fin": 0.75},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "212, kiwi",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "unidad": "plantas/ha",
@@ -300,11 +313,12 @@
   },
   {
     "nombre": "Limón",
+    "etiqueta": "Limonero",
+    "siex": {"codigo": 207, "nombre": "LIMONERO"},
     "tipo": "mensual_fijo",
     "kc": {"1": 0.54, "2": 0.54, "3": 0.59, "4": 0.59, "5": 0.59, "6": 0.72, "7": 0.72, "8": 0.72, "9": 0.72, "10": 0.59, "11": 0.54, "12": 0.54},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "207, limonero",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "limonero", "filas": 7, "arboles": 5}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
@@ -321,12 +335,13 @@
   },
   {
     "nombre": "Mango",
+    "etiqueta": "Mango",
+    "siex": {"codigo": 344, "nombre": "MANGO"},
     "tipo": "mensual_fijo",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"1": 0.26, "2": 0.26, "3": 0.35, "4": 0.49, "5": 0.61, "6": 0.68, "7": 0.78, "8": 0.66, "9": 0.45, "10": 0.43, "11": 0.26, "12": 0.26},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
-      "siex": "344, mango",
       "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
       "defecto": "local",
       "marcos": [],
@@ -341,33 +356,14 @@
     "_nota": "Por defecto, Kc mensual local, fuente y límites en la categoría 'local'. Alternativas: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 174, c.2.6 'Mango', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct, solo para las filas de la FAO: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Equivalente en cultivos_sativum.json: Mango (sin tocar)."
   },
   {
-    "nombre": "Palma de aceite",
-    "tipo": "fenologico",
-    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
-    "kc": {"ini": 0.75, "mid": 0.85, "fin": 0.85},
-    "plantacion": {
-      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 174",
-      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
-      "defecto": "media",
-      "unidad": "palmeras/ha",
-      "marcos": [],
-      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
-      "categorias": [
-        {"id": "joven", "nombre": "Joven, menos de 3 años", "kc": {"ini": 0.45, "mid": 0.55, "fin": 0.55}, "suelo_cubierto": [null, 30], "joven": true},
-        {"id": "media", "nombre": "Cobertura media", "detalle": "100-150 palmeras/ha", "kc": {"ini": 0.75, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [30, 50], "arboles_ha": [100, 150]},
-        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Más de 150 palmeras/ha", "kc": {"ini": 0.95, "mid": 1.0, "fin": 1.0}, "suelo_cubierto": [50, null], "arboles_ha": [150, null]}
-      ]
-    },
-    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 174, c.3.5 'Oil palm', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
-  },
-  {
     "nombre": "Olivo",
+    "etiqueta": "Olivo",
+    "siex": {"codigo": 101, "nombre": "OLIVO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
     "kc": {"ini": 0.5, "mid": 0.6, "fin": 0.6},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "101, olivo",
       "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
       "defecto": "intensiva",
       "marcos": [],
@@ -385,11 +381,12 @@
   },
   {
     "nombre": "Naranjo",
+    "etiqueta": "Naranjo",
+    "siex": {"codigo": 206, "nombre": "NARANJO"},
     "tipo": "mensual_fijo",
     "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "206, naranjo",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "naranjo", "filas": 6, "arboles": 4}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
@@ -406,11 +403,12 @@
   },
   {
     "nombre": "Mandarino",
+    "etiqueta": "Mandarino",
+    "siex": {"codigo": 209, "nombre": "MANDARINO"},
     "tipo": "mensual_fijo",
     "kc": {"1": 0.54, "2": 0.54, "3": 0.59, "4": 0.59, "5": 0.59, "6": 0.72, "7": 0.72, "8": 0.72, "9": 0.72, "10": 0.59, "11": 0.54, "12": 0.54},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "209, mandarino",
       "defecto": "vaso-media",
       "marcos": [{"nombre": "clementino", "filas": 5.5, "arboles": 4}, {"nombre": "satsuma", "filas": 4, "arboles": 2}],
       "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
@@ -426,12 +424,13 @@
   },
   {
     "nombre": "Melocotonero",
+    "etiqueta": "Melocotonero",
+    "siex": {"codigo": 105, "nombre": "MELOCOTONERO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.45, "mid": 0.95, "fin": 0.6},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "105, melocotonero",
       "ciclo": "El ciclo va de la floración (supuesto nuestro) a la caída de la hoja, no el año entero.",
       "defecto": "media",
       "marcos": [{"nombre": "melocotonero", "filas": 5, "arboles": 3.5}],
@@ -457,12 +456,13 @@
   },
   {
     "nombre": "Peral",
+    "etiqueta": "Peral",
+    "siex": {"codigo": 108, "nombre": "PERAL"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.5, "mid": 0.95, "fin": 0.6},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "108, peral",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "marcos": [{"nombre": "peral", "filas": 4, "arboles": 2}],
@@ -478,12 +478,13 @@
   },
   {
     "nombre": "Caqui",
+    "etiqueta": "Caqui o palosanto",
+    "siex": {"codigo": 213, "nombre": "CAQUI o PALOSANTO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174 },
     "kc": {"ini": 0.35, "mid": 0.9, "fin": 0.5},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "213, caqui",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "alta",
       "marcos": [{"nombre": "caqui", "filas": 5, "arboles": 3}],
@@ -498,12 +499,13 @@
   },
   {
     "nombre": "Ciruelo",
+    "etiqueta": "Ciruelo",
+    "siex": {"codigo": 111, "nombre": "CIRUELO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.45, "mid": 0.9, "fin": 0.45},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "111, ciruelo",
       "ciclo": "El ciclo va de la floración (supuesto nuestro) a la caída de la hoja, no el año entero.",
       "defecto": "baja",
       "marcos": [{"nombre": "ciruelo", "filas": 5, "arboles": 4}],
@@ -527,12 +529,13 @@
   },
   {
     "nombre": "Granado",
+    "etiqueta": "Granado",
+    "siex": {"codigo": 217, "nombre": "GRANADO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.45, "mid": 0.7, "fin": 0.45},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
-      "siex": "217, granado",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "marcos": [{"nombre": "granado", "filas": 5, "arboles": 4}],
@@ -549,12 +552,13 @@
   },
   {
     "nombre": "Membrillero",
+    "etiqueta": "Membrillo",
+    "siex": {"codigo": 211, "nombre": "MEMBRILLO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.4, "mid": 0.75, "fin": 0.5},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171, filas del peral",
-      "siex": "211, membrillo",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "baja",
       "defecto_nota": "La FAO no da valores para el membrillero: lo asimilamos al peral, su pariente cercano, por decisión nuestra.",
@@ -571,12 +575,13 @@
   },
   {
     "nombre": "Nogal",
+    "etiqueta": "Nogal",
+    "siex": {"codigo": 112, "nombre": "NOGAL"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.5, "mid": 1.1, "fin": 0.7},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "112, nogal",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "alta",
       "marcos": [{"nombre": "nogal", "filas": 7, "arboles": 6}],
@@ -591,12 +596,13 @@
   },
   {
     "nombre": "Viña vinificación Rto. igual o superior a 8.000 kg/ha",
+    "etiqueta": "Viña (vinificación)",
+    "siex": {"codigo": 102, "nombre": "VIÑA"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818},
     "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "102, viña",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "unidad": "cepas/ha",
@@ -615,12 +621,13 @@
   },
   {
     "nombre": "Viña vinificación Rto. inferior a 8.000 kg/ha",
+    "etiqueta": "Viña (vinificación)",
+    "siex": {"codigo": 102, "nombre": "VIÑA"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1364, "dev": 0.2727, "mid": 0.4091, "fin": 0.1818},
     "kc": {"ini": 0.4, "mid": 0.8, "fin": 0.55},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
-      "siex": "102, viña",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "unidad": "cepas/ha",
@@ -640,12 +647,12 @@
   {
     "nombre": "Pistacho (sin cáscara)",
     "etiqueta": "Pistacho",
+    "siex": {"codigo": 124, "nombre": "PISTACHO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.4, "mid": 0.9, "fin": 0.55},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "124, pistacho",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "marcos": [{"nombre": "pistacho", "filas": 7, "arboles": 6}],
@@ -662,12 +669,13 @@
   },
   {
     "nombre": "Arándano",
+    "etiqueta": "Arándano",
+    "siex": {"codigo": 216, "nombre": "ARÁNDANO"},
     "tipo": "fenologico",
     "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
     "kc": {"ini": 0.55, "mid": 0.9, "fin": 0.75},
     "plantacion": {
       "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 172",
-      "siex": "216, arándano",
       "ciclo": "Pon como ciclo desde la brotación hasta la caída de la hoja (pág. 145), no el año entero.",
       "defecto": "media",
       "unidad": "plantas/ha",
