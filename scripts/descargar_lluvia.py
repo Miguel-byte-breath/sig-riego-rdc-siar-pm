@@ -139,13 +139,16 @@ def main(carpeta):
 
     base = os.environ["SIAR_BASE_URL"]
     token = siar.get_siar_token()
-    usados = consumo_de_hoy(base, token)
-    print(f"Registros gastados hoy en la cuenta: {usados}")
+    # SIAR no pone a cero el contador del día hasta la primera petición de
+    # datos: antes de ella puede mostrar el total de la víspera. Por eso el
+    # consumo real se lee después del primer tramo.
+    print(f"Contador antes de empezar: {consumo_de_hoy(base, token)}")
+    usados = None
     time.sleep(PAUSA_S)
 
     fallos = 0
     for code, desde, hasta in pendientes:
-        if usados + MESES_POR_PETICION > TOPE_DIARIO:
+        if usados is not None and usados + MESES_POR_PETICION > TOPE_DIARIO:
             print("Tope de hoy alcanzado; sigue en la próxima tanda")
             break
         try:
@@ -161,7 +164,11 @@ def main(carpeta):
             time.sleep(PAUSA_S)
             continue  # el tramo queda pendiente
         fallos = 0
-        usados += len(filas)
+        if usados is None:
+            usados = consumo_de_hoy(base, token)
+            print(f"Registros gastados hoy en la cuenta: {usados}")
+        else:
+            usados += len(filas)
         serie = datos["meses"].setdefault(code, {})
         for fila in filas:
             p, pe = numero(fila.get("Precipitacion")), numero(fila.get("PePMon"))
