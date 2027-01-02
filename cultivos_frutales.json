@@ -688,5 +688,71 @@
       ]
     },
     "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 172, b.4.3 'Highbush blueberries', tal cual y sin interpolar. 'kc' es el de la categoría por defecto. fases_pct: supuesto propio, el reparto de cultivos_sativum.json; la tabla 6.3 no da duración de fases. Sin equivalente en cultivos_sativum.json."
+  },
+  {
+    "nombre": "Clementina",
+    "etiqueta": "Clementina",
+    "siex": {"codigo": 204, "nombre": "CLEMENTINA"},
+    "tipo": "mensual_fijo",
+    "kc": {"1": 0.54, "2": 0.54, "3": 0.59, "4": 0.59, "5": 0.59, "6": 0.72, "7": 0.72, "8": 0.72, "9": 0.72, "10": 0.59, "11": 0.54, "12": 0.54},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 170",
+      "defecto": "vaso-media",
+      "marcos": [{"nombre": "clementino", "filas": 5.5, "arboles": 4}],
+      "marcos_fuente": "Guía práctica de la fertilización racional de los cultivos en España, tabla 24.4",
+      "temporada": {"fuente": "web de SiAR, naranjo, estación Carlet (2022-2026)", "asimilado": true, "kc": {"1": 0.5, "2": 0.5, "3": 0.55, "4": 0.55, "5": 0.55, "6": 0.67, "7": 0.67, "8": 0.67, "9": 0.67, "10": 0.55, "11": 0.5, "12": 0.5}, "kc_fao": 0.7},
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 5 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.5, "fin": 0.55}, "suelo_cubierto": [10, 20], "joven": true},
+        {"id": "vaso-baja", "nombre": "Cobertura baja", "detalle": "Vaso, menos de 400 árb./ha", "kc": {"ini": 0.55, "mid": 0.6, "fin": 0.6}, "suelo_cubierto": [20, 35], "arboles_ha": [null, 400]},
+        {"id": "vaso-media", "nombre": "Cobertura media", "detalle": "Vaso, 400-550 árb./ha", "kc": {"ini": 0.7, "mid": 0.75, "fin": 0.75}, "suelo_cubierto": [35, 60], "arboles_ha": [400, 550]},
+        {"id": "vaso-alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 550 árb./ha", "kc": {"ini": 0.8, "mid": 0.85, "fin": 0.85}, "suelo_cubierto": [60, null], "arboles_ha": [550, null]}
+      ]
+    },
+    "_nota": "Kc mensual = Kc de SiAR del naranjo en ese mes × (Kc medio FAO de la categoría / 0,70). 0,70 es el Kc medio FAO del naranjo en vaso de 400-600 árb./ha. Método propio. Asimilación propia: la temporada es la del naranjo, no se ha encontrado el Kc mensual de SiAR para este cultivo. Nivel: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 170, a.4.1 'Clementine, Mandarin, Lime'. 'kc' es el de la categoría por defecto. Mismos valores que 'Mandarino': la tabla los da juntos. Equivalente en cultivos_sativum.json: Clementina (sin tocar)."
+  },
+  {
+    "nombre": "Níspero",
+    "etiqueta": "Níspero",
+    "siex": {"codigo": 214, "nombre": "NÍSPERO"},
+    "tipo": "mensual_fijo",
+    "fases_pct": {"ini": 0.1, "dev": 0.1, "mid": 0.6, "fin": 0.2},
+    "kc": {"1": 0.555, "2": 0.476, "3": 0.398, "4": 0.398, "5": 0.398, "6": 0.398, "7": 0.476, "8": 0.53, "9": 0.57, "10": 0.594, "11": 0.555, "12": 0.555},
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 171",
+      "ciclo": "Pon como ciclo el año entero: conserva la hoja todo el año (pág. 145).",
+      "defecto": "local",
+      "marcos": [{"nombre": "níspero", "filas": 4.5, "arboles": 3.5}],
+      "marcos_tipo": "Marco del ejemplo del IVIA",
+      "marcos_fuente": "ficha técnica n.º 14, pág. 2",
+      "categorias": [
+        {"id": "local", "nombre": "Dato local de la Comunitat Valenciana", "detalle": "Kc de cada mes, 635 árb./ha", "kc": {"1": 0.555, "2": 0.476, "3": 0.398, "4": 0.398, "5": 0.398, "6": 0.398, "7": 0.476, "8": 0.53, "9": 0.57, "10": 0.594, "11": 0.555, "12": 0.555}, "local": true, "fuente": "IVIA, ficha técnica n.º 14, «Riego del níspero», tabla 1, pág. 2", "nota": "Ejemplo de Callosa d'en Sarrià: plantación madura a 4,5 × 3,5 m, con copas de 2,5 m (un 31 % de suelo cubierto). La ficha no explica cómo se obtuvo el Kc"},
+        {"id": "joven", "nombre": "Joven, menos de 4 años", "detalle": "En vaso", "kc": {"ini": 0.5, "mid": 0.55, "fin": 0.55}, "suelo_cubierto": [null, 25], "joven": true},
+        {"id": "baja", "nombre": "Cobertura baja a media", "detalle": "Vaso, 450-600 árb./ha", "kc": {"ini": 0.55, "mid": 0.75, "fin": 0.7}, "suelo_cubierto": [25, 50], "arboles_ha": [450, 600]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Vaso, más de 600 árb./ha", "kc": {"ini": 0.6, "mid": 0.85, "fin": 0.75}, "suelo_cubierto": [50, null], "arboles_ha": [600, null]}
+      ]
+    },
+    "_nota": "Por defecto, Kc mensual local del IVIA, fuente y límites en la categoría 'local'. Alternativas: Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 171, a.7 'Loquat', tal cual y sin interpolar. fases_pct, solo para las filas de la FAO: supuesto propio, el reparto de cultivos_sativum.json. Equivalente en cultivos_sativum.json: Níspero (sin tocar)."
+  },
+  {
+    "nombre": "Papaya",
+    "etiqueta": "Papaya",
+    "siex": {"codigo": 346, "nombre": "PAPAYA"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.1304, "dev": 0.2174, "mid": 0.4348, "fin": 0.2174},
+    "kc": {"ini": 0.65, "mid": 0.95, "fin": 0.7},
+    "nota_kc": "Vale para papaya al aire libre. La FAO-56 no se aplica a invernaderos (pág. 12).",
+    "plantacion": {
+      "fuente": "FAO-56 revisada (2025), tabla 6.3, pág. 173",
+      "defecto": "media",
+      "unidad": "plantas/ha",
+      "marcos": [],
+      "marcos_nota": "No proponemos un marco típico: nos falta una fuente contrastada. Escribe el tuyo.",
+      "categorias": [
+        {"id": "joven", "nombre": "Joven, menos de 1 año", "kc": {"ini": 0.5, "mid": 0.75, "fin": 0.65}, "suelo_cubierto": [null, 40], "joven": true},
+        {"id": "media", "nombre": "Cobertura media", "detalle": "Una fila, 3.000-4.500 plantas/ha", "kc": {"ini": 0.65, "mid": 0.95, "fin": 0.7}, "suelo_cubierto": [40, 70], "arboles_ha": [3000, 4500]},
+        {"id": "alta", "nombre": "Cobertura alta", "detalle": "Una o dos filas, menos de 7.000 plantas/ha", "kc": {"ini": 0.8, "mid": 1.05, "fin": 0.85}, "suelo_cubierto": [70, 85], "arboles_ha": [null, 7000]}
+      ]
+    },
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.3, p. 173, c.1.9 'Papaya', tal cual y sin interpolar. 'kc' es el de la categoría por defecto, elección propia. fases_pct: supuesto propio, el reparto de cultivos_sativum.json. Equivalente en cultivos_sativum.json: Papaya (sin tocar)."
   }
 ]

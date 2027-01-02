@@ -79,5 +79,14 @@
     "fases_pct": { "ini": 0.1646, "dev": 0.312, "mid": 0.3342, "fin": 0.1892 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.6 },
     "_nota": "Mismo Kc y fases_pct que 'Cacahuete (semillas)' — Tabla 6.2 del FAO-56 no distingue semilla pelada vs vaina entera, es el mismo cultivo físico (Groundnut/peanut), solo cambia la parte comercializada a efectos de composición nutricional, no de evapotranspiración. Ver nota de 'Cacahuete (semillas)' para el detalle completo de la extracción."
+  },
+  {
+    "nombre": "Judía de Lima (grano seco)",
+    "etiqueta": "Judía de Lima",
+    "siex": {"codigo": 428, "nombre": "PHASEOLUS LUNATUS"},
+    "tipo": "fenologico",
+    "fases_pct": {"ini": 0.16, "dev": 0.24, "mid": 0.4, "fin": 0.2},
+    "kc": {"ini": 0.4, "mid": 1, "fin": 0.4},
+    "_nota": "Kc de la FAO-56 revisada (2025, doi 10.4060/cd6621en), tabla 6.2, p. 168, fila 'Butter bean, lima bean (Phaseolus lunatus)', tal cual. El SIEX la nombra en latín; la etiqueta usa el nombre común. fases_pct: supuesto propio, el reparto de cultivos_sativum.json ('Judía de lima (grano seco)')."
   }
 ]
