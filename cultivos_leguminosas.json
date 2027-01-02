@@ -1,6 +1,8 @@
 [
   {
     "nombre": "Garbanzo (desi)",
+    "etiqueta": "Garbanzo",
+    "siex": {"codigo": 50, "nombre": "GARBANZO"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.16, "dev": 0.28, "mid": 0.36, "fin": 0.2 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.35 },
@@ -8,6 +10,8 @@
   },
   {
     "nombre": "Guisante (grano)",
+    "etiqueta": "Guisante (grano)",
+    "siex": {"codigo": 40, "nombre": "GUISANTE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1667, "dev": 0.25, "mid": 0.4167, "fin": 0.1666 },
     "kc": { "ini": 0.6, "mid": 1.1, "fin": 0.3 },
@@ -15,6 +19,8 @@
   },
   {
     "nombre": "Lenteja",
+    "etiqueta": "Lenteja",
+    "siex": {"codigo": 51, "nombre": "LENTEJA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1818, "dev": 0.2727, "mid": 0.3636, "fin": 0.1819 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.3 },
@@ -22,6 +28,8 @@
   },
   {
     "nombre": "Soja",
+    "etiqueta": "Soja",
+    "siex": {"codigo": 34, "nombre": "SOJA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1154, "dev": 0.2308, "mid": 0.4231, "fin": 0.2307 },
     "kc": { "ini": 0.4, "mid": 1.1, "fin": 0.5 },
@@ -29,6 +37,8 @@
   },
   {
     "nombre": "Haba (seca)",
+    "etiqueta": "Haba (grano)",
+    "siex": {"codigo": 41, "nombre": "HABA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.129, "dev": 0.2258, "mid": 0.4516, "fin": 0.1936 },
     "kc": { "ini": 0.4, "mid": 1.1, "fin": 0.4 },
@@ -36,6 +46,8 @@
   },
   {
     "nombre": "Judía (seca)",
+    "etiqueta": "Alubia (grano)",
+    "siex": {"codigo": 49, "nombre": "ALUBIA"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.16, "dev": 0.24, "mid": 0.4, "fin": 0.2 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.4 },
@@ -43,6 +55,8 @@
   },
   {
     "nombre": "Caupí",
+    "etiqueta": "Caupí",
+    "siex": {"codigo": 460, "nombre": "CAUPÍ"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.186, "dev": 0.2807, "mid": 0.3474, "fin": 0.1859 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.35 },
@@ -50,6 +64,8 @@
   },
   {
     "nombre": "Cacahuete (semillas)",
+    "etiqueta": "Cacahuete",
+    "siex": {"codigo": 87, "nombre": "CACAHUETE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1646, "dev": 0.312, "mid": 0.3342, "fin": 0.1892 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.6 },
@@ -57,6 +73,8 @@
   },
   {
     "nombre": "Cacahuete (vainas)",
+    "etiqueta": "Cacahuete",
+    "siex": {"codigo": 87, "nombre": "CACAHUETE"},
     "tipo": "fenologico",
     "fases_pct": { "ini": 0.1646, "dev": 0.312, "mid": 0.3342, "fin": 0.1892 },
     "kc": { "ini": 0.4, "mid": 1.05, "fin": 0.6 },

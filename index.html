@@ -42,6 +42,7 @@
         
         .input-group [hidden], .nota-fechas[hidden], .resumen-cosecha[hidden] { display: none; }
         /* FECHA DE COSECHA Y RIEGO TRAS LA COSECHA */
+        .nota-dotacion { margin: -13px 0 25px; font-size: 0.85rem; color: #475569; line-height: 1.45; }
         .nota-fechas, .resumen-cosecha { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 16px; margin-bottom: 25px; line-height: 1.5; color: #334155; }
         .resumen-cosecha { margin: 20px 0 0; }
         .resumen-cosecha p { margin: 8px 0 0; font-size: 0.9rem; }
@@ -185,8 +186,9 @@
             <div><label class="input-label">Inicio Ciclo</label><input type="date" id="cicloIni" value="2026-03-01" class="main-input"></div>
             <div id="campoCosecha" hidden><label class="input-label" for="cosecha">Cosecha</label><input type="date" id="cosecha" class="main-input"></div>
             <div><label class="input-label">Fin Ciclo</label><input type="date" id="cicloFin" value="2026-10-31" class="main-input"></div>
-            <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input"></div>
+            <div><label class="input-label">Recursos (m³/ha)</label><input type="text" inputmode="decimal" autocomplete="off" id="volDisponible" value="4000" class="main-input" aria-describedby="notaDotacion"></div>
         </div>
+        <p id="notaDotacion" class="nota-dotacion">Se considera una dotación neta, sin tener en cuenta las pérdidas de cada instalación de riego.</p>
         <div id="notaFechas" class="nota-fechas" aria-live="polite" hidden>
             <span id="notaFechasTexto"></span>
             <button type="button" id="usarFechasZona" class="btn-suave" hidden></button>
@@ -834,23 +836,29 @@ const cultivosExtensivos = extensivos;
 // Cultivos Sativum (207 cultivos, formato fenologico, nombres exactos API)
 cultivosSativumData = sativum;
 
-// Unificar catálogo propio de FertiPRO para la UI (el dropdown no cambia)
+// Unificar el catálogo de la app: cada entrada lleva su cultivo SIEX (`siex`) y su nombre visible (`etiqueta`)
 cultivosData = [...cultivosFrutales, ...cultivosHorticolas, ...cultivosLeguminosas, ...cultivosExtensivos];
 
-// Ordenar alfabéticamente
-cultivosData.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+// Ordenar por el nombre visible, el del catálogo SIEX
+cultivosData.sort((a, b) => a.etiqueta.localeCompare(b.etiqueta, 'es'));
 
-// Poblar selector
+// Poblar selector. Las entradas con la misma etiqueta son el mismo cultivo SIEX con el
+// mismo Kc: se ve la primera, y las demás siguen disponibles para la API por su nombre.
+const indiceVisible = new Map();
+cultivosData.forEach((c, i) => { if (!indiceVisible.has(c.etiqueta)) indiceVisible.set(c.etiqueta, i); });
 document.getElementById('selectCultivo').innerHTML =
-    '<option value="">Elige un cultivo</option>' + cultivosData.map((c, i) =>
-        `<option value="${i}">${c.etiqueta || c.nombre}</option>`
+    '<option value="">Elige un cultivo</option>' + [...indiceVisible].map(([etiqueta, i]) =>
+        `<option value="${i}">${etiqueta}</option>`
     ).join('');
 
 // Seleccionar el cultivo del último cálculo (se busca por nombre: el índice
 // puede cambiar si el catálogo cambia). Si ya no existe, queda sin elegir.
 if (ultimoCalculo && typeof ultimoCalculo.cultivo === 'string') {
-    const idx = cultivosData.findIndex(c => c.nombre === ultimoCalculo.cultivo);
-    if (idx >= 0) document.getElementById('selectCultivo').value = String(idx);
+    const idx = indiceVisible.get(cultivosData.find(c => c.nombre === ultimoCalculo.cultivo)?.etiqueta);
+    if (idx !== undefined) {
+        document.getElementById('selectCultivo').value = String(idx);
+        ultimoCalculo.cultivo = cultivosData[idx].nombre;
+    }
 }
 
 document.getElementById('selectCultivo').addEventListener('change', () => { mostrarPlantacion(); cambiarFechasCultivo(); });
@@ -1104,7 +1112,7 @@ function mostrarPlantacion(guardado) {
     elPl('plFuente').textContent = (p.temporada
         ? `Kc más bajo y más alto del año. La temporada sale de la ${p.temporada.fuente}${p.temporada.asimilado ? ' (asimilación nuestra)' : ''}; el nivel de cada categoría, de la ${p.fuente}.`
         : `${hayLocal ? 'En el dato local, Kc más bajo y más alto del año. En las demás, ' : ''}Kc inicial / medio / final de la ${p.fuente}. El Kc de cada mes cambia según la etapa del cultivo.`)
-        + `${p.siex ? ` Catálogo SIEX: ${p.siex}.` : ''}${p.ciclo ? ` ${p.ciclo}` : ''}${p.defecto_nota ? ` ${p.defecto_nota}` : ''}`;
+        + ` Catálogo SIEX: ${cultivo.siex.codigo}, ${cultivo.siex.nombre.toLowerCase()}.${p.ciclo ? ` ${p.ciclo}` : ''}${p.defecto_nota ? ` ${p.defecto_nota}` : ''}`;
 
     const marco = m => `${numeroATexto(m.filas)} × ${numeroATexto(m.arboles)}`;
     const varios = p.marcos.length > 1;
@@ -2398,7 +2406,7 @@ if (rdcManual.cultivo !== cultivo.nombre) rdcManual = { cultivo: cultivo.nombre,
 rellenarRdc(mesesCiclo);
 const notaPl = document.getElementById('notaPlantacion');
 notaPl.textContent = window._plantacionTexto ? `Kc de tu plantación: ${window._plantacionTexto}.` : cultivo.nota_kc || '';
-document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta || cultivo.nombre;
+document.getElementById('nombreCultivoTabla').textContent = cultivo.etiqueta;
 
 // Render (tabla + gráfica + semanal) usando el estado actual
 renderBalanceMensual(mesesCiclo, sumaNHn, volV, fIni, fFin);
